@@ -1,0 +1,32 @@
+#!/bin/sh
+#
+# Rejects a commit that palantir-java-format would change, so a formatting slip
+# never reaches CI. Installed by settings.gradle.kts through core.hooksPath.
+#
+# Runs on Windows too: Git for Windows executes hooks with its own bundled sh,
+# and gradlew is a POSIX script. Keep this file free of bashisms and LF ended,
+# which .gitattributes enforces.
+
+root=$(git rev-parse --show-toplevel) || exit 0
+cd "$root" || exit 0
+
+if [ -x ./gradlew ]; then
+    set -- ./gradlew
+elif [ -f ./gradlew ]; then
+    set -- sh ./gradlew
+else
+    echo "pre-commit: no gradlew at $root, skipping the format check" >&2
+    exit 0
+fi
+
+if "$@" spotlessCheck --quiet; then
+    exit 0
+fi
+
+echo >&2
+echo "Formatting check failed. Fix it with:" >&2
+echo >&2
+echo "    ./gradlew spotlessApply" >&2
+echo >&2
+echo "To commit anyway, pass --no-verify." >&2
+exit 1

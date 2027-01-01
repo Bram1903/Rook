@@ -1,0 +1,19 @@
+# Every check has good default levels for alerts and bans, which updates can improve.
+# Only add what you want to change, and use /rook reload to apply it.
+
+# Do not change this.
+version: 1
+
+commands:
+  kick: "kick %rk_player% Unfair advantage"
+  ban: "ban %rk_player% Unfair advantage"
+
+# Presets you can use for several checks.
+presets:
+#  my-preset: { alert: { at: 5, every: 10 }, punish: { at: 20 } }
+
+checks:
+#  timer.slow: off
+#  slot.limit: { punish: { at: 8 } }
+#  attack.reach: my-preset
+#  block: { alert: { at: 4, every: 10 }, punish: { at: 30 } }

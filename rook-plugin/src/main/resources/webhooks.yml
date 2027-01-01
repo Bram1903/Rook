@@ -1,0 +1,89 @@
+# Rook Discord webhooks
+# Use /rook reload to apply changes and /rook webhook test <webhook> to test a webhook.
+
+# Do not change this.
+version: 1
+
+# Keep these urls secret. Anyone who has one can post in your channel.
+webhooks:
+  staff:
+    url: ""
+    # Leave empty to use the name and avatar set on Discord.
+    username: "Rook"
+    avatar: ""
+    # A permanent invite to your Discord server. Needed to send larger recordings to a boosted server.
+    invite: ""
+
+# Alerts
+flags:
+  # The name of a webhook above, such as staff. Leave empty to turn this off.
+  webhook: ""
+  # Combine the alerts of a player within this time. 0 to send each alert separately.
+  combine-seconds: 15
+  # Only post checks that have a punishment.
+  only-punishable: false
+  # The minimum violation level to post.
+  from-level: 1
+  colour: "#e0a43e"
+  # The ids of roles to ping.
+  ping: []
+  title: "<rk_callsign> Alert"
+  lines:
+    - "**Player** <rk_player>"
+    - "**Client** <rk_client>"
+    - ""
+    - "<rk_checks>"
+  # The format of each line in <rk_checks>.
+  check: "**<rk_check>** VL[<rk_level>] ×<rk_flags> <rk_details>"
+  more: "and <rk_count> more"
+  footer: "<rk_server>"
+
+# Punishments
+punishments:
+  webhook: ""
+  colour: "#fb7185"
+  ping: []
+  title: "<rk_callsign> Punishment"
+  lines:
+    - "**Player** <rk_player>"
+    - "**Check** <rk_check> VL[<rk_level>]"
+    - "**Details** <rk_details>"
+    - "**Command** <rk_command>"
+  footer: "<rk_server>"
+
+# Connection alerts
+connection:
+  webhook: ""
+  combine-seconds: 15
+  colour: "#b5aa95"
+  ping: []
+  title: "<rk_callsign> Connection"
+  lines:
+    - "**Player** <rk_player>"
+    - "**Client** <rk_client>"
+    - ""
+    - "<rk_limits>"
+  # The format of each line in <rk_limits>.
+  limit: "**<rk_limit>** <rk_action> ×<rk_count> <rk_details>"
+  more: "and <rk_count> more"
+  footer: "<rk_server>"
+
+# Saved recordings. The file contains player names, and chat unless recordings.chat in config.yml is off.
+recordings:
+  webhook: ""
+  # Delete the file from this server after it was sent. Only works with type: local in storage.yml.
+  delete-after-sending: true
+  colour: "#e0a43e"
+  ping: []
+  title: "<rk_callsign> Recording"
+  lines:
+    - "**Player** <rk_player>"
+    - "**Client** <rk_client>"
+    - "**Saved** <rk_reason>"
+    - "**Length** <rk_length> from <rk_start>"
+    - "**Flags** <rk_checks>"
+    - "**Punishments** <rk_punishments>"
+    - "**File** <rk_file>, <rk_size>"
+  footer: "<rk_server>"
+  # Sent instead of the file if it is too large for Discord.
+  without-file: "-# The file is too large for Discord (<rk_size>). You can find it on <rk_server> as <rk_file>."

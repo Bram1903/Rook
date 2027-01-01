@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+*.jar binary
+*.png binary
+*.webp binary
+*.rook binary
+
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+
+.githooks/** text eol=lf
+
+gradle/wrapper/gradle-wrapper.jar binary
+gradle/wrapper/gradle-wrapper.properties text eol=lf

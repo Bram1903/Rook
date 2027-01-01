@@ -1,0 +1,4 @@
+1.21.5 hide_additional_tooltip -
+1.21.5 hide_tooltip            -
+26.3   map_color               -
+26.3   swing_animation         -

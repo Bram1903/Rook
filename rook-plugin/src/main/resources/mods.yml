@@ -1,0 +1,316 @@
+# Rook mods
+# Use /rook reload to apply changes.
+#
+# Mods are detected by their channels, translations, keybinds or mod-ids (Lunar Client only). One match is enough.
+# An empty list detects nothing.
+# The action is disconnect, flag or silent. silent only shows the mod in /rook mods.
+# disconnect only works if checks.punish in config.yml is true, otherwise it only flags.
+
+# Do not change this.
+version: 1
+
+mods:
+  AutoTotem:
+    action: disconnect
+    channels: [autototem]
+    keybinds: [key.autototem.toggle]
+    mod-ids: [autototem]
+  Meteor:
+    action: disconnect
+    translations: [key.meteor-client.open-gui]
+  Tweakeroo:
+    action: disconnect
+    channels: [servux:tweaks]
+    translations: [tweakeroo.config.feature_toggle.name.tweakFreeCamera]
+    mod-ids: [tweakeroo]
+  AccurateBlockPlacement:
+    action: disconnect
+    translations: [net.clayborn.accurateblockplacement.togglevanillaplacement]
+    keybinds: [key.accurateblockplacement.toggle]
+    mod-ids: [accurateblockplacement]
+  FastXP:
+    action: disconnect
+    channels: [fastxp:join]
+    mod-ids: [fastxp, fast-xp]
+  DokkosHotbarOptimizer:
+    action: disconnect
+    channels: [dokkos-hotbar-optimizer:optout]
+    translations: [text.dho.config.screen]
+    mod-ids: [dokkos-hotbar-optimizer]
+  Freecam:
+    action: disconnect
+    translations: [freecam.msg.enabled]
+    keybinds: [key.freecam.toggle]
+    mod-ids: [freecam]
+  LegacyFreecam:
+    action: disconnect
+    keybinds: [key.legacy-freecam.toggle]
+    mod-ids: [legacy_freecam]
+  InventoryControlTweaks:
+    action: disconnect
+    channels: [inventory_control_tweaks]
+    translations: [text.inventory_control_tweaks.name]
+  ClientSideCrystals:
+    action: disconnect
+    channels: [clientsidecrystals]
+  Aurora:
+    action: disconnect
+    channels: [aurora:pearlfix]
+    translations: [key.aurora.menu]
+  ToggleSprint:
+    action: disconnect
+    translations: [key.toggle_sprint.toggle]
+  MidnightControls:
+    action: disconnect
+    channels: ["midnightcontrols:"]
+    keybinds: [key.midnightcontrols.ring]
+    mod-ids: [midnightcontrols]
+  LunarTweaks:
+    action: disconnect
+    translations: [key.lunartweaks.open_crosshair_menu]
+  JelloPvpOptimizer:
+    action: disconnect
+    translations: [key.pvpoptimizer.toggle]
+  FastCrystalLyrenXh:
+    action: disconnect
+    translations: [key.fastcrystal.toggle]
+  HCsCR:
+    action: disconnect
+    channels: [hcscr:imhere]
+  SZClient:
+    action: disconnect
+    channels: [szclient:presence]
+  ElytraSwapper:
+    action: disconnect
+    translations: [key.elytraswapper.swap]
+    mod-ids: [elytraswapper]
+  ElytraChestplateSwapper:
+    action: disconnect
+    keybinds: [key.ecs.swap]
+    mod-ids: [elytra-chestplate-swapper]
+  SwapHelper:
+    action: disconnect
+    translations: [key.swaphelper.toggle]
+  DoubleHotbar:
+    action: disconnect
+    translations: [key.double_hotbar.swap]
+  QuickElytra:
+    action: disconnect
+    translations: [key.glitchifyed.quickelytra.equip_elytra]
+  QuickHotkeys:
+    action: disconnect
+    translations: [key.glitchifyed.quick_hotkeys.equip_elytra]
+  CPvPMacros:
+    action: disconnect
+    translations: [key.legitcrystalmacro.config]
+  QuickExp:
+    action: disconnect
+    channels: [quickexp:optout]
+  Hotwire:
+    action: disconnect
+    translations: [key.hotwire.open]
+  MultiKeyBindings:
+    action: disconnect
+    translations: [multi.toggle.key.attack]
+  ViaFabricPlus:
+    action: disconnect
+    translations: [base.viafabricplus.settings, base.viafabricplus.name]
+    mod-ids: [viafabricplus]
+  InvMove:
+    action: disconnect
+    translations: [key.invmove.module.vanilla]
+  HotbarQuickswap:
+    action: disconnect
+    translations: [key.hotbar-quickswap.config]
+  LowDurabilitySwitcher:
+    action: disconnect
+    translations: [key.lowdurabilityswitcher.toggle_tool, lowdurabilityswitcher.keybind]
+  InventoryProfilesNext:
+    action: disconnect
+    translations: [inventoryprofiles.tooltip.sort_button, inventoryprofiles.common.gui.config.advanced_keybind_settings]
+    mod-ids: [inventoryprofilesnext]
+  ItemScroller:
+    action: disconnect
+    translations: [itemscroller.gui.title.configs, itemscroller.gui.label.trades]
+    mod-ids: [itemscroller]
+  AutoMine:
+    action: disconnect
+    keybinds: [key.automine.toggle]
+    mod-ids: [automine]
+  AutoTotemLight:
+    action: disconnect
+    keybinds: [key.smartoffhand.totem_swap]
+    mod-ids: [autototemlight]
+  SillyAutoTotem:
+    action: disconnect
+    keybinds: [key.autototem.openconfig]
+    mod-ids: [sillyautototem]
+  BedrockIfy:
+    action: disconnect
+    keybinds: [bedrockIfy.key.settings]
+    mod-ids: [bedrockify]
+  HealthIndicators:
+    action: disconnect
+    keybinds: [key.healthindicators.renderingEnabled]
+    mod-ids: [healthindicators]
+  ProPlacer:
+    action: disconnect
+    keybinds: [key.proplacer.fast_placement]
+    mod-ids: [proplacer]
+  SmartBlockPlacement:
+    action: disconnect
+    keybinds: [key.smartblockplacement.switch_smart_placement]
+    mod-ids: [smartblockplacement]
+  Punchy:
+    action: disconnect
+    keybinds: [key.punchy.open_config]
+    mod-ids: [punchy]
+  ShieldOptimizer:
+    action: disconnect
+    keybinds: [key.shieldqol.settings]
+    mod-ids: [shieldoptimizer]
+  ShoulderSurfing:
+    action: disconnect
+    keybinds: [key.shouldersurfing.free_look]
+    mod-ids: [shouldersurfing]
+  SyncAC:
+    action: disconnect
+    keybinds: [key.syncac.open_menu]
+    mod-ids: [syncac]
+  Vivecraft:
+    action: disconnect
+    keybinds: [vivecraft.key.guiAlt]
+    mod-ids: [vivecraft]
+  WallJump:
+    action: disconnect
+    keybinds: [key.walljump.walljump]
+    mod-ids: [walljump]
+  FasterLadderClimbing:
+    action: disconnect
+    translations: [fasterladderclimbing.config.title]
+    mod-ids: [fasterladderclimbing]
+  ItemIndicator:
+    action: disconnect
+    translations: [title.itemindicator.config]
+    mod-ids: [itemindicator]
+  JumpOverFences:
+    action: disconnect
+    translations: [text.autoconfig.jumpoverfences.title]
+    mod-ids: [jumpoverfences]
+  LootBeams:
+    action: disconnect
+    translations: [lootbeams.keybindings.savePreset]
+    mod-ids: [lootbeams]
+  MoreMouseTweaks:
+    action: disconnect
+    translations: [option.moremousetweaks.keybinds]
+    mod-ids: [moremousetweaks]
+  NoJumpDelay:
+    action: disconnect
+    translations: [text.autoconfig.nojumpdelay.title]
+    mod-ids: [nojumpdelay]
+  KindsCrystalOptimizer:
+    action: silent
+    channels: [kindscrystaloptimizer]
+  ClientAssist:
+    action: silent
+    translations: [key.hudhelper.menu, key.category.hudhelper.custom_category]
+  CookeyMod:
+    action: silent
+    translations: [key.cookeymod_options]
+  ExtremeSoundMuffler:
+    action: silent
+    translations: [key.open_muffler_gui]
+  BetterNameVisibility:
+    action: silent
+    translations: [key.name_visibility.toggleNames]
+  PatPat:
+    action: silent
+    translations: [patpat.keybinding.pat]
+  AutoSwitch:
+    action: silent
+    translations: [key.autoswitch.toggle]
+  SimpleAutoswitch:
+    action: silent
+    translations: [key.simpleautoswitch.toggle]
+  BridgingMod:
+    action: silent
+    translations: [key.bridgingmod.toggle_bridging]
+  SnapTap:
+    action: silent
+    translations: [text.snaptap.toggle]
+  AutoClicker:
+    action: silent
+    translations: [binds.autoclicker]
+  MouseWheelie:
+    action: silent
+    translations: [key.mousewheelie.deposit_modifier]
+  InventoryManagement:
+    action: silent
+    translations: [inventorymanagement.button.sort_player]
+  ClientSort:
+    action: silent
+    translations: [option.clientsort.general]
+  QuickMath:
+    action: silent
+    translations: [quickmath.jfconfig.corruptPerlinNoise]
+  AutoFastXP:
+    action: disconnect
+    mod-ids: [autofastxp]
+  FreecamJasonzli:
+    action: disconnect
+    mod-ids: [freecam_by_jasonzli]
+  ViaVersion:
+    action: disconnect
+    mod-ids: [viaversion]
+  ViaBackwards:
+    action: disconnect
+    mod-ids: [viabackwards]
+  TotemEquip:
+    action: disconnect
+    mod-ids: [totemequip]
+  ImwhysShieldOptimizer:
+    action: disconnect
+    mod-ids: [imwhys_shield_optimizer]
+  LadderWarp:
+    action: disconnect
+    mod-ids: [ladderwarp]
+  MouseTweaks:
+    action: disconnect
+    mod-ids: [mousetweaks]
+  SimplyNoJumpDelay:
+    action: disconnect
+    mod-ids: [simplynojumpdelay]
+  ClickCrystals:
+    action: disconnect
+    mod-ids: [clickcrystals]
+  CutThrough:
+    action: disconnect
+    mod-ids: [cutthrough]
+  FarlaHotbarOptimizer:
+    action: disconnect
+    mod-ids: [farla-hotbar-optimizer]
+  InstantHotbar:
+    action: disconnect
+    mod-ids: [instant-hotbar]
+  FPSPlus:
+    action: disconnect
+    mod-ids: [fpsplus]
+  FreeMove:
+    action: disconnect
+    mod-ids: [free-move]
+  JumpFastUse:
+    action: disconnect
+    mod-ids: [jumpfastuse]
+  NoInputLagTickRate:
+    action: disconnect
+    mod-ids: [noinputlagtickrate]
+  PurplePing:
+    action: disconnect
+    mod-ids: [purpleping]
+  SOCD:
+    action: disconnect
+    mod-ids: [socd]
+  ZXC:
+    action: disconnect
+    mod-ids: [zxc]
