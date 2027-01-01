@@ -27,7 +27,8 @@ public final class ActionHand implements PacketCheck<ServerboundPacket>, TickEnd
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Action", "Hand", "Used their hands in the wrong order")
             .alertAt(3, 10)
-            .banAt(10);
+            .gradualMitigations()
+            .withoutLastingMitigations();
 
     private int mainHand;
     private int offHand;

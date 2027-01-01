@@ -20,7 +20,6 @@ public final class VehicleRotation implements SimulatedTickCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.MOVEMENT, "Vehicle", "Rotation", "Rotated a vehicle in an impossible way")
             .alertAt(3, 10)
-            .banAt(10)
             .withFamily();
 
     @Override

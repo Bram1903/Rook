@@ -21,7 +21,7 @@ public final class RotationUse implements SimulatedTickCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Rotation", "Use", "Used an item with the wrong rotation")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(10);
 
     @Override
     public void tickSimulated(RookPlayer player) {

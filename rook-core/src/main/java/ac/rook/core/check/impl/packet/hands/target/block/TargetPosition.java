@@ -23,7 +23,8 @@ public final class TargetPosition implements PacketCheck<PlayerAction> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Target", "Position", "Sent a block position with an action that has none")
             .alertAt(1, 5)
-            .banAt(3);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     @Override
     public PacketTypes<PlayerAction> packetTypes() {

@@ -21,7 +21,7 @@ public final class PlaceReach implements BlockHitCheck<UseItemOn> {
 
     public static final CheckInfo INFO = CheckInfo.of(CheckCategory.BLOCK, "Place", "Reach", "Placed out of reach")
             .alertAt(1, 5)
-            .banAt(3);
+            .banAt(10);
 
     @Override
     public PacketTypes<UseItemOn> packetTypes() {

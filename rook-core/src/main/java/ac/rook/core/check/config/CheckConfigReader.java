@@ -49,6 +49,8 @@ public final class CheckConfigReader {
 
     private static CheckConfig defaults(CheckDefaults defaults) {
         return CheckConfig.DEFAULT
+                .withLastingMitigations(defaults.lastingMitigations())
+                .withLastingMitigationsAt(defaults.lastingMitigationsAt())
                 .withAlert(defaults.alert())
                 .withAlertApart(!defaults.together())
                 .withPunish(PunishmentStep.banAt(defaults.banLevel()))

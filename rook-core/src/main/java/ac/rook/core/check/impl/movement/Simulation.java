@@ -28,7 +28,7 @@ public final class Simulation implements SimulatedTickCheck {
         CheckInfo info = CheckInfo.of(CheckCategory.MOVEMENT, "Simulation", type.displayName(), type.description());
         return switch (type) {
             case SPEED, FLY, SPRINT, FLUID -> info.alertAt(50, 200).alertAsFamily();
-            case VELOCITY -> info.alertAt(5, 10).banAt(20);
+            case VELOCITY -> info.alertAt(5, 10);
             default -> info.alertAt(3, 10);
         };
     }

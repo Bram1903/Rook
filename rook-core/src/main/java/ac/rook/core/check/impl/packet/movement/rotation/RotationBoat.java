@@ -18,8 +18,7 @@ public final class RotationBoat implements SimulatedTickCheck {
 
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Rotation", "Boat", "Rotated further than possible in a boat")
-            .alertAt(3, 10)
-            .banAt(10);
+            .alertAt(3, 10);
 
     @Override
     public void tickSimulated(RookPlayer player) {

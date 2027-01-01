@@ -18,7 +18,7 @@ public final class InventoryTick implements TickOrderCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Inventory", "Tick", "Clicked an inventory in the middle of a tick")
             .alertAt(3, 10)
-            .banAt(10)
+            .banAt(15)
             .withFamily();
 
     @Override

@@ -18,7 +18,7 @@ public final class PostInput implements TickOrderCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Post", "Input", "Sent input after movement")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(20);
 
     @Override
     public OrderViolation orderViolation() {

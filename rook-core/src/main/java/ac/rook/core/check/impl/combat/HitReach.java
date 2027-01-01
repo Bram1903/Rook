@@ -25,11 +25,11 @@ public final class HitReach implements PacketCheck<ServerboundPacket>, TickEndCh
     public static final CheckInfo ATTACK = CheckInfo.of(
                     CheckCategory.COMBAT, "Attack", "Reach", "Hit an entity out of reach")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(50);
     public static final CheckInfo INTERACT = CheckInfo.of(
                     CheckCategory.COMBAT, "Interact", "Reach", "Interacted with an entity out of reach")
             .alertAt(3, 10)
-            .banAt(10);
+            .banAt(20);
 
     private final HitKind kind;
 

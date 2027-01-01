@@ -21,7 +21,9 @@ public final class ItemMissing implements PacketCheck<UseItem> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Item", "Missing", "Used an item from an empty hand")
             .alertAt(5, 10)
-            .banAt(20)
+            .banAt(50)
+            .gradualMitigations()
+            .lastingMitigationsAt(5)
             .withFamily();
 
     @Override

@@ -20,7 +20,9 @@ public final class SprintRepeat implements PacketCheck<PlayerCommand> {
 
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Sprint", "Repeat", "Sent the same sprinting state twice")
-            .alertAt(3, 10);
+            .alertAt(3, 10)
+            .gradualMitigations()
+            .withoutLastingMitigations();
 
     @Override
     public PacketTypes<PlayerCommand> packetTypes() {

@@ -22,11 +22,13 @@ public final class HitRaycast implements TickEndCheck {
     public static final CheckInfo ATTACK = CheckInfo.of(
                     CheckCategory.COMBAT, "Attack", "Raycast", "Hit an entity without looking at it")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(50);
     public static final CheckInfo INTERACT = CheckInfo.of(
                     CheckCategory.COMBAT, "Interact", "Raycast", "Interacted with an entity without looking at it")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(50)
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     private final HitKind kind;
 

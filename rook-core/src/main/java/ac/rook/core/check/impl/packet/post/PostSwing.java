@@ -17,8 +17,7 @@ public final class PostSwing implements TickOrderCheck {
 
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Post", "Swing", "Swung after input or movement")
-            .alertAt(1, 5)
-            .banAt(5);
+            .alertAt(1, 5);
 
     @Override
     public OrderViolation orderViolation() {

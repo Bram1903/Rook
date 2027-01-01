@@ -18,7 +18,7 @@ public final class InventoryOrder implements TickOrderCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Inventory", "Order", "Used the inventory after an attack or item use")
             .alertAt(3, 10)
-            .banAt(10)
+            .banAt(15)
             .withFamily();
 
     @Override

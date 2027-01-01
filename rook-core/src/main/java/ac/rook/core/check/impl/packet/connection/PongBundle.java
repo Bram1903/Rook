@@ -19,7 +19,9 @@ public final class PongBundle implements PongCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Pong", "Bundle", "Ended a tick in the middle of a packet bundle")
             .alertAt(1, 5)
-            .banAt(3);
+            .banAt(10)
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     @Override
     public void pong(RookPlayer player, Pong packet) {

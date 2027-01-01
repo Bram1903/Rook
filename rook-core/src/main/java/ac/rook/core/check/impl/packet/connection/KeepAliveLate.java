@@ -19,7 +19,7 @@ public final class KeepAliveLate implements PacketCheck<ServerboundKeepAlive> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Keep Alive", "Responded too late to a keep alive")
             .alertAt(5, 10)
-            .banAt(20);
+            .banAt(50);
 
     @Override
     public PacketTypes<ServerboundKeepAlive> packetTypes() {

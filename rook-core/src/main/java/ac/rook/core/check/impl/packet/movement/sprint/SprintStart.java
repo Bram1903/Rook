@@ -32,7 +32,9 @@ public final class SprintStart implements PacketCheck<PlayerCommand>, SimulatedT
 
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Sprint", "Start", "Started sprinting when it is not possible")
-            .alertAt(50, 200);
+            .alertAt(50, 200)
+            .gradualMitigations()
+            .withoutLastingMitigations();
 
     private boolean flaggedThisTick;
 

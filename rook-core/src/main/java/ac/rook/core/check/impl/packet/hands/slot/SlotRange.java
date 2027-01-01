@@ -21,7 +21,7 @@ public final class SlotRange implements PacketCheck<SetCarriedItem> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Slot", "Range", "Selected a slot outside the hotbar")
             .alertAt(1, 5)
-            .banAt(3);
+            .banAt(10);
 
     @Override
     public PacketTypes<SetCarriedItem> packetTypes() {

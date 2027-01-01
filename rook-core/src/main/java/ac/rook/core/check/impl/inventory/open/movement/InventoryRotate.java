@@ -19,7 +19,7 @@ public final class InventoryRotate implements RotationCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Inventory", "Rotate", "Rotated with an inventory open")
             .alertAt(5, 10)
-            .banAt(20);
+            .banAt(15);
 
     @Override
     public void rotation(RookPlayer player, Rotation rotation) {

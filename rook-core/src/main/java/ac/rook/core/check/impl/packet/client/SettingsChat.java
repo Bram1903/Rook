@@ -21,8 +21,7 @@ public final class SettingsChat implements PacketCheck<ServerboundPacket> {
 
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Settings", "Chat", "Sent a chat message with chat hidden")
-            .alertAt(3, 10)
-            .banAt(10);
+            .alertAt(3, 10);
 
     @Override
     public PacketTypes<ServerboundPacket> packetTypes() {

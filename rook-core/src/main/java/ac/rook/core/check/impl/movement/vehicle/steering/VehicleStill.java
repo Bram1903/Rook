@@ -16,7 +16,6 @@ public final class VehicleStill extends SteeringCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.MOVEMENT, "Vehicle", "Still", "Steered a happy ghast that was staying still")
             .alertAt(3, 10)
-            .banAt(10)
             .withFamily();
 
     @Override

@@ -21,7 +21,7 @@ public final class CommandRespawn implements PacketCheck<ClientCommand> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Command", "Respawn", "Respawned while alive or too soon")
             .alertAt(1, 5)
-            .banAt(3);
+            .banAt(20);
 
     @Override
     public PacketTypes<ClientCommand> packetTypes() {

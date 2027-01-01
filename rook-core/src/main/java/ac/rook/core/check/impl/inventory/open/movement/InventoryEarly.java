@@ -32,7 +32,7 @@ public final class InventoryEarly implements PacketCheck<ServerboundPacket>, Tic
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Inventory", "Early", "Clicked an inventory without time to open it")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(10);
 
     private boolean closed;
     private @Nullable ActionType lastAction;

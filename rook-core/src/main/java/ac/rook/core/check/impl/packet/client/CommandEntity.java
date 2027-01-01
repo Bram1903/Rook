@@ -20,7 +20,7 @@ public final class CommandEntity implements PacketCheck<PlayerCommand> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Command", "Entity", "Sent a player command for another entity")
             .alertAt(1, 5)
-            .banAt(3);
+            .banAt(10);
 
     @Override
     public PacketTypes<PlayerCommand> packetTypes() {

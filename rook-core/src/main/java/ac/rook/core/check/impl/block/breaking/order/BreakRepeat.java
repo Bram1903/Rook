@@ -22,7 +22,9 @@ public final class BreakRepeat implements PacketCheck<PlayerAction> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.BLOCK, "Break", "Repeat", "Started breaking the same block twice")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(20)
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     @Override
     public PacketTypes<PlayerAction> packetTypes() {

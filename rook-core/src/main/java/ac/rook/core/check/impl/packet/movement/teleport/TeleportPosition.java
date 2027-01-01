@@ -28,7 +28,7 @@ public final class TeleportPosition implements PositionCheck, TickEndCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Teleport", "Position", "Accepted a teleport at the wrong position")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(20);
 
     private static final double LOADING_DRIFT = 1.0; // of a boat, whose driver sends no move while its level loads
 

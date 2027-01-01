@@ -20,7 +20,6 @@ public final class VehicleLimit implements PacketCheck<ServerboundMoveVehicle> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.MOVEMENT, "Vehicle", "Limit", "Moved a vehicle twice in one tick")
             .alertAt(3, 10)
-            .banAt(10)
             .withFamily();
 
     @Override

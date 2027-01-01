@@ -24,7 +24,9 @@ public final class Sequence implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Sequence", "Sent block sequences out of order")
             .alertAt(3, 10)
-            .banAt(10);
+            .banAt(15)
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     @Override
     public PacketTypes<ServerboundPacket> packetTypes() {

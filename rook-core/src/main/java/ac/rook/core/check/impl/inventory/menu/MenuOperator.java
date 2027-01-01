@@ -20,7 +20,8 @@ public final class MenuOperator implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Menu", "Operator", "Used an operator screen without being an operator")
             .alertAt(5, 10)
-            .banAt(20);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     @Override
     public PacketTypes<ServerboundPacket> packetTypes() {

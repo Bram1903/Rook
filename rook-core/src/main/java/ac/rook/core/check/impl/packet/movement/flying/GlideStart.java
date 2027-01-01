@@ -28,7 +28,9 @@ public final class GlideStart implements PacketCheck<PlayerCommand>, SimulatedTi
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Glide", "Start", "Started gliding when it is not possible")
             .alertAt(3, 10)
-            .banAt(10);
+            .banAt(20)
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     private boolean flaggedThisTick;
 

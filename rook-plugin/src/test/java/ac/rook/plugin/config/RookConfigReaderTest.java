@@ -44,6 +44,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class RookConfigReaderTest {
 
+    private static final Path AGGRESSIVE = Path.of("../configs/aggressive/checks.yml");
+    private static final List<String> NEVER_BANNED_FAMILIES = List.of("menu", "simulation", "sprint", "vehicle");
+
     private static final CheckRegistry REGISTRY = new CheckRegistry(List.of(
             new RegisteredCheck(KeepAliveLate.INFO, KeepAliveLate::new),
             new RegisteredCheck(CheckInfo.of(CheckCategory.PACKET, "Other", "Another check"), KeepAliveLate::new)));
@@ -105,6 +108,7 @@ class RookConfigReaderTest {
                         false,
                         true,
                         true,
+                        3,
                         new Threshold(5, 2),
                         true,
                         List.of(new PunishmentStep(new Threshold(10, 0), "kick")),
@@ -114,6 +118,7 @@ class RookConfigReaderTest {
                         true,
                         true,
                         true,
+                        3,
                         new Threshold(3, 2),
                         true,
                         List.of(new PunishmentStep(new Threshold(10, 0), "kick")),
@@ -144,6 +149,7 @@ class RookConfigReaderTest {
                         true,
                         true,
                         true,
+                        3,
                         new Threshold(1, 1),
                         true,
                         List.of(new PunishmentStep(new Threshold(4, 0), "")),
@@ -250,7 +256,7 @@ class RookConfigReaderTest {
         assertThat(check(config, standard, "break.raycast").punishApart()).isTrue();
         assertThat(check(config, standard, "attack.stab").punishApart()).isTrue();
         assertThat(check(config, standard, "attack.reach").mitigate()).isFalse();
-        assertThat(punishment(config, standard, "swing.alone")).containsExactly("ban at 10");
+        assertThat(punishment(config, standard, "swing.attack")).containsExactly("ban at 5");
     }
 
     @Test
@@ -274,9 +280,35 @@ class RookConfigReaderTest {
 
         assertThat(standard.infos().stream()
                         .map(CheckInfo::configName)
-                        .filter(check -> !check.startsWith("simulation.") && !check.startsWith("sprint."))
+                        .filter(check -> !NEVER_BANNED_FAMILIES.contains(check.split("\\.")[0]))
                         .filter(check -> punishment(config, standard, check).isEmpty()))
-                .containsExactlyInAnyOrder("backtrack", "fake-lag", "mod");
+                .containsExactlyInAnyOrder(
+                        "action.hand",
+                        "action.use",
+                        "backtrack",
+                        "break.attack",
+                        "break.raycast",
+                        "break.use",
+                        "fake-lag",
+                        "flying.repeat",
+                        "groundspoof",
+                        "mod",
+                        "move.reminder",
+                        "move.small",
+                        "place.point",
+                        "place.raycast",
+                        "pong.tick",
+                        "post.swing",
+                        "post.use",
+                        "rotation.boat",
+                        "rotation.repeat",
+                        "settings.chat",
+                        "swing.alone",
+                        "swing.click",
+                        "swing.use",
+                        "target.missing",
+                        "target.mixed",
+                        "target.position");
     }
 
     @Test
@@ -290,11 +322,11 @@ class RookConfigReaderTest {
         assertThat(problems).isEmpty();
         assertThat(config.checks()).isEqualTo(defaults.checks());
         assertThat(config.commands()).isEqualTo(defaults.commands());
-        assertThat(punishment(config, standard, "slot.attack")).containsExactly("ban at 3");
-        assertThat(punishment(config, standard, "attack.raycast")).containsExactly("ban at 5");
-        assertThat(punishment(config, standard, "timer.fast")).containsExactly("ban at 10");
-        assertThat(punishment(config, standard, "timer.slow")).containsExactly("ban at 15");
-        assertThat(punishment(config, standard, "inventory.rotate")).containsExactly("ban at 20");
+        assertThat(punishment(config, standard, "slot.attack")).containsExactly("ban at 5");
+        assertThat(punishment(config, standard, "attack.raycast")).containsExactly("ban at 50");
+        assertThat(punishment(config, standard, "click.slot")).containsExactly("ban at 10");
+        assertThat(punishment(config, standard, "timer.slow")).containsExactly("ban at 20");
+        assertThat(punishment(config, standard, "inventory.rotate")).containsExactly("ban at 15");
         assertThat(punishment(config, standard, "simulation.speed")).isEmpty();
         assertThat(check(config, standard, "slot.attack").punishApart()).isFalse();
         assertThat(check(config, standard, "attack.raycast").punishApart()).isTrue();
@@ -315,7 +347,75 @@ class RookConfigReaderTest {
         assertThat(punishment(config, standard, "attack.reach")).containsExactly("ban at 20");
         assertThat(punishment(config, standard, "slot.limit")).containsExactly("ban at 8");
         assertThat(punishment(config, standard, "break.limit")).containsExactly("ban at 30");
-        assertThat(punishment(config, standard, "attack.raycast")).containsExactly("ban at 5");
+        assertThat(check(config, standard, "place.raycast").lastingMitigationsAt())
+                .isEqualTo(10);
+        assertThat(punishment(config, standard, "attack.raycast")).containsExactly("ban at 50");
+    }
+
+    @Test
+    void theAggressiveConfigNeverBansLaterThanTheDefaults() throws Exception {
+        CheckRegistry standard = CheckRegistry.standard();
+        RookConfig defaults = RookConfig.defaults(standard);
+        Files.copy(AGGRESSIVE, folder.resolve("checks.yml"));
+
+        RookConfig config =
+                new RookConfigReader(folder, standard, problems::add).read().config();
+
+        assertThat(problems).isEmpty();
+        assertThat(standard.infos())
+                .allSatisfy(check -> assertThat(banLevel(config, standard, check))
+                        .as(check.configName())
+                        .isLessThanOrEqualTo(banLevel(defaults, standard, check)));
+        assertThat(banLevel(
+                        config,
+                        standard,
+                        standard.infos()
+                                .get(standard.names().find("attack.reach").orElseThrow())))
+                .isLessThan(50);
+    }
+
+    @Test
+    void theLastingLevelOfTheFileWinsOverTheDefault() throws Exception {
+        CheckRegistry standard = CheckRegistry.standard();
+        RookConfig config = checks(standard, """
+                checks:
+                  place: { lasting-mitigations-at: 7 }
+                  place.raycast: { lasting-mitigations-at: 0 }
+                  slot.limit: { lasting-mitigations-at: 4 }
+                """);
+
+        assertThat(problems).isEmpty();
+        assertThat(check(config, standard, "place.point").lastingMitigationsAt())
+                .isEqualTo(7);
+        assertThat(check(config, standard, "place.raycast").lastingMitigations())
+                .isFalse();
+        assertThat(check(config, standard, "slot.limit").lastingMitigationsAt()).isEqualTo(4);
+        assertThat(check(config, standard, "slot.attack").lastingMitigationsAt())
+                .isEqualTo(3);
+        assertThat(check(config, standard, "break.raycast").lastingMitigationsAt())
+                .isEqualTo(5);
+        assertThat(check(config, standard, "swing.alone").lastingMitigations()).isFalse();
+    }
+
+    @Test
+    void lastingMitigationsThatAreOffByDefaultStartWithEitherSetting() throws Exception {
+        CheckRegistry standard = CheckRegistry.standard();
+        RookConfig config = checks(standard, """
+                checks:
+                  swing.alone: { lasting-mitigations: true }
+                  swing.use: { lasting-mitigations-at: 10 }
+                  place.raycast: { lasting-mitigations: false, lasting-mitigations-at: 10 }
+                """);
+
+        assertThat(problems).isEmpty();
+        assertThat(check(config, standard, "swing.alone").lastingMitigations()).isTrue();
+        assertThat(check(config, standard, "swing.alone").lastingMitigationsAt())
+                .isEqualTo(3);
+        assertThat(check(config, standard, "swing.use").lastingMitigations()).isTrue();
+        assertThat(check(config, standard, "swing.use").lastingMitigationsAt()).isEqualTo(10);
+        assertThat(check(config, standard, "swing.click").lastingMitigations()).isFalse();
+        assertThat(check(config, standard, "place.raycast").lastingMitigations())
+                .isFalse();
     }
 
     @Test
@@ -386,7 +486,7 @@ class RookConfigReaderTest {
         assertThat(problems).isEmpty();
         assertThat(punishment(config, standard, "break.limit")).containsExactly("ban at 12");
         assertThat(check(config, standard, "break.limit").alert()).isEqualTo(new Threshold(1, 5));
-        assertThat(punishment(config, standard, "timer.slow")).containsExactly("ban at 15");
+        assertThat(punishment(config, standard, "timer.slow")).containsExactly("ban at 20");
         assertThat(check(config, standard, "timer.slow").alert()).isEqualTo(new Threshold(40, 50));
     }
 
@@ -402,13 +502,21 @@ class RookConfigReaderTest {
 
         assertThat(problems)
                 .containsExactly("Failed to read checks.attack.reach.preset in checks.yml: unknown preset ban-slow");
-        assertThat(punishment(config, standard, "break.limit")).containsExactly("ban at 3");
-        assertThat(punishment(config, standard, "attack.reach")).containsExactly("ban at 5");
+        assertThat(punishment(config, standard, "break.limit")).containsExactly("ban at 10");
+        assertThat(punishment(config, standard, "attack.reach")).containsExactly("ban at 50");
     }
 
     private RookConfig checks(CheckRegistry registry, String text) throws IOException {
         Files.writeString(folder.resolve("checks.yml"), "version: 1\n" + text);
         return new RookConfigReader(folder, registry, problems::add).read().config();
+    }
+
+    private static int banLevel(RookConfig config, CheckRegistry registry, CheckInfo check) {
+        return check(config, registry, check.configName()).punish().stream()
+                .mapToInt(step -> step.threshold().at())
+                .filter(level -> level > 0)
+                .min()
+                .orElse(Integer.MAX_VALUE);
     }
 
     private static CheckConfig check(RookConfig config, CheckRegistry registry, String name) {

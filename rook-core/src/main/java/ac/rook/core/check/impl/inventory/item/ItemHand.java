@@ -23,7 +23,9 @@ public final class ItemHand implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Item", "Hand", "Used a hand that does not exist")
             .alertAt(5, 10)
-            .banAt(20)
+            .banAt(50)
+            .gradualMitigations()
+            .lastingMitigationsAt(5)
             .withFamily();
 
     private static final int NONE = 0;

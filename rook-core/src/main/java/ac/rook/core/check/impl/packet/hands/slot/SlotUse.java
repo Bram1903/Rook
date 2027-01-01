@@ -22,7 +22,7 @@ public final class SlotUse implements PacketCheck<SetCarriedItem> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Slot", "Use", "Used an item before switching slot")
             .alertAt(1, 5)
-            .banAt(3)
+            .banAt(5)
             .withFamily();
 
     @Override

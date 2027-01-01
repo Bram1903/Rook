@@ -66,6 +66,19 @@ The [wiki](https://github.com/Bram1903/Rook/wiki) has every [setting](https://gi
 [command](https://github.com/Bram1903/Rook/wiki/Commands-and-Permissions), and the
 [API](https://github.com/Bram1903/Rook/wiki/API) for your own plugins.
 
+<details>
+<summary>Ready-made configs</summary>
+
+| Config | Description |
+|---|---|
+| Default | Built in, nothing to install |
+| [Aggressive](configs/aggressive/checks.yml) | Bans sooner and for more checks |
+
+To use Aggressive, replace `plugins/Rook/checks.yml` with it, set `checks.punish` to `true` in `config.yml` and run
+`/rook reload`.
+
+</details>
+
 ## Support
 
 Look in the [FAQ](https://github.com/Bram1903/Rook/wiki/FAQ) first, or ask in **#community-help** on

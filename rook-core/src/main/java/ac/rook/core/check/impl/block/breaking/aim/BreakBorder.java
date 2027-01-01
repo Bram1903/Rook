@@ -21,7 +21,9 @@ public final class BreakBorder implements PacketCheck<PlayerAction> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.BLOCK, "Break", "Border", "Broke a block outside the world border")
             .alertAt(3, 10)
-            .banAt(10);
+            .banAt(20)
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     @Override
     public PacketTypes<PlayerAction> packetTypes() {

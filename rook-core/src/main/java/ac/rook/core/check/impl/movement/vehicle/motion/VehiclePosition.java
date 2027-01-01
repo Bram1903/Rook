@@ -21,7 +21,6 @@ public final class VehiclePosition implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.MOVEMENT, "Vehicle", "Position", "Moved separately from the vehicle while riding")
             .alertAt(3, 10)
-            .banAt(10)
             .withFamily();
 
     @Override

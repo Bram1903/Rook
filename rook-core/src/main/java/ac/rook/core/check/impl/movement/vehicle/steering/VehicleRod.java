@@ -16,7 +16,6 @@ public final class VehicleRod extends SteeringCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.MOVEMENT, "Vehicle", "Rod", "Steered a mount without holding the right item")
             .alertAt(3, 10)
-            .banAt(10)
             .withFamily();
 
     @Override

@@ -23,7 +23,9 @@ public final class ActionBlock implements PacketCheck<ServerboundPacket>, TickEn
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Action", "Block", "Used an item without clicking the block first")
             .alertAt(3, 10)
-            .banAt(10);
+            .banAt(20)
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     private boolean clicked;
 

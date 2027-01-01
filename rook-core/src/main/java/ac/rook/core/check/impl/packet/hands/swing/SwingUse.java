@@ -32,7 +32,8 @@ public final class SwingUse implements PacketCheck<ServerboundPacket>, PongCheck
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Swing", "Use", "Threw an item without swinging")
             .alertAt(3, 10)
-            .banAt(10);
+            .gradualMitigations()
+            .withoutLastingMitigations();
 
     private @Nullable InteractionHand due;
 

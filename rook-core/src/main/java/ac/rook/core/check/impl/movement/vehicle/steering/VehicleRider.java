@@ -20,7 +20,6 @@ public final class VehicleRider implements PacketCheck<ServerboundMoveVehicle> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.MOVEMENT, "Vehicle", "Rider", "Moved a vehicle without controlling it")
             .alertAt(3, 10)
-            .banAt(10)
             .withFamily();
 
     @Override

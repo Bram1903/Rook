@@ -30,7 +30,8 @@ public final class BreakRaycast implements PacketCheck<PlayerAction>, TickEndChe
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.BLOCK, "Break", "Raycast", "Broke a block without looking at it")
             .alertAt(1, 5)
-            .banAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     private static final int MISS_TIME = 10; // Minecraft.startAttack
 

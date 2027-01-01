@@ -20,7 +20,7 @@ public final class InventoryGlide implements PacketCheck<PlayerCommand> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Inventory", "Glide", "Started gliding with an inventory open")
             .alertAt(3, 10)
-            .banAt(10)
+            .banAt(15)
             .withFamily();
 
     @Override

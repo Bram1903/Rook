@@ -27,7 +27,7 @@ public final class SlotBreak implements PacketCheck<ServerboundPacket>, TickEndC
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Slot", "Break", "Broke a block before switching slot")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(10);
 
     private boolean started;
     private boolean switched;

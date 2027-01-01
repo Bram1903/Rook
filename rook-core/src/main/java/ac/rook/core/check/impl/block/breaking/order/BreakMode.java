@@ -22,7 +22,9 @@ public final class BreakMode implements PacketCheck<PlayerAction> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.BLOCK, "Break", "Mode", "Broke a block in the wrong game mode")
             .alertAt(1, 5)
-            .banAt(3);
+            .banAt(10)
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     @Override
     public PacketTypes<PlayerAction> packetTypes() {

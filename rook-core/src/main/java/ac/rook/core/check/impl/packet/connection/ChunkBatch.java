@@ -23,7 +23,7 @@ public final class ChunkBatch implements PacketCheck<ChunkBatchReceived>, PongCh
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Chunk", "Batch", "Acknowledged chunk batches out of order")
             .alertAt(1, 5)
-            .banAt(3);
+            .banAt(10);
 
     @Override
     public PacketTypes<ChunkBatchReceived> packetTypes() {

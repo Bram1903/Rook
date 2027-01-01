@@ -16,7 +16,6 @@ public final class VehicleSaddle extends SteeringCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.MOVEMENT, "Vehicle", "Saddle", "Steered a mount without a saddle")
             .alertAt(3, 10)
-            .banAt(10)
             .withFamily();
 
     @Override

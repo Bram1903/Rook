@@ -24,7 +24,8 @@ public final class ActionUse implements PacketCheck<ServerboundPacket>, TickEndC
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Action", "Use", "Used an item instead of clicking the target")
             .alertAt(3, 10)
-            .banAt(10);
+            .gradualMitigations()
+            .withoutLastingMitigations();
 
     private boolean clicked;
     private boolean usedFirst;

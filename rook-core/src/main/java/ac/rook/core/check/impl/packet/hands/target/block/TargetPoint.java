@@ -29,7 +29,9 @@ public final class TargetPoint implements TickEndCheck, PacketCheck<ServerboundP
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Target", "Point", "Targeted two points at once")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(50)
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     private long block = PickTargets.NO_BLOCK;
     private @Nullable Direction face;

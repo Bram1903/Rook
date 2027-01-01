@@ -19,7 +19,8 @@ public final class BreakAttack implements TickEndCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.BLOCK, "Break", "Attack", "Attacked while breaking a block")
             .alertAt(1, 5)
-            .banAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     @Override
     public void tickEnd(RookPlayer player) {

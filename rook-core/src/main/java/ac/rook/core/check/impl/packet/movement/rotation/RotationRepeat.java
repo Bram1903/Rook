@@ -18,7 +18,8 @@ public final class RotationRepeat implements RotationCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Rotation", "Repeat", "Sent the same rotation twice")
             .alertAt(1, 5)
-            .banAt(3);
+            .gradualMitigations()
+            .withoutLastingMitigations();
 
     @Override
     public void rotation(RookPlayer player, Rotation rotation) {

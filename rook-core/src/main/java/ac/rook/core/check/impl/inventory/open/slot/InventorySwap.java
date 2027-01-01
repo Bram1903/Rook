@@ -20,7 +20,7 @@ public final class InventorySwap implements PacketCheck<PlayerAction> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Inventory", "Swap", "Swapped hands with an inventory open")
             .alertAt(3, 10)
-            .banAt(10)
+            .banAt(15)
             .withFamily();
 
     @Override

@@ -17,7 +17,7 @@ public final class InventorySwing implements TickEndCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Inventory", "Swing", "Swung with an inventory open")
             .alertAt(3, 10)
-            .banAt(10)
+            .banAt(15)
             .withFamily();
 
     @Override

@@ -19,7 +19,7 @@ public final class SlotLimit implements PacketCheck<SetCarriedItem> {
 
     public static final CheckInfo INFO = CheckInfo.of(CheckCategory.PACKET, "Slot", "Limit", "Switched slot too often")
             .alertAt(1, 5)
-            .banAt(3);
+            .banAt(5);
 
     @Override
     public PacketTypes<SetCarriedItem> packetTypes() {

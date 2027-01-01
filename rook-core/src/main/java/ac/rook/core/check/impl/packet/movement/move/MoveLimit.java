@@ -19,7 +19,7 @@ public final class MoveLimit implements PacketCheck<MovePlayer> {
 
     public static final CheckInfo INFO = CheckInfo.of(CheckCategory.PACKET, "Move", "Limit", "Sent too many movements")
             .alertAt(3, 10)
-            .banAt(10);
+            .banAt(20);
 
     @Override
     public PacketTypes<MovePlayer> packetTypes() {

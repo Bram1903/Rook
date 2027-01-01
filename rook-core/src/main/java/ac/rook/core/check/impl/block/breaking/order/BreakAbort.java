@@ -27,7 +27,9 @@ public final class BreakAbort implements PacketCheck<PlayerAction>, TickEndCheck
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.BLOCK, "Break", "Abort", "Stopped breaking a block without starting it")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(20)
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     private boolean known;
     private long started = PickTargets.NO_BLOCK;

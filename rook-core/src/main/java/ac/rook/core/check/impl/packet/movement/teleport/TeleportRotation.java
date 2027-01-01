@@ -19,7 +19,7 @@ public final class TeleportRotation implements RotationCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Teleport", "Rotation", "Accepted a teleport with the wrong rotation")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(20);
 
     @Override
     public void rotation(RookPlayer player, Rotation rotation) {

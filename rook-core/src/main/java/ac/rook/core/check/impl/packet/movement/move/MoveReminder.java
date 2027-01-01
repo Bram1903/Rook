@@ -17,8 +17,7 @@ public final class MoveReminder implements SimulatedTickCheck {
 
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Move", "Reminder", "Skipped a position packet vanilla always sends")
-            .alertAt(5, 10)
-            .banAt(20);
+            .alertAt(5, 10);
 
     private int ticks;
 

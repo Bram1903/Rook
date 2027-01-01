@@ -55,6 +55,7 @@ class RookConfigTest {
                         true,
                         false,
                         true,
+                        3,
                         new Threshold(3, 10),
                         true,
                         List.of(new PunishmentStep(new Threshold(10, 0), "kick")),
@@ -73,6 +74,7 @@ class RookConfigTest {
     void writesTheSettingsADecisionReadsWithACommandByItsNameAlone() {
         assertThat(config.settings(REGISTRY).sequencedEntrySet())
                 .containsExactly(
+                        Map.entry("checks.keep-alive.lasting-mitigations-at", "3"),
                         Map.entry("checks.keep-alive.enabled", "true"),
                         Map.entry("checks.keep-alive.mitigate", "false"),
                         Map.entry("checks.keep-alive.lasting-mitigations", "true"),

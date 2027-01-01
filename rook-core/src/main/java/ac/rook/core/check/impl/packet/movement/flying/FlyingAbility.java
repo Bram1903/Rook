@@ -20,7 +20,7 @@ public final class FlyingAbility implements PacketCheck<ServerboundPlayerAbiliti
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Flying", "Ability", "Started flying without being allowed to")
             .alertAt(1, 5)
-            .banAt(3);
+            .banAt(20);
 
     @Override
     public PacketTypes<ServerboundPlayerAbilities> packetTypes() {

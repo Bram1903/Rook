@@ -21,7 +21,7 @@ public final class InventorySlot implements PacketCheck<SetCarriedItem> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Inventory", "Slot", "Switched slot with an inventory open")
             .alertAt(3, 10)
-            .banAt(10)
+            .banAt(15)
             .withFamily();
 
     @Override

@@ -18,7 +18,9 @@ public final class PostInventory implements TickOrderCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Post", "Inventory", "Used the inventory after input or movement")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(10)
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     @Override
     public OrderViolation orderViolation() {

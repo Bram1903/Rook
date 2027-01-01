@@ -18,7 +18,7 @@ public final class PostBreak implements TickOrderCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Post", "Break", "Broke a block after input or movement")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(10);
 
     @Override
     public OrderViolation orderViolation() {

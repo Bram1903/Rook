@@ -22,7 +22,9 @@ public final class TargetFace implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Target", "Face", "Clicked a block side that does not exist")
             .alertAt(1, 5)
-            .banAt(3);
+            .banAt(10)
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     private static final int FACES = 6;
 

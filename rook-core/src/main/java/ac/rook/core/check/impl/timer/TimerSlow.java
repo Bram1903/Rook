@@ -18,7 +18,7 @@ public final class TimerSlow implements PongCheck {
 
     public static final CheckInfo INFO = CheckInfo.of(CheckCategory.TIMER, "Timer", "Slow", "Game ran too slow")
             .alertAt(3, 10)
-            .banAt(15);
+            .banAt(20);
 
     @Override
     public void pong(RookPlayer player, Pong packet) {

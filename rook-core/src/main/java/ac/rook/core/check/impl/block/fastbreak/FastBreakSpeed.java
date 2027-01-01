@@ -18,7 +18,7 @@ public final class FastBreakSpeed implements TickEndCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.BLOCK, "FastBreak", "Speed", "Broke a block too fast")
             .alertAt(3, 10)
-            .banAt(10);
+            .banAt(20);
 
     @Override
     public void tickEnd(RookPlayer player) {

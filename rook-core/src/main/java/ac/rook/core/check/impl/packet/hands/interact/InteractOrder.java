@@ -25,7 +25,9 @@ public final class InteractOrder implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Interact", "Order", "Interacted in the wrong order")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(10)
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     private boolean pointSent;
     private int pointEntityId;

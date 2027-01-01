@@ -23,7 +23,7 @@ public final class InventoryMount implements PacketCheck<ContainerClick>, TickEn
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Inventory", "Mount", "Clicked the wrong inventory while riding")
             .alertAt(3, 10)
-            .banAt(10)
+            .banAt(15)
             .withFamily();
 
     private boolean screenClosed;
