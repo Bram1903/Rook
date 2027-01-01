@@ -44,6 +44,7 @@ val staffPermissions =
         "rook.gui.recordings" to "See and share the saved recordings in the GUI",
         "rook.gui.recordings.download" to "Export recordings",
         "rook.gui.recordings.delete" to "Delete saved recordings in the GUI",
+        "rook.command.info" to "See the client, mods, flags and mitigations of a player with /rook info",
         "rook.command.mods" to "See the detected mods of a player with /rook mods",
         "rook.command.reload" to "Reload the configuration with /rook reload",
         "rook.command.webhook" to "Send a test message with /rook webhook test",

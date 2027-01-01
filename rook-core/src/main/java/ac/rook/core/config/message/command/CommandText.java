@@ -30,6 +30,7 @@ public record CommandText(
         RecordText record,
         ReplayText replay,
         DebugText debug,
+        InfoText info,
         ModsText mods,
         ReloadText reload,
         WebhookText webhook) {
@@ -46,6 +47,7 @@ public record CommandText(
             RecordText.DEFAULT,
             ReplayText.DEFAULT,
             DebugText.DEFAULT,
+            InfoText.DEFAULT,
             ModsText.DEFAULT,
             ReloadText.DEFAULT,
             WebhookText.DEFAULT);

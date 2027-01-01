@@ -114,7 +114,7 @@ public final class StandardCommands implements AutoCloseable {
         registry = CommandRegistry.of(
                 GuiCommands.of(null, null),
                 AlertCommands.of(config, viewers, users),
-                InfoCommands.of(config, null),
+                InfoCommands.of(config, null, users),
                 ServerCommands.of(config, reload, webhooks),
                 RecordCommands.of(config, requests, recordings, exports(folder), List::of),
                 ReplayCommands.of(config, replays(rookProtocol), viewers),

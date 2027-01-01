@@ -11,17 +11,11 @@ import ac.rook.core.config.message.Message;
 import ac.rook.plugin.text.Placeholders;
 
 import java.time.Duration;
-import java.time.temporal.ChronoUnit;
 import java.util.Optional;
 
 record TimedLine(String name, Optional<Duration> remaining) {
 
-    private static final long ALMOST_SECOND_NANOS = 999_999_999;
-
     String left(Message noEnd) {
-        return remaining
-                .map(left ->
-                        DurationText.text(left.plusNanos(ALMOST_SECOND_NANOS).truncatedTo(ChronoUnit.SECONDS)))
-                .orElseGet(() -> Placeholders.plain(Placeholders.message(noEnd)));
+        return remaining.map(DurationText::roundedUp).orElseGet(() -> Placeholders.plain(Placeholders.message(noEnd)));
     }
 }

@@ -7,8 +7,11 @@
 package ac.rook.core.config;
 
 import java.time.Duration;
+import java.time.temporal.ChronoUnit;
 
 public final class DurationText {
+
+    private static final long ALMOST_SECOND_NANOS = 999_999_999;
 
     private DurationText() {}
 
@@ -18,6 +21,10 @@ public final class DurationText {
                 + part(duration.toMinutesPart(), "m")
                 + part(duration.toSecondsPart(), "s");
         return text.isEmpty() ? "0s" : text;
+    }
+
+    public static String roundedUp(Duration duration) {
+        return text(duration.plusNanos(ALMOST_SECOND_NANOS).truncatedTo(ChronoUnit.SECONDS));
     }
 
     private static String part(long number, String unit) {

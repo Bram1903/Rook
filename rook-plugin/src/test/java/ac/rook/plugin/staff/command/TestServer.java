@@ -31,7 +31,10 @@ public final class TestServer {
             });
 
     public TestSender join(String name, String... permissions) {
-        TestSender player = TestSender.player(name, permissions);
+        return join(TestSender.player(name, permissions));
+    }
+
+    public TestSender join(TestSender player) {
         online.add(player);
         return player;
     }
