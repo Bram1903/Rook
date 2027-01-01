@@ -49,6 +49,7 @@ public final class CheckConfigReader {
 
     private static CheckConfig defaults(CheckDefaults defaults) {
         return CheckConfig.DEFAULT
+                .withLastingLevel(defaults.lastingLevel())
                 .withAlert(defaults.alert())
                 .withAlertApart(!defaults.together())
                 .withPunish(PunishmentStep.banAt(defaults.banLevel()))

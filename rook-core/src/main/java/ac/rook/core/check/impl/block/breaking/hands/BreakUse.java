@@ -25,7 +25,7 @@ public final class BreakUse implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.BLOCK, "Break", "Use", "Used an item while breaking")
             .alertAt(1, 5)
-            .banAt(5);
+            .lastingAt(5);
 
     @Override
     public PacketTypes<ServerboundPacket> packetTypes() {

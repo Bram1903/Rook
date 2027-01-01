@@ -19,8 +19,7 @@ public final class FlyingRepeat implements PacketCheck<ServerboundPlayerAbilitie
 
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Flying", "Repeat", "Sent the same flying state twice")
-            .alertAt(5, 10)
-            .banAt(20);
+            .alertAt(5, 10);
 
     @Override
     public PacketTypes<ServerboundPlayerAbilities> packetTypes() {

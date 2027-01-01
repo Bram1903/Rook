@@ -20,7 +20,7 @@ public final class InputRepeat implements PacketCheck<PlayerInput> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Input", "Repeat", "Sent the same input twice")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(10);
 
     @Override
     public PacketTypes<PlayerInput> packetTypes() {

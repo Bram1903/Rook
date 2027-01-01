@@ -20,7 +20,8 @@ public final class ClickCreative implements PacketCheck<SetCreativeModeSlot> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Click", "Creative", "Took a creative item outside creative mode")
             .alertAt(3, 10)
-            .banAt(10);
+            .banAt(10)
+            .lastingAt(5);
 
     @Override
     public PacketTypes<SetCreativeModeSlot> packetTypes() {

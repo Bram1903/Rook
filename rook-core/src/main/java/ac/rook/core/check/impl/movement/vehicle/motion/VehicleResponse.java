@@ -20,7 +20,6 @@ public final class VehicleResponse implements PacketCheck<ServerboundMoveVehicle
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.MOVEMENT, "Vehicle", "Response", "Moved the vehicle away from its server position")
             .alertAt(3, 10)
-            .banAt(10)
             .withFamily();
 
     @Override

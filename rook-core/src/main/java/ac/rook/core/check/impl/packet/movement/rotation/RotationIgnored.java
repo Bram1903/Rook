@@ -18,7 +18,8 @@ public final class RotationIgnored implements PongCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Rotation", "Ignored", "Ignored a rotation set by the server")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(20)
+            .lastingAt(5);
 
     private long ignored;
 

@@ -9,7 +9,6 @@ package ac.rook.core.check.impl.connection;
 import ac.rook.core.check.info.CheckCategory;
 import ac.rook.core.check.info.CheckInfo;
 import ac.rook.core.check.type.tick.TickEndCheck;
-import ac.rook.core.mitigation.Mitigation;
 import ac.rook.core.mitigation.MitigationLadder;
 import ac.rook.core.player.RookPlayer;
 import ac.rook.core.player.connection.latency.blink.CombatBursts;
@@ -20,9 +19,10 @@ public final class FakeLag implements TickEndCheck {
 
     public static final CheckInfo INFO = CheckInfo.of(CheckCategory.CONNECTION, "Fake Lag", "Delayed packets in combat")
             .asHeuristic()
-            .alertAt(3, 10);
+            .alertAt(3, 10)
+            .lastingAt(5);
 
-    private static final double SUSPICIOUS = Math.log(1.0E3); // one in as many by chance, less damage and no flag
+    private static final double SUSPICIOUS = Math.log(1.0E3); // one in as many by chance, which is no flag
     private static final double CERTAIN = Math.log(1.0E5);
 
     private final CombatBursts bursts = new CombatBursts();
@@ -33,11 +33,16 @@ public final class FakeLag implements TickEndCheck {
             return;
         }
         if (bursts.evidence() < CERTAIN) {
-            player.mitigations().mitigate(Mitigation.ATTACK_DAMAGE_LONG);
+            MitigationLadder.COMBAT.climb(player, level(player));
             return;
         }
         String details = String.format(Locale.ROOT, "evidence %.1f of %.1f", bursts.evidence(), CERTAIN);
         bursts.lowerTo(SUSPICIOUS);
         flagAndMitigate(player, MitigationLadder.COMBAT, details);
+    }
+
+    private static int level(RookPlayer player) {
+        return player.violations()
+                .level(player.checks().calling(), player.checks().nanos());
     }
 }

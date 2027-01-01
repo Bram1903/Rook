@@ -28,7 +28,7 @@ public final class Loaded implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Loaded", "Moved or interacted before the world loaded")
             .alertAt(3, 10)
-            .banAt(10);
+            .banAt(20);
 
     @Override
     public PacketTypes<ServerboundPacket> packetTypes() {

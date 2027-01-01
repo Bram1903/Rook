@@ -22,7 +22,6 @@ public final class VehicleRowing implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.MOVEMENT, "Vehicle", "Rowing", "Used their hands while rowing a boat")
             .alertAt(3, 10)
-            .banAt(10)
             .withFamily();
 
     @Override

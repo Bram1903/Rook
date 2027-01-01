@@ -20,13 +20,13 @@ public final class PongTick implements PongCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Pong", "Tick", "Sent a pong in the middle of a tick")
             .alertAt(5, 10)
-            .banAt(20);
+            .lastingAt(0);
 
     @Override
     public void pong(RookPlayer player, Pong packet) {
         TickOrder order = player.tickOrder();
         if (order.broke(OrderViolation.PONG_TICK)) {
-            flagAndMitigate(player, MitigationLadder.SETBACK, MitigationLadder.ATTACK, order.describe(packet));
+            flagAndMitigate(player, MitigationLadder.ATTACK, order.describe(packet));
         }
     }
 }

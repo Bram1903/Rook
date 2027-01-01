@@ -23,7 +23,7 @@ public final class BreakReach implements BlockHitCheck<PlayerAction> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.BLOCK, "Break", "Reach", "Broke a block out of reach")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(10);
 
     @Override
     public PacketTypes<PlayerAction> packetTypes() {

@@ -22,7 +22,7 @@ public final class TargetEntity implements TickEndCheck, PacketCheck<Serverbound
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Target", "Entity", "Targeted two entities at once")
             .alertAt(1, 5)
-            .banAt(3);
+            .banAt(5);
 
     private int entityId = PickTargets.NO_ENTITY;
 

@@ -23,7 +23,7 @@ public final class SpectatorTeleport implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Spectator", "Teleport", "Used the spectator teleport outside spectator mode")
             .alertAt(3, 10)
-            .banAt(10);
+            .banAt(20);
 
     @Override
     public PacketTypes<ServerboundPacket> packetTypes() {

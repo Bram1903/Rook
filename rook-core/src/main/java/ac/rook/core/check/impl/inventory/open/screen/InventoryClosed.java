@@ -23,7 +23,7 @@ public final class InventoryClosed implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Inventory", "Closed", "Clicked a closed inventory")
             .alertAt(3, 10)
-            .banAt(10)
+            .banAt(15)
             .withFamily();
 
     @Override

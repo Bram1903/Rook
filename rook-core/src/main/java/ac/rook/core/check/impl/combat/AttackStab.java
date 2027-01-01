@@ -27,7 +27,7 @@ public final class AttackStab implements PacketCheck<ServerboundPacket>, TickEnd
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.COMBAT, "Attack", "Stab", "Stabbed without a spear or hit with one")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(10);
 
     private boolean stabbed;
 

@@ -91,7 +91,7 @@ public interface RookCheck {
      * Returns whether the check may start a mitigation of a second or longer.
      *
      * @return {@code true} unless {@code mitigate} or {@code lasting-mitigations} is off for this check or for all
-     *     checks
+     *     checks, or {@code lasting-mitigations-at} is 0 for this check
      * @since 1.0.0
      */
     @ApiStatus.Experimental

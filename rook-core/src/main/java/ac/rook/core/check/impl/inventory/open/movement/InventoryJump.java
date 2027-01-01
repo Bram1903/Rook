@@ -19,7 +19,7 @@ public final class InventoryJump implements TickEndCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Inventory", "Jump", "Jumped with an inventory open")
             .alertAt(3, 10)
-            .banAt(10)
+            .banAt(15)
             .withFamily();
 
     // LocalPlayer.canAutoJump: an auto jump holds the key for one tick, which may be the first with the screen open

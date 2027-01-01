@@ -26,7 +26,6 @@ public final class VehicleJump implements PacketCheck<PlayerCommand> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.MOVEMENT, "Vehicle", "Jump", "Made an impossible jump on a mount")
             .alertAt(3, 10)
-            .banAt(10)
             .withFamily();
 
     private static final Set<EntityType> NEVER_JUMP =

@@ -19,7 +19,8 @@ public final class BreakSwing implements TickEndCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.BLOCK, "Break", "Swing", "Broke a block without swinging")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(10)
+            .lastingAt(5);
 
     @Override
     public void tickEnd(RookPlayer player) {

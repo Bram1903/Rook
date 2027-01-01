@@ -19,7 +19,6 @@ public final class VehicleMissing implements TickEndCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.MOVEMENT, "Vehicle", "Missing", "Did not send a movement of the vehicle")
             .alertAt(3, 10)
-            .banAt(10)
             .withFamily();
 
     @Override

@@ -17,7 +17,7 @@ public final class RotationPitch extends RotationPacketCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Rotation", "Pitch", "Sent an impossible pitch")
             .alertAt(1, 5)
-            .banAt(3);
+            .banAt(10);
 
     @Override
     @Nullable

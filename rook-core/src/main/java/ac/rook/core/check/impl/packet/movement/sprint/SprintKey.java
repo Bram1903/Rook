@@ -9,7 +9,6 @@ package ac.rook.core.check.impl.packet.movement.sprint;
 import ac.rook.core.check.info.CheckCategory;
 import ac.rook.core.check.info.CheckInfo;
 import ac.rook.core.check.type.tick.SimulatedTickCheck;
-import ac.rook.core.mitigation.MitigationLadder;
 import ac.rook.core.player.RookPlayer;
 import ac.rook.core.simulation.tick.Tick;
 import ac.rook.protocol.release.Release;
@@ -29,7 +28,7 @@ public final class SprintKey implements SimulatedTickCheck {
         Tick tick = player.simulation().result().tick();
         boolean noKey = !tick.keys().any(Input::sprint) && tick.previousKeys().all(Input::forwardImpulse);
         if (player.flags().sprintStarted() && noKey && !slowedBefore && keysKnown(player, tick)) {
-            flagAndMitigate(player, MitigationLadder.SPRINT, "");
+            flag(player);
         }
         slowedBefore = player.user().protocol().isBefore(Release.V1_21_5) && maySlow(tick);
     }

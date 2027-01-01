@@ -24,7 +24,8 @@ public final class TargetType implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Target", "Type", "Targeted an entity that cannot be hit")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(10)
+            .lastingAt(5);
 
     @Override
     public PacketTypes<ServerboundPacket> packetTypes() {

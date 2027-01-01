@@ -28,7 +28,7 @@ public final class MenuClosed implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Menu", "Closed", "Used a menu that is not open")
             .alertAt(3, 10)
-            .banAt(10)
+            .lastingAt(0)
             .withFamily();
 
     private static final int CRAFTER_SLOTS = 9; // CrafterMenu.SLOT_COUNT

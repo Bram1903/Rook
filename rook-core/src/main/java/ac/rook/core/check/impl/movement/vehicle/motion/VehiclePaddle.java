@@ -24,7 +24,6 @@ public final class VehiclePaddle implements PacketCheck<PaddleBoat>, SimulatedTi
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.MOVEMENT, "Vehicle", "Paddle", "Paddled differently than the pressed keys")
             .alertAt(3, 10)
-            .banAt(10)
             .withFamily();
 
     @Override

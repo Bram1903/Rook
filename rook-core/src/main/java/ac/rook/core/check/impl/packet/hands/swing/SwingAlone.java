@@ -21,7 +21,7 @@ public final class SwingAlone implements TickEndCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Swing", "Alone", "Swung at a target without attacking or breaking it")
             .alertAt(3, 10)
-            .banAt(10);
+            .lastingAt(0);
 
     private static final double BORDER_CLEARANCE = 16.0;
 

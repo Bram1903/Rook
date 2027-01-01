@@ -26,7 +26,7 @@ public final class PlacePoint implements PacketCheck<UseItemOn>, TickEndCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.BLOCK, "Place", "Point", "Clicked outside the hitbox of a block")
             .alertAt(3, 10)
-            .banAt(10);
+            .lastingAt(5);
 
     @Override
     public PacketTypes<UseItemOn> packetTypes() {

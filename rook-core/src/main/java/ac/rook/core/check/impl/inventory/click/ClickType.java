@@ -21,7 +21,8 @@ public final class ClickType implements PacketCheck<ContainerClick> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Click", "Type", "Sent an impossible inventory click")
             .alertAt(3, 10)
-            .banAt(10);
+            .banAt(15)
+            .lastingAt(5);
 
     @Override
     public PacketTypes<ContainerClick> packetTypes() {

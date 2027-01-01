@@ -22,7 +22,7 @@ public final class CommandWake implements PacketCheck<PlayerCommand>, TickEndChe
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Command", "Wake", "Left a bed without being in one")
             .alertAt(1, 5)
-            .banAt(3);
+            .banAt(10);
 
     private boolean mayHaveSlept;
 

@@ -21,7 +21,7 @@ public final class MoveSmall implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Move", "Small", "Sent a movement smaller than vanilla sends")
             .alertAt(1, 5)
-            .banAt(5);
+            .lastingAt(0);
 
     @Override
     public PacketTypes<ServerboundPacket> packetTypes() {

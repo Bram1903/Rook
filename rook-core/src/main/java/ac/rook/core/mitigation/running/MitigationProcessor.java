@@ -15,6 +15,7 @@ import ac.rook.core.config.RookConfig;
 import ac.rook.core.mitigation.Mitigation;
 import ac.rook.core.mitigation.MitigationActions;
 import ac.rook.core.mitigation.MitigationListener;
+import ac.rook.core.mitigation.MitigationStage;
 import ac.rook.core.mitigation.MitigationType;
 import ac.rook.core.mitigation.recorded.EndedMitigation;
 import ac.rook.core.mitigation.recorded.StartedMitigation;
@@ -122,9 +123,18 @@ public final class MitigationProcessor {
         }
     }
 
+    public MitigationStage stage(int level) {
+        return MitigationStage.of(
+                level, config.current().check(player.checks().calling()).lastingLevel());
+    }
+
+    public boolean gradual() {
+        return registry.info(player.checks().calling()).defaults().gradual();
+    }
+
     private boolean mayLast(int check) {
         RookConfig current = config.current();
-        return current.violations().lastingMitigations() && current.check(check).lastingMitigations();
+        return current.violations().lastingMitigations() && current.check(check).mayLast();
     }
 
     private boolean stillAllowed(Mitigation mitigation, long nanos) {

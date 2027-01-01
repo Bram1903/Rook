@@ -25,7 +25,7 @@ public final class MenuButton implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Menu", "Button", "Clicked a menu button that does not exist")
             .alertAt(3, 10)
-            .banAt(10)
+            .lastingAt(5)
             .withFamily();
 
     private static final int ENCHANTMENTS = 3; // EnchantmentMenu.costs

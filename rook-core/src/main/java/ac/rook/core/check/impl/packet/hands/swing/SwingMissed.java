@@ -23,7 +23,8 @@ public final class SwingMissed implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Swing", "Missed", "Attacked in the tick of a missed swing")
             .alertAt(3, 10)
-            .banAt(10);
+            .banAt(20)
+            .lastingAt(5);
 
     @Override
     public PacketTypes<ServerboundPacket> packetTypes() {

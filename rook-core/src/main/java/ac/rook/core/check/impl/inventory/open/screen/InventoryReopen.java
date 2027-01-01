@@ -25,7 +25,7 @@ public final class InventoryReopen implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Inventory", "Reopen", "Clicked an inventory closed in the same tick")
             .alertAt(3, 10)
-            .banAt(10)
+            .banAt(15)
             .withFamily();
 
     private int closes;

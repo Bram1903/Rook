@@ -18,7 +18,7 @@ public final class FastBreakTool implements TickEndCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.BLOCK, "FastBreak", "Tool", "Switched item while breaking")
             .alertAt(3, 10)
-            .banAt(10);
+            .banAt(20);
 
     @Override
     public void tickEnd(RookPlayer player) {

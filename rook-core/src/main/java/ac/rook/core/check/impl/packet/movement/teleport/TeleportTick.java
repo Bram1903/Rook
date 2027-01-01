@@ -18,7 +18,8 @@ public final class TeleportTick implements TickOrderCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Teleport", "Tick", "Accepted a teleport in the middle of a tick")
             .alertAt(3, 10)
-            .banAt(10);
+            .banAt(20)
+            .lastingAt(5);
 
     @Override
     public OrderViolation orderViolation() {

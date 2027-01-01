@@ -45,9 +45,7 @@ public enum MitigationLadder {
     PACKET,
     NONE;
 
-    private static final int MAX_SHORT_LEVEL = 2;
-    private static final int MAX_LOW_LEVEL = 2;
-    private static final int MAX_MIDDLE_LEVEL = 5;
+    private static final int RIDE_LEVEL = 3;
 
     public static MitigationLadder of(ServerboundPacket packet) {
         return switch (packet) {
@@ -97,25 +95,39 @@ public enum MitigationLadder {
             return;
         }
         MitigationProcessor mitigations = player.mitigations();
+        MitigationStage stage = mitigations.stage(level);
         switch (this) {
-            case HIT -> hit(mitigations, level);
-            case ATTACK -> attack(mitigations, level);
-            case COMBAT -> combat(mitigations, level);
-            case INTERACT -> mitigate(mitigations, level, Mitigation.INTERACT_SHORT, Mitigation.INTERACT_LONG);
-            case ITEM_USE -> mitigate(mitigations, level, Mitigation.ITEM_USE_SHORT, Mitigation.ITEM_USE_LONG);
-            case SLOT -> mitigate(mitigations, level, Mitigation.SLOT_SHORT, Mitigation.SLOT_LONG);
-            case SPRINT -> mitigate(mitigations, level, Mitigation.SPRINT_SHORT, Mitigation.SPRINT_LONG);
-            case INVENTORY ->
-                mitigate(mitigations, level, Mitigation.INVENTORY_CLICK_SHORT, Mitigation.INVENTORY_CLICK_LONG);
-            case BREAK -> mitigate(mitigations, level, Mitigation.BLOCK_BREAK_SHORT, Mitigation.BLOCK_BREAK_LONG);
-            case PLACE -> mitigate(mitigations, level, Mitigation.BLOCK_PLACE_SHORT, Mitigation.BLOCK_PLACE_LONG);
-            case GLIDE -> mitigate(mitigations, level, Mitigation.GLIDE_SHORT, Mitigation.GLIDE_LONG);
+            case HIT -> hit(mitigations, stage);
+            case ATTACK -> attack(mitigations, stage);
+            case COMBAT -> combat(mitigations, stage);
+            case INTERACT ->
+                mitigate(
+                        mitigations,
+                        stage,
+                        Mitigation.INTERACT_SHORT,
+                        Mitigation.INTERACT_LONG,
+                        Mitigation.INTERACT_LONGEST);
+            case ITEM_USE -> itemUse(mitigations, stage);
+            case SLOT ->
+                mitigate(mitigations, stage, Mitigation.SLOT_SHORT, Mitigation.SLOT_LONG, Mitigation.SLOT_LONGEST);
+            case SPRINT ->
+                mitigate(
+                        mitigations,
+                        stage,
+                        Mitigation.SPRINT_CANCELLED,
+                        Mitigation.SPRINT_SHORT,
+                        Mitigation.SPRINT_LONG);
+            case INVENTORY -> inventory(mitigations, stage);
+            case BREAK -> blockBreak(mitigations, stage);
+            case PLACE -> blockPlace(mitigations, stage);
+            case GLIDE ->
+                mitigate(mitigations, stage, Mitigation.GLIDE_SHORT, Mitigation.GLIDE_LONG, Mitigation.GLIDE_LONGEST);
             case MOVEMENT -> {
                 mitigations.mitigate(Mitigation.MOVE_CANCELLED);
                 setback(player, level);
             }
-            case GROUND -> ground(mitigations, level);
-            case TICK -> tick(mitigations, level);
+            case GROUND -> ground(mitigations, stage);
+            case TICK -> tick(mitigations, stage);
             case SETBACK -> setback(player, level);
             case PACKET -> mitigations.mitigate(Mitigation.PACKET_CANCELLED);
             case NONE -> {}
@@ -123,37 +135,70 @@ public enum MitigationLadder {
     }
 
     // who hits what a player cannot goes on with it, and most of the hits between two flags are not flagged
-    private static void hit(MitigationProcessor mitigations, int level) {
-        attack(mitigations, level);
-        if (level > MAX_MIDDLE_LEVEL) {
+    private static void hit(MitigationProcessor mitigations, MitigationStage stage) {
+        attack(mitigations, stage);
+        if (stage == MitigationStage.LONGEST) {
             mitigations.mitigate(Mitigation.ATTACK_DAMAGE_LONG_STRONG);
             mitigations.mitigate(Mitigation.ATTACK_REACH_LONG);
             mitigations.mitigate(Mitigation.DEFENSE_LONG_STRONG);
             mitigations.mitigate(Mitigation.SHIELD_LONG);
-        } else if (level > MAX_LOW_LEVEL) {
+        } else if (stage == MitigationStage.LASTING) {
             mitigations.mitigate(Mitigation.ATTACK_DAMAGE_LONG);
             mitigations.mitigate(Mitigation.DEFENSE_LONG);
         }
     }
 
-    // for the checks a bad connection can trigger, so a single flag costs nothing
-    private static void combat(MitigationProcessor mitigations, int level) {
-        if (level > 1) {
-            mitigations.mitigate(Mitigation.ATTACK_DAMAGE_LONG_STRONG);
-            mitigations.mitigate(Mitigation.ATTACK_REACH_LONG);
+    // for the checks a bad connection can trigger, so a few flags cost nothing
+    private static void combat(MitigationProcessor mitigations, MitigationStage stage) {
+        if (stage != MitigationStage.FIRST) {
+            mitigations.mitigate(Mitigation.ATTACK_DAMAGE_LONG);
         }
     }
 
-    private static void attack(MitigationProcessor mitigations, int level) {
+    private static void attack(MitigationProcessor mitigations, MitigationStage stage) {
         mitigations.mitigate(Mitigation.ATTACK_CANCELLED);
-        if (level <= MAX_LOW_LEVEL) {
+        if (mitigations.gradual()) {
+            if (stage != MitigationStage.FIRST) {
+                boolean longest = stage == MitigationStage.LONGEST;
+                mitigations.mitigate(longest ? Mitigation.ATTACK_DAMAGE_HALVED_LONG : Mitigation.ATTACK_DAMAGE_HALVED);
+            }
+            return;
+        }
+        if (stage == MitigationStage.FIRST) {
             mitigations.mitigate(Mitigation.ATTACK_DAMAGE_SHORT);
             return;
         }
         mitigations.mitigate(Mitigation.ATTACK_DAMAGE_SHORT_STRONG);
-        if (level > MAX_MIDDLE_LEVEL) {
+        if (stage == MitigationStage.LONGEST) {
             mitigations.mitigate(Mitigation.ATTACK_SHORT);
         }
+    }
+
+    private static void itemUse(MitigationProcessor mitigations, MitigationStage stage) {
+        mitigate(mitigations, stage, Mitigation.ITEM_USE_SHORT, Mitigation.ITEM_USE_LONG, Mitigation.ITEM_USE_LONGEST);
+    }
+
+    private static void inventory(MitigationProcessor mitigations, MitigationStage stage) {
+        Mitigation longer = mitigations.gradual() ? Mitigation.INVENTORY_CLICK_LONGER : Mitigation.INVENTORY_CLICK_LONG;
+        mitigate(mitigations, stage, Mitigation.INVENTORY_CLICK_SHORT, longer, Mitigation.INVENTORY_CLICK_LONGEST);
+    }
+
+    private static void blockBreak(MitigationProcessor mitigations, MitigationStage stage) {
+        mitigate(
+                mitigations,
+                stage,
+                Mitigation.BLOCK_BREAK_SHORT,
+                Mitigation.BLOCK_BREAK_LONG,
+                Mitigation.BLOCK_BREAK_LONGEST);
+    }
+
+    private static void blockPlace(MitigationProcessor mitigations, MitigationStage stage) {
+        mitigate(
+                mitigations,
+                stage,
+                Mitigation.BLOCK_PLACE_SHORT,
+                Mitigation.BLOCK_PLACE_LONG,
+                Mitigation.BLOCK_PLACE_LONGEST);
     }
 
     // a vehicle put back is steered on from there at once, so who keeps flagging gets out
@@ -164,38 +209,50 @@ public enum MitigationLadder {
             return;
         }
         int vehicleLevel = player.violations().vehicleLevel(player.checks().nanos());
-        int max = Math.max(level, vehicleLevel);
-        if (max > MAX_SHORT_LEVEL) {
-            mitigations.mitigate(max > MAX_MIDDLE_LEVEL ? Mitigation.RIDE_LONG : Mitigation.RIDE_SHORT);
+        MitigationStage stage = MitigationStage.of(Math.max(level, vehicleLevel), RIDE_LEVEL);
+        if (stage != MitigationStage.FIRST) {
+            mitigations.mitigate(stage == MitigationStage.LONGEST ? Mitigation.RIDE_LONG : Mitigation.RIDE_SHORT);
         }
     }
 
-    private static void ground(MitigationProcessor mitigations, int level) {
+    private static void ground(MitigationProcessor mitigations, MitigationStage stage) {
         mitigations.mitigate(Mitigation.GROUND_CLEARED);
         mitigations.mitigate(Mitigation.SETBACK);
-        mitigate(mitigations, level, Mitigation.ITEM_USE_SHORT, Mitigation.ITEM_USE_LONG);
-        mitigate(mitigations, level, Mitigation.BLOCK_PLACE_SHORT, Mitigation.BLOCK_PLACE_LONG);
-        mitigate(mitigations, level, Mitigation.BLOCK_BREAK_SHORT, Mitigation.BLOCK_BREAK_LONG);
-        regeneration(mitigations, level);
+        itemUse(mitigations, stage);
+        blockPlace(mitigations, stage);
+        blockBreak(mitigations, stage);
+        regeneration(mitigations, stage);
     }
 
-    private static void tick(MitigationProcessor mitigations, int level) {
+    private static void tick(MitigationProcessor mitigations, MitigationStage stage) {
         mitigations.mitigate(Mitigation.SETBACK);
-        mitigate(mitigations, level, Mitigation.TICK_SHORT, Mitigation.TICK_LONG);
-        mitigate(mitigations, level, Mitigation.ITEM_USE_SHORT, Mitigation.ITEM_USE_LONG);
-        if (level > MAX_SHORT_LEVEL) {
-            regeneration(mitigations, level);
-            boolean high = level > MAX_MIDDLE_LEVEL;
-            mitigations.mitigate(high ? Mitigation.ATTACK_DAMAGE_SHORT_STRONG : Mitigation.ATTACK_DAMAGE_SHORT);
+        mitigate(mitigations, stage, Mitigation.TICK_SHORT, Mitigation.TICK_LONG, Mitigation.TICK_LONG);
+        itemUse(mitigations, stage);
+        regeneration(mitigations, stage);
+        if (stage != MitigationStage.FIRST) {
+            boolean longest = stage == MitigationStage.LONGEST;
+            mitigations.mitigate(longest ? Mitigation.ATTACK_DAMAGE_SHORT_STRONG : Mitigation.ATTACK_DAMAGE_SHORT);
         }
     }
 
-    private static void regeneration(MitigationProcessor mitigations, int level) {
-        boolean high = level > MAX_MIDDLE_LEVEL;
-        mitigations.mitigate(high ? Mitigation.REGENERATION_LONG : Mitigation.REGENERATION_SHORT);
+    private static void regeneration(MitigationProcessor mitigations, MitigationStage stage) {
+        if (stage != MitigationStage.FIRST) {
+            boolean longest = stage == MitigationStage.LONGEST;
+            mitigations.mitigate(longest ? Mitigation.REGENERATION_LONG : Mitigation.REGENERATION_SHORT);
+        }
     }
 
-    private static void mitigate(MitigationProcessor mitigations, int level, Mitigation shorter, Mitigation longer) {
-        mitigations.mitigate(level <= MAX_SHORT_LEVEL ? shorter : longer);
+    private static void mitigate(
+            MitigationProcessor mitigations,
+            MitigationStage stage,
+            Mitigation first,
+            Mitigation lasting,
+            Mitigation longest) {
+        mitigations.mitigate(
+                switch (stage) {
+                    case FIRST -> first;
+                    case LASTING -> lasting;
+                    case LONGEST -> mitigations.gradual() ? longest : lasting;
+                });
     }
 }

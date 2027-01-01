@@ -22,7 +22,8 @@ public final class InteractBorder implements PacketCheck<Interact> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Interact", "Border", "Interacted with an entity outside the world border")
             .alertAt(3, 10)
-            .banAt(10);
+            .banAt(20)
+            .lastingAt(5);
 
     @Override
     public PacketTypes<Interact> packetTypes() {

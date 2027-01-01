@@ -17,7 +17,7 @@ public final class TimerFast implements TickEndCheck {
 
     public static final CheckInfo INFO = CheckInfo.of(CheckCategory.TIMER, "Timer", "Fast", "Game ran too fast")
             .alertAt(3, 10)
-            .banAt(10);
+            .banAt(20);
 
     @Override
     public void tickEnd(RookPlayer player) {

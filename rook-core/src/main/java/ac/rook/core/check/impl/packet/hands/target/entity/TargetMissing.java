@@ -21,7 +21,7 @@ public final class TargetMissing implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Target", "Missing", "Targeted an entity that does not exist")
             .alertAt(3, 10)
-            .banAt(10);
+            .lastingAt(0);
 
     @Override
     public PacketTypes<ServerboundPacket> packetTypes() {

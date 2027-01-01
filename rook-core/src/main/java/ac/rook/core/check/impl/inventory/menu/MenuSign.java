@@ -20,7 +20,7 @@ public final class MenuSign implements PacketCheck<ServerboundSignUpdate> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Menu", "Sign", "Edited a sign the server did not open")
             .alertAt(3, 10)
-            .banAt(10)
+            .lastingAt(5)
             .withFamily();
 
     @Override

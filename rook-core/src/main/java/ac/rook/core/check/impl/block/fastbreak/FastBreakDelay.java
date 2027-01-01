@@ -18,7 +18,7 @@ public final class FastBreakDelay implements TickEndCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.BLOCK, "FastBreak", "Delay", "Skipped the delay between breaks")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(10);
 
     @Override
     public void tickEnd(RookPlayer player) {

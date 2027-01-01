@@ -24,7 +24,7 @@ public final class CommandSneak implements PacketCheck<PlayerCommand>, TickEndCh
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Command", "Sneak", "Sneaked without pressing the sneak key")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(10);
 
     private int commands;
     private boolean pressed;

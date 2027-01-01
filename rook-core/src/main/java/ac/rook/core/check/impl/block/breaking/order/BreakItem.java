@@ -29,7 +29,8 @@ public final class BreakItem implements PacketCheck<ServerboundPacket>, TickEndC
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.BLOCK, "Break", "Item", "Broke a block with an item that cannot break it")
             .alertAt(3, 10)
-            .banAt(10);
+            .banAt(20)
+            .lastingAt(5);
 
     private @Nullable String startedWithSpear; // the block, until the slot sent in the next tick is known
 

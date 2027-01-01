@@ -29,7 +29,7 @@ public final class InventoryMove implements PacketCheck<ServerboundPacket>, Tick
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Inventory", "Move", "Moved with an inventory open")
             .alertAt(3, 10)
-            .banAt(10)
+            .banAt(15)
             .withFamily();
 
     private @Nullable Input flaggedKeys;

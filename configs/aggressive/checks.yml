@@ -1,0 +1,190 @@
+# Bans sooner and for more checks than the default. Can ban players with unusual mods.
+# To use it, replace plugins/Rook/checks.yml with this file, set checks.punish to true in config.yml and run
+# /rook reload.
+#
+# The level at which a player is banned, 0 is never. Alerts and mitigations stay at their defaults.
+# It sets the ban level of every check, so look for a newer version of this file when you update Rook.
+
+# Do not change this.
+version: 1
+
+commands:
+  kick: "kick %rk_player% Unfair advantage"
+  ban: "ban %rk_player% Unfair advantage"
+
+checks:
+  timer:
+    types:
+      fast: { punish: { at: 10 } }
+      slow: { punish: { at: 15 } }
+  mod: { punish: { at: 0 } }
+  backtrack: { punish: { at: 0 } }
+  fake-lag: { punish: { at: 0 } }
+  attack:
+    types:
+      reach: { punish: { at: 10 } }
+      raycast: { punish: { at: 20 } }
+      charge: { punish: { at: 5 } }
+      stab: { punish: { at: 5 } }
+  interact:
+    types:
+      reach: { punish: { at: 10 } }
+      raycast: { punish: { at: 20 } }
+      sneak: { punish: { at: 5 } }
+      order: { punish: { at: 5 } }
+      point: { punish: { at: 20 } }
+      border: { punish: { at: 10 } }
+  inventory:
+    punish: { at: 10 }
+    types:
+      early: { punish: { at: 5 } }
+      rotate: { punish: { at: 10 } }
+  click:
+    types:
+      slot: { punish: { at: 10 } }
+      type: { punish: { at: 10 } }
+      creative: { punish: { at: 10 } }
+  menu:
+    punish: { at: 50 }
+    types:
+      operator: { punish: { at: 20 } }
+  item:
+    punish: { at: 20 }
+  fastbreak:
+    types:
+      speed: { punish: { at: 10 } }
+      delay: { punish: { at: 5 } }
+      tool: { punish: { at: 10 } }
+  break:
+    types:
+      reach: { punish: { at: 5 } }
+      raycast: { punish: { at: 50 } }
+      swing: { punish: { at: 5 } }
+      use: { punish: { at: 50 } }
+      attack: { punish: { at: 20 } }
+      limit: { punish: { at: 5 } }
+      repeat: { punish: { at: 10 } }
+      mode: { punish: { at: 5 } }
+      item: { punish: { at: 10 } }
+      border: { punish: { at: 10 } }
+      order: { punish: { at: 10 } }
+      abort: { punish: { at: 10 } }
+  place:
+    types:
+      reach: { punish: { at: 3 } }
+      raycast: { punish: { at: 50 } }
+      point: { punish: { at: 50 } }
+      border: { punish: { at: 10 } }
+  simulation:
+    punish: { at: 0 }
+    types:
+      velocity: { punish: { at: 50 } }
+      phase: { punish: { at: 0 } }
+      vehicle: { punish: { at: 0 } }
+      jumpdelay: { punish: { at: 0 } }
+      glide: { punish: { at: 0 } }
+      stuck: { punish: { at: 0 } }
+      noslow: { punish: { at: 0 } }
+      step: { punish: { at: 0 } }
+      jump: { punish: { at: 0 } }
+  groundspoof: { punish: { at: 50 } }
+  vehicle:
+    punish: { at: 20 }
+  slot:
+    punish: { at: 3 }
+    types:
+      break: { punish: { at: 5 } }
+      repeat: { punish: { at: 3 } }
+      limit: { punish: { at: 3 } }
+      range: { punish: { at: 5 } }
+  move:
+    types:
+      repeat: { punish: { at: 3 } }
+      limit: { punish: { at: 10 } }
+      small: { punish: { at: 0 } }
+      reminder: { punish: { at: 0 } }
+  command:
+    types:
+      entity: { punish: { at: 5 } }
+      sneak: { punish: { at: 5 } }
+      wake: { punish: { at: 5 } }
+      respawn: { punish: { at: 10 } }
+  settings:
+    types:
+      chat: { punish: { at: 20 } }
+  chunk:
+    types:
+      batch: { punish: { at: 5 } }
+  keep-alive: { punish: { at: 20 } }
+  post:
+    types:
+      attack: { punish: { at: 5 } }
+      use: { punish: { at: 15 } }
+      break: { punish: { at: 5 } }
+      swing: { punish: { at: 15 } }
+      slot: { punish: { at: 5 } }
+      inventory: { punish: { at: 5 } }
+      input: { punish: { at: 10 } }
+  pong:
+    types:
+      tick: { punish: { at: 0 } }
+      bundle: { punish: { at: 5 } }
+  teleport:
+    types:
+      tick: { punish: { at: 10 } }
+      position: { punish: { at: 10 } }
+      rotation: { punish: { at: 10 } }
+  sprint:
+    types:
+      repeat: { punish: { at: 0 } }
+      limit: { punish: { at: 0 } }
+      start: { punish: { at: 0 } }
+      key: { punish: { at: 0 } }
+      stop: { punish: { at: 0 } }
+  glide:
+    types:
+      start: { punish: { at: 10 } }
+  spectator:
+    types:
+      teleport: { punish: { at: 10 } }
+  input:
+    types:
+      repeat: { punish: { at: 5 } }
+      limit: { punish: { at: 5 } }
+  flying:
+    types:
+      repeat: { punish: { at: 50 } }
+      ability: { punish: { at: 10 } }
+  swing:
+    types:
+      attack: { punish: { at: 3 } }
+      use: { punish: { at: 50 } }
+      click: { punish: { at: 0 } }
+      missed: { punish: { at: 10 } }
+      alone: { punish: { at: 0 } }
+  sequence: { punish: { at: 10 } }
+  loaded: { punish: { at: 10 } }
+  target:
+    types:
+      entity: { punish: { at: 3 } }
+      self: { punish: { at: 5 } }
+      missing: { punish: { at: 0 } }
+      type: { punish: { at: 5 } }
+      face: { punish: { at: 5 } }
+      point: { punish: { at: 20 } }
+      position: { punish: { at: 20 } }
+      block: { punish: { at: 5 } }
+      mixed: { punish: { at: 0 } }
+  action:
+    types:
+      order: { punish: { at: 5 } }
+      hand: { punish: { at: 50 } }
+      use: { punish: { at: 0 } }
+      block: { punish: { at: 10 } }
+  rotation:
+    types:
+      pitch: { punish: { at: 5 } }
+      boat: { punish: { at: 20 } }
+      repeat: { punish: { at: 5 } }
+      use: { punish: { at: 5 } }
+      ignored: { punish: { at: 10 } }

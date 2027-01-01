@@ -29,7 +29,8 @@ public final class InteractPoint implements PacketCheck<Interact>, TickEndCheck 
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Interact", "Point", "Clicked outside the hitbox of an entity")
             .alertAt(5, 10)
-            .banAt(20);
+            .banAt(50)
+            .lastingAt(5);
 
     @Override
     public PacketTypes<Interact> packetTypes() {

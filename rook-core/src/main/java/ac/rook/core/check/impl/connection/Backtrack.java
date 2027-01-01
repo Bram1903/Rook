@@ -23,7 +23,8 @@ public final class Backtrack implements TickEndCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.CONNECTION, "Backtrack", "Delayed packets while targets moved away")
             .asHeuristic()
-            .alertAt(3, 10);
+            .alertAt(3, 10)
+            .lastingAt(5);
 
     private static final int MIN_STRETCHES = 10;
     private static final double MIN_DIFFERENCE = 40.0;

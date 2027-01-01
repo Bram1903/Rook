@@ -21,7 +21,8 @@ public final class BreakOrder implements PacketCheck<PlayerAction> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.BLOCK, "Break", "Order", "Finished breaking a block without starting it")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(20)
+            .lastingAt(5);
 
     private boolean ended;
 

@@ -23,7 +23,7 @@ public final class GroundSpoof implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.MOVEMENT, "GroundSpoof", "Spoofed the onGround state")
             .alertAt(5, 10)
-            .banAt(20);
+            .lastingAt(5);
 
     @Override
     public PacketTypes<ServerboundPacket> packetTypes() {

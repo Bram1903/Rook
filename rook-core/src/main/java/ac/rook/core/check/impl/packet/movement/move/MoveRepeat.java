@@ -20,7 +20,7 @@ public final class MoveRepeat implements PacketCheck<MovePlayerStatusOnly> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Move", "Repeat", "Sent the same ground status twice")
             .alertAt(1, 5)
-            .banAt(3);
+            .banAt(5);
 
     @Override
     public PacketTypes<MovePlayerStatusOnly> packetTypes() {

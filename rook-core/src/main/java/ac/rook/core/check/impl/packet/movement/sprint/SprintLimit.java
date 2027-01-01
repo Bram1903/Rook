@@ -20,7 +20,8 @@ public final class SprintLimit implements PacketCheck<PlayerCommand> {
 
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Sprint", "Limit", "Toggled sprinting too often")
-            .alertAt(3, 10);
+            .alertAt(3, 10)
+            .lastingAt(0);
 
     @Override
     public PacketTypes<PlayerCommand> packetTypes() {

@@ -83,6 +83,10 @@ public final class CheckInfo {
         return with(defaults.withBanLevel(level));
     }
 
+    public CheckInfo lastingAt(int level) {
+        return with(defaults.withLastingLevel(level).withGradual(true));
+    }
+
     public CheckInfo withFamily() {
         return with(defaults.withTogether(true));
     }

@@ -18,7 +18,7 @@ public final class PostSlot implements TickOrderCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Post", "Slot", "Switched slot after input or movement")
             .alertAt(1, 5)
-            .banAt(5);
+            .banAt(10);
 
     @Override
     public OrderViolation orderViolation() {
