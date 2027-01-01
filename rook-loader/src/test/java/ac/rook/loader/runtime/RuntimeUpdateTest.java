@@ -38,6 +38,7 @@ class RuntimeUpdateTest {
     private static final int THIS_JAVA = Runtime.version().feature();
 
     private final List<String> warned = new ArrayList<>();
+    private final List<String> progress = new ArrayList<>();
 
     @TempDir
     Path directory;
@@ -53,6 +54,16 @@ class RuntimeUpdateTest {
     @AfterEach
     void stop() {
         modrinth.close();
+    }
+
+    @Test
+    void onlyADownloadIsShown() throws IOException {
+        update();
+        assertThat(progress).containsExactly("Downloading Rook 1.0.1 from Modrinth");
+
+        progress.clear();
+        update();
+        assertThat(progress).isEmpty();
     }
 
     @Test
@@ -227,15 +238,15 @@ class RuntimeUpdateTest {
     }
 
     private String update() throws IOException {
-        return update(builds -> PlatformSource.newest(builds, Channel.RELEASE, "26.4"));
+        return update(builds -> PlatformSource.newest(builds, Channel.RELEASE, "26.4", progress::add));
     }
 
     private String updateFrom(ModrinthServer... servers) throws IOException {
-        return update(builds -> PlatformSource.newest(builds, Channel.RELEASE, "26.4"), servers);
+        return update(builds -> PlatformSource.newest(builds, Channel.RELEASE, "26.4", progress::add), servers);
     }
 
     private String updateTo(BuildVersion version) throws IOException {
-        return update(builds -> PlatformSource.pinned(builds, version));
+        return update(builds -> PlatformSource.pinned(builds, version, progress::add));
     }
 
     private String update(Function<PlatformBuilds, RookSource> source) throws IOException {

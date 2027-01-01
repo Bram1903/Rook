@@ -22,6 +22,10 @@ public final class PlatformBuilds {
         this.platform = platform;
     }
 
+    public String platformName() {
+        return platform.name();
+    }
+
     public PublishedBuild newest(Channel channel, String minecraft) throws IOException {
         return platform.builds(channel, minecraft).stream()
                 .filter(build -> build.matches(channel, minecraft))

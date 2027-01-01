@@ -15,6 +15,7 @@ import ac.rook.loader.source.LocalSource;
 import ac.rook.loader.source.PlatformSource;
 import ac.rook.loader.source.RookSource;
 import ac.rook.platform.PlatformBuilds;
+import ac.rook.platform.PlatformException;
 import ac.rook.platform.http.PlatformClient;
 import io.papermc.paper.ServerBuildInfo;
 import io.papermc.paper.plugin.bootstrap.PluginProviderContext;
@@ -26,6 +27,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 public final class RookPluginLoader implements PluginLoader {
@@ -45,23 +47,37 @@ public final class RookPluginLoader implements PluginLoader {
         Path directory = context.getDataDirectory();
         String userAgent = "RookLoader/" + context.getConfiguration().getVersion();
         try (PlatformClient client = new PlatformClient(userAgent, MAX_START_TIME.minus(PlatformSource.MAX_WAIT))) {
-            List<RookSource> sources = sources(LoaderConfig.read(directory), client, directory);
+            LoaderConfig config = LoaderConfig.read(directory);
+            if (config.build() instanceof ChosenBuild.Newest) {
+                context.getLogger().info("Checking for updates");
+            }
+            List<RookSource> sources = sources(config, client, context);
             Path rook = new RuntimeUpdate(directory, context.getLogger()::warn).run(sources);
             context.getLogger().info("Loading {}", rook.getFileName());
             builder.addLibrary(new JarLibrary(ContractExtractor.extract(rook, rook.resolveSibling(CONTRACT))));
+        } catch (PlatformException unavailable) {
+            throw withoutStackTrace(new IllegalStateException("Failed to load Rook: " + unavailable.getMessage()));
         } catch (IOException e) {
             throw new IllegalStateException("Failed to load Rook: " + e.getMessage(), e);
         }
     }
 
-    private static List<RookSource> sources(LoaderConfig config, PlatformClient client, Path directory) {
+    // Paper prints it in full, and the message already says what is wrong
+    private static IllegalStateException withoutStackTrace(IllegalStateException problem) {
+        problem.setStackTrace(new StackTraceElement[0]);
+        return problem;
+    }
+
+    private static List<RookSource> sources(LoaderConfig config, PlatformClient client, PluginProviderContext context) {
+        Consumer<String> progress = context.getLogger()::info;
         String minecraft = ServerBuildInfo.buildInfo().minecraftVersionId();
         return switch (config.build()) {
             case ChosenBuild.Newest(var channel) ->
-                onPlatforms(config, client, builds -> PlatformSource.newest(builds, channel, minecraft));
+                onPlatforms(config, client, builds -> PlatformSource.newest(builds, channel, minecraft, progress));
             case ChosenBuild.Pinned(var version) ->
-                onPlatforms(config, client, builds -> PlatformSource.pinned(builds, version));
-            case ChosenBuild.Local() -> List.of(new LocalSource(directory.resolve(LOCAL)));
+                onPlatforms(config, client, builds -> PlatformSource.pinned(builds, version, progress));
+            case ChosenBuild.Local() ->
+                List.of(new LocalSource(context.getDataDirectory().resolve(LOCAL)));
         };
     }
 

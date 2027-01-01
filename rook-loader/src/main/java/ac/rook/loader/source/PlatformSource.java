@@ -14,8 +14,10 @@ import ac.rook.platform.build.PublishedBuild;
 import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.time.Duration;
 import java.util.Optional;
+import java.util.function.Consumer;
 
 // tries a request that may work again once more, since the server waits for it
 public final class PlatformSource implements RookSource {
@@ -25,31 +27,42 @@ public final class PlatformSource implements RookSource {
     private final PlatformBuilds builds;
     private final Request<PublishedBuild> request;
     private final @Nullable String knownFile;
+    private final Consumer<String> progress;
 
-    private PlatformSource(PlatformBuilds builds, Request<PublishedBuild> request, @Nullable String knownFile) {
+    private PlatformSource(
+            PlatformBuilds builds,
+            Request<PublishedBuild> request,
+            @Nullable String knownFile,
+            Consumer<String> progress) {
         this.builds = builds;
         this.request = request;
         this.knownFile = knownFile;
+        this.progress = progress;
     }
 
-    public static PlatformSource newest(PlatformBuilds builds, Channel channel, String minecraft) {
-        return new PlatformSource(builds, () -> builds.newest(channel, minecraft), null);
+    public static PlatformSource newest(
+            PlatformBuilds builds, Channel channel, String minecraft, Consumer<String> progress) {
+        return new PlatformSource(builds, () -> builds.newest(channel, minecraft), null, progress);
     }
 
-    public static PlatformSource pinned(PlatformBuilds builds, BuildVersion version) {
-        return new PlatformSource(builds, () -> builds.withVersion(version), fileName(version));
+    public static PlatformSource pinned(PlatformBuilds builds, BuildVersion version, Consumer<String> progress) {
+        return new PlatformSource(builds, () -> builds.withVersion(version), fileName(version), progress);
     }
 
     @Override
     public AvailableJar find() throws IOException {
         PublishedBuild build = sendWithRetry(request);
-        return new AvailableJar(
-                fileName(build.version()), build.file().sha512(), () -> sendWithRetry(() -> builds.download(build)));
+        return new AvailableJar(fileName(build.version()), build.file().sha512(), () -> download(build));
     }
 
     @Override
     public Optional<String> knownFile() {
         return Optional.ofNullable(knownFile);
+    }
+
+    private InputStream download(PublishedBuild build) throws IOException {
+        progress.accept("Downloading Rook " + build.version() + " from " + builds.platformName());
+        return sendWithRetry(() -> builds.download(build));
     }
 
     private static String fileName(BuildVersion version) {
