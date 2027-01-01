@@ -31,7 +31,8 @@ public final class ItemBusy implements PacketCheck<ServerboundPacket>, TickEndCh
                     CheckCategory.INVENTORY, "Item", "Busy", "Attacked or interacted while using an item")
             .alertAt(5, 10)
             .banAt(50)
-            .lastingAt(5)
+            .gradualMitigations()
+            .lastingMitigationsAt(5)
             .withFamily();
 
     private boolean swung;

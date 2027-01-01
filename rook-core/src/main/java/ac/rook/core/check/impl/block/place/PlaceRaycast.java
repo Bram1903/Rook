@@ -22,7 +22,8 @@ public final class PlaceRaycast implements BlockHitCheck<UseItemOn> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.BLOCK, "Place", "Raycast", "Placed without looking at the block")
             .alertAt(1, 5)
-            .lastingAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     @Override
     public PacketTypes<UseItemOn> packetTypes() {

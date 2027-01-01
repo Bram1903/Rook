@@ -19,7 +19,8 @@ public final class SprintStop implements SimulatedTickCheck {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Sprint", "Stop", "Did not stop sprinting when required")
             .alertAt(3, 10)
-            .lastingAt(0);
+            .gradualMitigations()
+            .withoutLastingMitigations();
 
     @Override
     public void tickSimulated(RookPlayer player) {

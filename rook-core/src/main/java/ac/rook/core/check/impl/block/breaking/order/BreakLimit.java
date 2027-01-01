@@ -22,7 +22,8 @@ public final class BreakLimit implements PacketCheck<PlayerAction>, TickEndCheck
                     CheckCategory.BLOCK, "Break", "Limit", "Broke too many blocks in one tick")
             .alertAt(1, 5)
             .banAt(10)
-            .lastingAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     private static final int MAX_STARTS = 2; // Minecraft.startAttack, and continueAttack once that broke it at once
     private static final int MAX_ABORTS = 2; // MultiPlayerGameMode.startDestroyBlock and stopDestroyBlock

@@ -19,7 +19,8 @@ public final class PostInventory implements TickOrderCheck {
                     CheckCategory.PACKET, "Post", "Inventory", "Used the inventory after input or movement")
             .alertAt(1, 5)
             .banAt(10)
-            .lastingAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     @Override
     public OrderViolation orderViolation() {

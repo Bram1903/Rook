@@ -23,7 +23,8 @@ public final class ClickSlot implements PacketCheck<ContainerClick> {
                     CheckCategory.INVENTORY, "Click", "Slot", "Clicked a slot that does not exist")
             .alertAt(3, 10)
             .banAt(10)
-            .lastingAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     @Override
     public PacketTypes<ContainerClick> packetTypes() {

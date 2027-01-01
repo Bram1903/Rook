@@ -125,16 +125,16 @@ public final class MitigationProcessor {
 
     public MitigationStage stage(int level) {
         return MitigationStage.of(
-                level, config.current().check(player.checks().calling()).lastingLevel());
+                level, config.current().check(player.checks().calling()).lastingMitigationsAt());
     }
 
     public boolean gradual() {
-        return registry.info(player.checks().calling()).defaults().gradual();
+        return registry.info(player.checks().calling()).defaults().gradualMitigations();
     }
 
     private boolean mayLast(int check) {
         RookConfig current = config.current();
-        return current.violations().lastingMitigations() && current.check(check).mayLast();
+        return current.violations().lastingMitigations() && current.check(check).lastingMitigations();
     }
 
     private boolean stillAllowed(Mitigation mitigation, long nanos) {

@@ -24,7 +24,8 @@ public final class InteractSneak implements PacketCheck<Interact>, TickEndCheck 
                     CheckCategory.PACKET, "Interact", "Sneak", "Spoofed the sneak state of an interaction")
             .alertAt(1, 5)
             .banAt(10)
-            .lastingAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     private static final int MIN_LOADED_TICKS = 2; // a new LocalPlayer holds no key until it ticked
 

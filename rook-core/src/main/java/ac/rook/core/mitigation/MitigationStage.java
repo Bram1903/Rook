@@ -11,11 +11,11 @@ public enum MitigationStage {
     LASTING,
     LONGEST;
 
-    // the longest mitigations start at twice the level of the lasting ones, and neither ever does at 0
-    public static MitigationStage of(int level, int lastingLevel) {
-        if (lastingLevel == 0 || level < lastingLevel) {
+    // the longest mitigations start at twice the level of the lasting ones
+    public static MitigationStage of(int level, int lastingAt) {
+        if (level < lastingAt) {
             return FIRST;
         }
-        return level / 2 < lastingLevel ? LASTING : LONGEST;
+        return level / 2 < lastingAt ? LASTING : LONGEST;
     }
 }

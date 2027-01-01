@@ -20,7 +20,8 @@ public final class MenuBundle implements PacketCheck<BundleItemSelected> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Menu", "Bundle", "Selected a bundle slot that does not exist")
             .alertAt(3, 10)
-            .lastingAt(5)
+            .gradualMitigations()
+            .lastingMitigationsAt(5)
             .withFamily();
 
     private static final int NONE = -1;

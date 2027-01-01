@@ -18,7 +18,7 @@ public record CheckConfig(
         boolean enabled,
         boolean mitigate,
         boolean lastingMitigations,
-        int lastingLevel,
+        int lastingMitigationsAt,
         Threshold alert,
         boolean alertApart,
         List<PunishmentStep> punish,
@@ -27,21 +27,21 @@ public record CheckConfig(
     public static final CheckConfig DEFAULT =
             new CheckConfig(true, true, true, 3, Threshold.EVERY_LEVEL, false, List.of(), false);
 
+    private static final String LASTING_MITIGATIONS_AT = "lasting-mitigations-at";
+
     public static CheckConfig read(ConfigSection check, CheckConfig defaults, Predicate<String> command) {
         ConfigSection alert = check.section("alert");
+        int lastingAt = check.number(LASTING_MITIGATIONS_AT, defaults.lastingMitigationsAt());
+        boolean lasting = check.has(LASTING_MITIGATIONS_AT) ? lastingAt > 0 : defaults.lastingMitigations();
         return new CheckConfig(
                 check.bool("enabled", defaults.enabled()),
                 check.bool("mitigate", defaults.mitigate()),
-                check.bool("lasting-mitigations", defaults.lastingMitigations()),
-                check.number("lasting-mitigations-at", defaults.lastingLevel()),
+                check.bool("lasting-mitigations", lasting),
+                lastingAt > 0 ? lastingAt : defaults.lastingMitigationsAt(),
                 Threshold.read(alert, defaults.alert()),
                 alert.bool("apart", defaults.alertApart()),
                 PunishmentStep.readAll(check, defaults.punish(), command),
                 check.section("punish").bool("apart", defaults.punishApart()));
-    }
-
-    public boolean mayLast() {
-        return lastingMitigations && lastingLevel > 0;
     }
 
     public boolean punishes() {

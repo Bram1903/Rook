@@ -11,12 +11,19 @@ import lombok.With;
 
 // what a check does where checks.yml says nothing. It never bans at 0. Together it counts the flags of its family,
 // otherwise its own.
-// Its mitigations last from the lasting level on, and never at 0. A gradual check only cancels below it
+// Gradual mitigations only cancel what was flagged until the lasting ones start, and get longer at twice that level
 @With
 public record CheckDefaults(
-        Threshold alert, int banLevel, boolean together, boolean alertsAsFamily, int lastingLevel, boolean gradual) {
+        Threshold alert,
+        int banLevel,
+        boolean together,
+        boolean alertsAsFamily,
+        boolean lastingMitigations,
+        int lastingMitigationsAt,
+        boolean gradualMitigations) {
 
-    private static final int LASTING_LEVEL = 3;
+    private static final int LASTING_MITIGATIONS_AT = 3;
 
-    static final CheckDefaults NONE = new CheckDefaults(Threshold.EVERY_LEVEL, 0, false, false, LASTING_LEVEL, false);
+    static final CheckDefaults NONE =
+            new CheckDefaults(Threshold.EVERY_LEVEL, 0, false, false, true, LASTING_MITIGATIONS_AT, false);
 }

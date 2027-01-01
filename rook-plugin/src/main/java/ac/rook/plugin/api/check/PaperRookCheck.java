@@ -62,7 +62,7 @@ record PaperRookCheck(CheckInfo info, RookCheckCategory category, int index, Con
         RookConfig current = config.current();
         return mitigates()
                 && current.violations().lastingMitigations()
-                && current.check(index).mayLast();
+                && current.check(index).lastingMitigations();
     }
 
     @Override

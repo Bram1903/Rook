@@ -29,7 +29,8 @@ public final class GlideStart implements PacketCheck<PlayerCommand>, SimulatedTi
                     CheckCategory.PACKET, "Glide", "Start", "Started gliding when it is not possible")
             .alertAt(3, 10)
             .banAt(20)
-            .lastingAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     private boolean flaggedThisTick;
 

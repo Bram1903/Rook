@@ -25,7 +25,8 @@ public final class TargetType implements PacketCheck<ServerboundPacket> {
                     CheckCategory.PACKET, "Target", "Type", "Targeted an entity that cannot be hit")
             .alertAt(1, 5)
             .banAt(10)
-            .lastingAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     @Override
     public PacketTypes<ServerboundPacket> packetTypes() {

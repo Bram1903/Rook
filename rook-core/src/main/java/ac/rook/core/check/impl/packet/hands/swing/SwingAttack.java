@@ -32,7 +32,8 @@ public final class SwingAttack implements PacketCheck<ServerboundPacket>, PongCh
                     CheckCategory.PACKET, "Swing", "Attack", "Attacked without swinging")
             .alertAt(1, 5)
             .banAt(5)
-            .lastingAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     private boolean swingDue;
 

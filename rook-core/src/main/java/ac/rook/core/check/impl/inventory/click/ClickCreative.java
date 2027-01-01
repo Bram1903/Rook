@@ -21,7 +21,8 @@ public final class ClickCreative implements PacketCheck<SetCreativeModeSlot> {
                     CheckCategory.INVENTORY, "Click", "Creative", "Took a creative item outside creative mode")
             .alertAt(3, 10)
             .banAt(10)
-            .lastingAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     @Override
     public PacketTypes<SetCreativeModeSlot> packetTypes() {

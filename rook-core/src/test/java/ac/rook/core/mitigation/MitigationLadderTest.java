@@ -39,7 +39,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 class MitigationLadderTest {
 
     private static final int HORSE = 9;
-    private static final CheckInfo GRADUAL = MitigationTrigger.INFO.lastingAt(5);
+    private static final CheckInfo GRADUAL =
+            MitigationTrigger.INFO.gradualMitigations().lastingMitigationsAt(5);
     private static final String LASTING_AT = "checks.trigger.lasting-mitigations-at";
 
     private final AttackSession session = new AttackSession(Release.V26_4);
@@ -144,7 +145,7 @@ class MitigationLadderTest {
     @ParameterizedTest
     @EnumSource
     void aGradualCheckThatNeverLastsStartsNoLastingMitigation(MitigationLadder ladder) {
-        assertThat(climbed(MitigationTrigger.INFO.lastingAt(0), ladder, 100, true))
+        assertThat(climbed(GRADUAL.withoutLastingMitigations(), ladder, 100, true))
                 .noneMatch(mitigation -> Mitigation.valueOf(mitigation).lasting());
     }
 
@@ -187,10 +188,20 @@ class MitigationLadderTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"5, 2, SETBACK", "5, 3, SETBACK RIDE_SHORT", "5, 6, SETBACK RIDE_LONG", "0, 3, SETBACK RIDE_CANCELLED"})
+    @CsvSource({"5, 2, SETBACK", "5, 3, SETBACK RIDE_SHORT", "5, 6, SETBACK RIDE_LONG"})
     void aRiderGetsOffAtTheSameLevelWhateverTheLastingLevel(int lastingLevel, int level, String mitigations) {
-        assertThat(climbed(MitigationTrigger.INFO.lastingAt(lastingLevel), MitigationLadder.SETBACK, level, true))
+        assertThat(climbed(
+                        MitigationTrigger.INFO.lastingMitigationsAt(lastingLevel),
+                        MitigationLadder.SETBACK,
+                        level,
+                        true))
                 .containsExactly(mitigations.split(" "));
+    }
+
+    @Test
+    void aRiderWhoseLastingMitigationsAreOffOnlyGetsOff() {
+        assertThat(climbed(MitigationTrigger.INFO.withoutLastingMitigations(), MitigationLadder.SETBACK, 3, true))
+                .containsExactly("SETBACK", "RIDE_CANCELLED");
     }
 
     @Test

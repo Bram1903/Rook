@@ -24,7 +24,8 @@ public final class SwingMissed implements PacketCheck<ServerboundPacket> {
                     CheckCategory.PACKET, "Swing", "Missed", "Attacked in the tick of a missed swing")
             .alertAt(3, 10)
             .banAt(20)
-            .lastingAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     @Override
     public PacketTypes<ServerboundPacket> packetTypes() {

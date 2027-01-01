@@ -27,7 +27,8 @@ public final class HitRaycast implements TickEndCheck {
                     CheckCategory.COMBAT, "Interact", "Raycast", "Interacted with an entity without looking at it")
             .alertAt(1, 5)
             .banAt(50)
-            .lastingAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     private final HitKind kind;
 

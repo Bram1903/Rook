@@ -29,7 +29,8 @@ public final class SwingClick implements PacketCheck<ServerboundPacket>, PongChe
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Swing", "Click", "Clicked a block with the wrong swing")
             .alertAt(3, 10)
-            .lastingAt(0);
+            .gradualMitigations()
+            .withoutLastingMitigations();
 
     private @Nullable InteractionHand clicked;
     private TriState swings = TriState.UNKNOWN;

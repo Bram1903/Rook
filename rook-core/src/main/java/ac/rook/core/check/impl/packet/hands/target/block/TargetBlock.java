@@ -23,7 +23,8 @@ public final class TargetBlock implements TickEndCheck, PacketCheck<ServerboundP
                     CheckCategory.PACKET, "Target", "Block", "Targeted two blocks at once")
             .alertAt(1, 5)
             .banAt(20)
-            .lastingAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     private long block = PickTargets.NO_BLOCK;
 

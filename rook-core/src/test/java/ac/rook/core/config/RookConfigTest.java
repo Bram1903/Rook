@@ -74,10 +74,10 @@ class RookConfigTest {
     void writesTheSettingsADecisionReadsWithACommandByItsNameAlone() {
         assertThat(config.settings(REGISTRY).sequencedEntrySet())
                 .containsExactly(
+                        Map.entry("checks.keep-alive.lasting-mitigations-at", "3"),
                         Map.entry("checks.keep-alive.enabled", "true"),
                         Map.entry("checks.keep-alive.mitigate", "false"),
                         Map.entry("checks.keep-alive.lasting-mitigations", "true"),
-                        Map.entry("checks.keep-alive.lasting-mitigations-at", "3"),
                         Map.entry("checks.keep-alive.alert.at", "3"),
                         Map.entry("checks.keep-alive.alert.every", "10"),
                         Map.entry("checks.keep-alive.alert.apart", "true"),

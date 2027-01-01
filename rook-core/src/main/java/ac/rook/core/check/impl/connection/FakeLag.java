@@ -20,7 +20,8 @@ public final class FakeLag implements TickEndCheck {
     public static final CheckInfo INFO = CheckInfo.of(CheckCategory.CONNECTION, "Fake Lag", "Delayed packets in combat")
             .asHeuristic()
             .alertAt(3, 10)
-            .lastingAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     private static final double SUSPICIOUS = Math.log(1.0E3); // one in as many by chance, which is no flag
     private static final double CERTAIN = Math.log(1.0E5);

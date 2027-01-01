@@ -22,7 +22,8 @@ public final class ClickType implements PacketCheck<ContainerClick> {
                     CheckCategory.INVENTORY, "Click", "Type", "Sent an impossible inventory click")
             .alertAt(3, 10)
             .banAt(15)
-            .lastingAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     @Override
     public PacketTypes<ContainerClick> packetTypes() {

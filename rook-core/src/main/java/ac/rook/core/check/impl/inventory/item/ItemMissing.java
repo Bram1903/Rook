@@ -22,7 +22,8 @@ public final class ItemMissing implements PacketCheck<UseItem> {
                     CheckCategory.INVENTORY, "Item", "Missing", "Used an item from an empty hand")
             .alertAt(5, 10)
             .banAt(50)
-            .lastingAt(5)
+            .gradualMitigations()
+            .lastingMitigationsAt(5)
             .withFamily();
 
     @Override

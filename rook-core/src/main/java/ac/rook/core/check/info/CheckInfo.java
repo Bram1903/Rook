@@ -83,8 +83,16 @@ public final class CheckInfo {
         return with(defaults.withBanLevel(level));
     }
 
-    public CheckInfo lastingAt(int level) {
-        return with(defaults.withLastingLevel(level).withGradual(true));
+    public CheckInfo lastingMitigationsAt(int level) {
+        return with(defaults.withLastingMitigationsAt(level));
+    }
+
+    public CheckInfo withoutLastingMitigations() {
+        return with(defaults.withLastingMitigations(false));
+    }
+
+    public CheckInfo gradualMitigations() {
+        return with(defaults.withGradualMitigations(true));
     }
 
     public CheckInfo withFamily() {

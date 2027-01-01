@@ -24,7 +24,8 @@ public final class ItemHand implements PacketCheck<ServerboundPacket> {
                     CheckCategory.INVENTORY, "Item", "Hand", "Used a hand that does not exist")
             .alertAt(5, 10)
             .banAt(50)
-            .lastingAt(5)
+            .gradualMitigations()
+            .lastingMitigationsAt(5)
             .withFamily();
 
     private static final int NONE = 0;

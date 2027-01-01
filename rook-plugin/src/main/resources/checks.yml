@@ -16,6 +16,6 @@ checks:
 #  timer.slow: off
 #  slot.limit: { punish: { at: 8 } }
 #  attack.reach: my-preset
-#  # Limit players for longer from this violation level. 0 to only cancel what was flagged.
+#  # The violation level at which lasting mitigations start, 0 is never. Riders always get off at 3.
 #  place.raycast: { lasting-mitigations-at: 10 }
 #  block: { alert: { at: 4, every: 10 }, punish: { at: 30 } }

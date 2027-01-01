@@ -347,7 +347,8 @@ class RookConfigReaderTest {
         assertThat(punishment(config, standard, "attack.reach")).containsExactly("ban at 20");
         assertThat(punishment(config, standard, "slot.limit")).containsExactly("ban at 8");
         assertThat(punishment(config, standard, "break.limit")).containsExactly("ban at 30");
-        assertThat(check(config, standard, "place.raycast").lastingLevel()).isEqualTo(10);
+        assertThat(check(config, standard, "place.raycast").lastingMitigationsAt())
+                .isEqualTo(10);
         assertThat(punishment(config, standard, "attack.raycast")).containsExactly("ban at 50");
     }
 
@@ -384,12 +385,37 @@ class RookConfigReaderTest {
                 """);
 
         assertThat(problems).isEmpty();
-        assertThat(check(config, standard, "place.point").lastingLevel()).isEqualTo(7);
-        assertThat(check(config, standard, "place.raycast").mayLast()).isFalse();
-        assertThat(check(config, standard, "slot.limit").lastingLevel()).isEqualTo(4);
-        assertThat(check(config, standard, "slot.attack").lastingLevel()).isEqualTo(3);
-        assertThat(check(config, standard, "break.raycast").lastingLevel()).isEqualTo(5);
-        assertThat(check(config, standard, "swing.alone").mayLast()).isFalse();
+        assertThat(check(config, standard, "place.point").lastingMitigationsAt())
+                .isEqualTo(7);
+        assertThat(check(config, standard, "place.raycast").lastingMitigations())
+                .isFalse();
+        assertThat(check(config, standard, "slot.limit").lastingMitigationsAt()).isEqualTo(4);
+        assertThat(check(config, standard, "slot.attack").lastingMitigationsAt())
+                .isEqualTo(3);
+        assertThat(check(config, standard, "break.raycast").lastingMitigationsAt())
+                .isEqualTo(5);
+        assertThat(check(config, standard, "swing.alone").lastingMitigations()).isFalse();
+    }
+
+    @Test
+    void lastingMitigationsThatAreOffByDefaultStartWithEitherSetting() throws Exception {
+        CheckRegistry standard = CheckRegistry.standard();
+        RookConfig config = checks(standard, """
+                checks:
+                  swing.alone: { lasting-mitigations: true }
+                  swing.use: { lasting-mitigations-at: 10 }
+                  place.raycast: { lasting-mitigations: false, lasting-mitigations-at: 10 }
+                """);
+
+        assertThat(problems).isEmpty();
+        assertThat(check(config, standard, "swing.alone").lastingMitigations()).isTrue();
+        assertThat(check(config, standard, "swing.alone").lastingMitigationsAt())
+                .isEqualTo(3);
+        assertThat(check(config, standard, "swing.use").lastingMitigations()).isTrue();
+        assertThat(check(config, standard, "swing.use").lastingMitigationsAt()).isEqualTo(10);
+        assertThat(check(config, standard, "swing.click").lastingMitigations()).isFalse();
+        assertThat(check(config, standard, "place.raycast").lastingMitigations())
+                .isFalse();
     }
 
     @Test

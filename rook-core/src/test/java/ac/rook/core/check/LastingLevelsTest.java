@@ -19,8 +19,7 @@ class LastingLevelsTest {
 
     @Test
     void theseChecksLimitAPlayerAfterAFewFlags() {
-        assertThat(checks(
-                        check -> check.defaults().gradual() && check.defaults().lastingLevel() == 5))
+        assertThat(checks(check -> check.defaults().lastingMitigationsAt() == 5))
                 .containsExactlyInAnyOrder(
                         "action.block",
                         "action.order",
@@ -77,7 +76,7 @@ class LastingLevelsTest {
 
     @Test
     void theseChecksOnlyCancel() {
-        assertThat(checks(check -> check.defaults().lastingLevel() == 0))
+        assertThat(checks(check -> !check.defaults().lastingMitigations()))
                 .containsExactlyInAnyOrder(
                         "action.hand",
                         "action.use",
@@ -97,9 +96,10 @@ class LastingLevelsTest {
 
     @Test
     void everyOtherCheckLimitsFromLevelThree() {
-        assertThat(checks(check -> !check.defaults().gradual()))
+        assertThat(checks(check -> !check.defaults().gradualMitigations()))
                 .hasSize(93)
-                .hasSameElementsAs(checks(check -> check.defaults().lastingLevel() == 3));
+                .hasSameElementsAs(checks(check -> check.defaults().lastingMitigations()
+                        && check.defaults().lastingMitigationsAt() == 3));
     }
 
     private static List<String> checks(Predicate<CheckInfo> filter) {

@@ -23,7 +23,8 @@ public final class TargetMixed implements TickEndCheck, PacketCheck<ServerboundP
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.PACKET, "Target", "Mixed", "Targeted an entity and a block at once")
             .alertAt(1, 5)
-            .lastingAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     private int entityId = PickTargets.NO_ENTITY;
     private boolean blockTargeted;

@@ -28,7 +28,8 @@ public final class ActionOrder implements PacketCheck<ServerboundPacket>, TickEn
                     CheckCategory.PACKET, "Action", "Order", "Attacked, used and broke in the wrong order")
             .alertAt(1, 5)
             .banAt(10)
-            .lastingAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     private boolean dropped;
     private boolean attacked;

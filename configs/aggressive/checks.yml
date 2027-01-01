@@ -1,4 +1,4 @@
-# Bans sooner and for more checks than the default. Can ban players with unusual mods.
+# Bans sooner and for more checks than the default.
 # To use it, replace plugins/Rook/checks.yml with this file, set checks.punish to true in config.yml and run
 # /rook reload.
 #

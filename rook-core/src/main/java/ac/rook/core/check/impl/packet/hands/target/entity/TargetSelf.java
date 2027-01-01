@@ -23,7 +23,8 @@ public final class TargetSelf implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(CheckCategory.PACKET, "Target", "Self", "Targeted themselves")
             .alertAt(1, 5)
             .banAt(10)
-            .lastingAt(5);
+            .gradualMitigations()
+            .lastingMitigationsAt(5);
 
     @Override
     public PacketTypes<ServerboundPacket> packetTypes() {

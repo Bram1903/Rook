@@ -132,7 +132,7 @@ public interface RookSetting<T> {
 
     /**
      * Returns the setting for whether a check may start mitigations of a second or longer. Has no effect if the check
-     * may not mitigate, {@link #LASTING_MITIGATIONS} is off or {@code lasting-mitigations-at} is 0 for the check.
+     * may not mitigate or {@link #LASTING_MITIGATIONS} is off.
      *
      * @param check the check
      * @return the setting

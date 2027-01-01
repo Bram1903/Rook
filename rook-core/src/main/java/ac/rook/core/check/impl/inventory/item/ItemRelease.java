@@ -22,7 +22,8 @@ public final class ItemRelease implements PacketCheck<PlayerAction> {
                     CheckCategory.INVENTORY, "Item", "Release", "Released an item that was not in use")
             .alertAt(5, 10)
             .banAt(50)
-            .lastingAt(5)
+            .gradualMitigations()
+            .lastingMitigationsAt(5)
             .withFamily();
 
     @Override

@@ -25,7 +25,8 @@ public final class MenuBook implements PacketCheck<ServerboundPacket> {
     public static final CheckInfo INFO = CheckInfo.of(
                     CheckCategory.INVENTORY, "Menu", "Book", "Edited a book that was not open")
             .alertAt(3, 10)
-            .lastingAt(5)
+            .gradualMitigations()
+            .lastingMitigationsAt(5)
             .withFamily();
 
     private boolean mainHandUsed;
