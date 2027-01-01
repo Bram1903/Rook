@@ -102,7 +102,7 @@ final class InfoCommand implements RookCommand {
                 "mitigation",
                 MitigationText.name(mitigation),
                 "percent",
-                Long.toString(Math.round(mitigation.factor() * 100)),
+                Long.toString(MitigationText.changePercent(mitigation)),
                 "source",
                 MitigationText.source(mitigation),
                 "left",

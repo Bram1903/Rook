@@ -151,6 +151,6 @@ class AlertsCommandsTest {
 
         tester.run(console, "rook mitigations show Steve");
 
-        assertThat(console.messages()).containsExactly("♜ Rook » Attack damage for 15s (Duels)");
+        assertThat(console.messages()).containsExactly("♜ Rook » Damage lowered for 15s (Duels)");
     }
 }

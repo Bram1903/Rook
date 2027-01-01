@@ -12,7 +12,7 @@ import ac.rook.api.mitigation.RookMitigation;
 import ac.rook.api.user.RookUser;
 import ac.rook.plugin.staff.gui.player.list.PlayerRow;
 import ac.rook.plugin.staff.gui.player.list.PlayerRows;
-import ac.rook.plugin.text.PlainText;
+import ac.rook.plugin.text.MitigationText;
 
 import java.util.List;
 import java.util.Map;
@@ -41,7 +41,6 @@ record ProfileValues(
     }
 
     private static TimedLine line(RookMitigation mitigation) {
-        String type = PlainText.words(mitigation.type().name());
-        return new TimedLine(type, mitigation.remaining());
+        return new TimedLine(MitigationText.name(mitigation), mitigation.remaining());
     }
 }

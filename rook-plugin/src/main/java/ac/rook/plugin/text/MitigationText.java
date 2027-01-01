@@ -8,7 +8,9 @@ package ac.rook.plugin.text;
 
 import ac.rook.api.check.RookCheck;
 import ac.rook.api.mitigation.RookMitigation;
+import ac.rook.api.mitigation.RookMitigationType;
 import ac.rook.core.config.DurationText;
+import ac.rook.core.mitigation.MitigationType;
 import org.bukkit.plugin.Plugin;
 
 import java.util.Optional;
@@ -18,8 +20,14 @@ public final class MitigationText {
     private MitigationText() {}
 
     public static String name(RookMitigation mitigation) {
-        String words = PlainText.words(mitigation.type().name());
-        return Character.toUpperCase(words.charAt(0)) + words.substring(1);
+        return MitigationType.valueOf(mitigation.type().name()).displayName();
+    }
+
+    // a hit on the player is divided by the factor of the defense, everything else is multiplied by its factor
+    public static long changePercent(RookMitigation mitigation) {
+        double factor = mitigation.factor();
+        double change = mitigation.type() == RookMitigationType.DEFENSE ? 1.0 / factor - 1.0 : 1.0 - factor;
+        return Math.round(change * 100.0);
     }
 
     public static String source(RookMitigation mitigation) {

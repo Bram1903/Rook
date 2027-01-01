@@ -63,7 +63,7 @@ class InfoCommandTest {
                 Sensitivity: not measured yet
                 Flags since they joined: 100
                 Active mitigations:
-                - Attack [Cheat] 1s left""");
+                - Attacks blocked [Cheat] 1s left""");
     }
 
     @ParameterizedTest
@@ -87,10 +87,10 @@ class InfoCommandTest {
 
         assertThat(info().lines().skip(5))
                 .containsExactlyInAnyOrder(
-                        "- Attack [Cheat] 1s left",
-                        "- Attack damage 75% [Duels] 15s left",
-                        "- Defense 80% [Duels] 15s left",
-                        "- Item use [Duels] no end");
+                        "- Attacks blocked [Cheat] 1s left",
+                        "- Damage lowered 25% [Duels] 15s left",
+                        "- Takes more damage 25% [Duels] 15s left",
+                        "- Item use blocked [Duels] no end");
     }
 
     @Test
