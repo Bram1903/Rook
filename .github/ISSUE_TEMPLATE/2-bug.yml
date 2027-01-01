@@ -1,0 +1,43 @@
+name: Bug
+description: Something else in Rook is broken
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: upload
+    id: recording
+    attributes:
+      label: Recording
+      description: If it happens to a player. This file is public, see [what is in it](https://github.com/Bram1903/Rook/wiki/Reporting-a-False-Flag#what-others-can-see-in-it).
+    validations:
+      required: false
+      accept: ".zip"
+  - type: input
+    id: ticket
+    attributes:
+      label: Discord ticket
+      description: Want to keep a recording or log private? Open a **Private question** ticket in **#tickets** on [Discord](https://discord.rook.ac), send it there and enter the name of the ticket here.
+      placeholder: ticket-12
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Not needed with a recording.
+      placeholder: Rook 1.0.0, Paper 1.21.11 build 100
+  - type: textarea
+    id: log
+    attributes:
+      label: Console error
+      description: If there is one. Remove IP addresses first.
+      render: text

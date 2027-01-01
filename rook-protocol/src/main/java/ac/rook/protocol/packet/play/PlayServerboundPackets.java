@@ -1,0 +1,140 @@
+/*
+ * Copyright (c) 2026 Bram
+ *
+ * Licensed under the PolyForm Internal Use License 1.0.0 with the additional permissions in
+ * LICENSE-ADDITIONAL.md. See LICENSE in the root of the Rook repository.
+ */
+package ac.rook.protocol.packet.play;
+
+import ac.rook.protocol.packet.codec.PacketConstructors;
+import ac.rook.protocol.packet.common.serverbound.ClientInformation;
+import ac.rook.protocol.packet.common.serverbound.CookieResponse;
+import ac.rook.protocol.packet.common.serverbound.PingRequest;
+import ac.rook.protocol.packet.common.serverbound.Pong;
+import ac.rook.protocol.packet.common.serverbound.ServerboundCustomPayload;
+import ac.rook.protocol.packet.common.serverbound.ServerboundKeepAlive;
+import ac.rook.protocol.packet.common.serverbound.ServerboundResourcePack;
+import ac.rook.protocol.packet.plain.PlainServerboundPacket;
+import ac.rook.protocol.packet.play.serverbound.action.block.PlayerAction;
+import ac.rook.protocol.packet.play.serverbound.action.block.UseItemOn;
+import ac.rook.protocol.packet.play.serverbound.action.entity.Attack;
+import ac.rook.protocol.packet.play.serverbound.action.entity.Interact;
+import ac.rook.protocol.packet.play.serverbound.action.entity.SpectateEntity;
+import ac.rook.protocol.packet.play.serverbound.action.entity.SpectatorAction;
+import ac.rook.protocol.packet.play.serverbound.action.entity.TeleportToEntity;
+import ac.rook.protocol.packet.play.serverbound.action.item.Punch;
+import ac.rook.protocol.packet.play.serverbound.action.item.Swing;
+import ac.rook.protocol.packet.play.serverbound.action.item.UseItem;
+import ac.rook.protocol.packet.play.serverbound.chat.ChatAck;
+import ac.rook.protocol.packet.play.serverbound.chat.ChatCommand;
+import ac.rook.protocol.packet.play.serverbound.chat.ChatCommandSigned;
+import ac.rook.protocol.packet.play.serverbound.chat.ChatSessionUpdate;
+import ac.rook.protocol.packet.play.serverbound.chat.CommandSuggestion;
+import ac.rook.protocol.packet.play.serverbound.chat.ServerboundChat;
+import ac.rook.protocol.packet.play.serverbound.inventory.BundleItemSelected;
+import ac.rook.protocol.packet.play.serverbound.inventory.ContainerClick;
+import ac.rook.protocol.packet.play.serverbound.inventory.PickItemFromBlock;
+import ac.rook.protocol.packet.play.serverbound.inventory.PickItemFromEntity;
+import ac.rook.protocol.packet.play.serverbound.inventory.ServerboundContainerClose;
+import ac.rook.protocol.packet.play.serverbound.inventory.SetCarriedItem;
+import ac.rook.protocol.packet.play.serverbound.inventory.SetCreativeModeSlot;
+import ac.rook.protocol.packet.play.serverbound.inventory.screen.ContainerButtonClick;
+import ac.rook.protocol.packet.play.serverbound.inventory.screen.ContainerSlotStateChanged;
+import ac.rook.protocol.packet.play.serverbound.inventory.screen.EditBook;
+import ac.rook.protocol.packet.play.serverbound.inventory.screen.PlaceRecipe;
+import ac.rook.protocol.packet.play.serverbound.inventory.screen.RenameItem;
+import ac.rook.protocol.packet.play.serverbound.inventory.screen.SelectTrade;
+import ac.rook.protocol.packet.play.serverbound.inventory.screen.ServerboundSignUpdate;
+import ac.rook.protocol.packet.play.serverbound.inventory.screen.SetBeacon;
+import ac.rook.protocol.packet.play.serverbound.move.AcceptTeleportation;
+import ac.rook.protocol.packet.play.serverbound.move.MovePlayerPosition;
+import ac.rook.protocol.packet.play.serverbound.move.MovePlayerPositionRotation;
+import ac.rook.protocol.packet.play.serverbound.move.MovePlayerRotation;
+import ac.rook.protocol.packet.play.serverbound.move.MovePlayerStatusOnly;
+import ac.rook.protocol.packet.play.serverbound.player.ClientCommand;
+import ac.rook.protocol.packet.play.serverbound.player.PlayerCommand;
+import ac.rook.protocol.packet.play.serverbound.player.PlayerInput;
+import ac.rook.protocol.packet.play.serverbound.player.ServerboundPlayerAbilities;
+import ac.rook.protocol.packet.play.serverbound.player.state.ChunkBatchReceived;
+import ac.rook.protocol.packet.play.serverbound.player.state.ClientTickEnd;
+import ac.rook.protocol.packet.play.serverbound.player.state.ConfigurationAcknowledged;
+import ac.rook.protocol.packet.play.serverbound.player.state.PlayerLoaded;
+import ac.rook.protocol.packet.play.serverbound.vehicle.PaddleBoat;
+import ac.rook.protocol.packet.play.serverbound.vehicle.ServerboundMoveVehicle;
+import ac.rook.protocol.packet.play.serverbound.world.ChangeGameMode;
+import ac.rook.protocol.packet.play.serverbound.world.LockDifficulty;
+import ac.rook.protocol.packet.play.serverbound.world.ServerboundChangeDifficulty;
+
+public final class PlayServerboundPackets {
+
+    public void addTo(PacketConstructors packets) {
+        packets.add(Play.Serverbound.ACCEPT_TELEPORTATION, AcceptTeleportation::new);
+        packets.add(Play.Serverbound.ATTACK, Attack::new);
+        packets.add(Play.Serverbound.BUNDLE_ITEM_SELECTED, BundleItemSelected::new);
+        packets.add(Play.Serverbound.CHANGE_DIFFICULTY, ServerboundChangeDifficulty::new);
+        packets.add(Play.Serverbound.CHANGE_GAME_MODE, ChangeGameMode::new);
+        packets.add(Play.Serverbound.CHAT, ServerboundChat::new);
+        packets.add(Play.Serverbound.CHAT_ACK, ChatAck::new);
+        packets.add(Play.Serverbound.CHAT_COMMAND, ChatCommand::new);
+        packets.add(Play.Serverbound.CHAT_COMMAND_SIGNED, ChatCommandSigned::new);
+        packets.add(Play.Serverbound.CHAT_SESSION_UPDATE, ChatSessionUpdate::new);
+        packets.add(Play.Serverbound.CHUNK_BATCH_RECEIVED, ChunkBatchReceived::new);
+        packets.add(Play.Serverbound.CLIENT_COMMAND, ClientCommand::new);
+        packets.add(Play.Serverbound.CLIENT_INFORMATION, ClientInformation::new);
+        packets.add(Play.Serverbound.CLIENT_TICK_END, ClientTickEnd::new);
+        packets.add(Play.Serverbound.COMMAND_SUGGESTION, CommandSuggestion::new);
+        packets.add(Play.Serverbound.CONFIGURATION_ACKNOWLEDGED, ConfigurationAcknowledged::new);
+        packets.add(Play.Serverbound.CONTAINER_BUTTON_CLICK, ContainerButtonClick::new);
+        packets.add(Play.Serverbound.CONTAINER_CLICK, ContainerClick::new);
+        packets.add(Play.Serverbound.CONTAINER_CLOSE, ServerboundContainerClose::new);
+        packets.add(Play.Serverbound.CONTAINER_SLOT_STATE_CHANGED, ContainerSlotStateChanged::new);
+        packets.add(Play.Serverbound.COOKIE_RESPONSE, CookieResponse::new);
+        packets.add(Play.Serverbound.CUSTOM_CLICK_ACTION, PlainServerboundPacket::new);
+        packets.add(Play.Serverbound.CUSTOM_PAYLOAD, ServerboundCustomPayload::new);
+        packets.add(Play.Serverbound.EDIT_BOOK, EditBook::new);
+        packets.add(Play.Serverbound.INTERACT, Interact::new);
+        packets.add(Play.Serverbound.JIGSAW_GENERATE, PlainServerboundPacket::new);
+        packets.add(Play.Serverbound.KEEP_ALIVE, ServerboundKeepAlive::new);
+        packets.add(Play.Serverbound.LOCK_DIFFICULTY, LockDifficulty::new);
+        packets.add(Play.Serverbound.MOVE_PLAYER_POS, MovePlayerPosition::new);
+        packets.add(Play.Serverbound.MOVE_PLAYER_POS_ROT, MovePlayerPositionRotation::new);
+        packets.add(Play.Serverbound.MOVE_PLAYER_ROT, MovePlayerRotation::new);
+        packets.add(Play.Serverbound.MOVE_PLAYER_STATUS_ONLY, MovePlayerStatusOnly::new);
+        packets.add(Play.Serverbound.MOVE_VEHICLE, ServerboundMoveVehicle::new);
+        packets.add(Play.Serverbound.PADDLE_BOAT, PaddleBoat::new);
+        packets.add(Play.Serverbound.PICK_ITEM_FROM_BLOCK, PickItemFromBlock::new);
+        packets.add(Play.Serverbound.PICK_ITEM_FROM_ENTITY, PickItemFromEntity::new);
+        packets.add(Play.Serverbound.PING_REQUEST, PingRequest::new);
+        packets.add(Play.Serverbound.PLAYER_ABILITIES, ServerboundPlayerAbilities::new);
+        packets.add(Play.Serverbound.PLAYER_ACTION, PlayerAction::new);
+        packets.add(Play.Serverbound.PLAYER_COMMAND, PlayerCommand::new);
+        packets.add(Play.Serverbound.PLAYER_INPUT, PlayerInput::new);
+        packets.add(Play.Serverbound.PLAYER_LOADED, PlayerLoaded::new);
+        packets.add(Play.Serverbound.PONG, Pong::new);
+        packets.add(Play.Serverbound.PUNCH, Punch::new);
+        packets.add(Play.Serverbound.RECIPE_BOOK_CHANGE_SETTINGS, PlainServerboundPacket::new);
+        packets.add(Play.Serverbound.RENAME_ITEM, RenameItem::new);
+        packets.add(Play.Serverbound.RESOURCE_PACK, ServerboundResourcePack::new);
+        packets.add(Play.Serverbound.SEEN_ADVANCEMENTS, PlainServerboundPacket::new);
+        packets.add(Play.Serverbound.SELECT_TRADE, SelectTrade::new);
+        packets.add(Play.Serverbound.SET_BEACON, SetBeacon::new);
+        packets.add(Play.Serverbound.SET_CARRIED_ITEM, SetCarriedItem::new);
+        packets.add(Play.Serverbound.SET_COMMAND_BLOCK, PlainServerboundPacket::new);
+        packets.add(Play.Serverbound.SET_COMMAND_MINECART, PlainServerboundPacket::new);
+        packets.add(Play.Serverbound.SET_CREATIVE_MODE_SLOT, SetCreativeModeSlot::new);
+        packets.add(Play.Serverbound.SET_GAME_RULE, PlainServerboundPacket::new);
+        packets.add(Play.Serverbound.SET_JIGSAW_BLOCK, PlainServerboundPacket::new);
+        packets.add(Play.Serverbound.SET_STRUCTURE_BLOCK, PlainServerboundPacket::new);
+        packets.add(Play.Serverbound.SET_TEST_BLOCK, PlainServerboundPacket::new);
+        packets.add(Play.Serverbound.SIGN_UPDATE, ServerboundSignUpdate::new);
+        packets.add(Play.Serverbound.SPECTATE_ENTITY, SpectateEntity::new);
+        packets.add(Play.Serverbound.SPECTATOR_ACTION, SpectatorAction::new);
+        packets.add(Play.Serverbound.SWING, Swing::new);
+        packets.add(Play.Serverbound.TELEPORT_TO_ENTITY, TeleportToEntity::new);
+        packets.add(Play.Serverbound.TEST_INSTANCE_BLOCK_ACTION, PlainServerboundPacket::new);
+        packets.add(Play.Serverbound.USE_ITEM, UseItem::new);
+        packets.add(Play.Serverbound.USE_ITEM_ON, UseItemOn::new);
+        packets.add(Play.Serverbound.PLACE_RECIPE, PlaceRecipe::new);
+        packets.add(Play.Serverbound.RECIPE_BOOK_SEEN_RECIPE, PlainServerboundPacket::new);
+    }
+}

@@ -1,0 +1,104 @@
+# Rook
+# Use /rook reload to apply changes.
+
+# Do not change this.
+version: 1
+
+# The name of this server in alerts and recordings. Environment variables work too, such as "${HOSTNAME}".
+server-name: "server"
+
+movement:
+  # How strict the movement checks are: strict, balanced or lenient
+  simulation: strict
+  # Check players who are allowed to fly, such as in creative or with /fly. Set to false to let them fly faster with mods.
+  # Players who are not allowed to fly are always flagged.
+  simulate-flying: true
+  # Stop the item use of a player who might not be slowed by it. Without this, some NoSlow cheats are not prevented.
+  prevent-no-slow: true
+  # Set back players who climb on blocks the server did not confirm. In vanilla this is possible with good timing.
+  prevent-ghost-climbing: true
+  # Flag players who are not pushed by players and mobs they touch. Leave this off if your proxy disables collisions,
+  # such as with TAB. Collisions disabled by teams on this server are supported.
+  prevent-no-push: false
+
+checks:
+  # Cancel cheats and set players back. Set to false to only alert. This also turns off lasting-mitigations.
+  mitigate: true
+  # Limit players for a while after a flag, such as by lowering their damage.
+  lasting-mitigations: true
+  # Run the punishments in checks.yml, which ban by default, and disconnect players with a mod listed in mods.yml.
+  punish: false
+  # Exempt players who have a rook.bypass permission.
+  bypass-permissions: false
+  # Check for backtrack and fake lag. They measure how a connection behaves, so they only punish if you set it in checks.yml.
+  backtrack-and-fake-lag: true
+  # Minutes until a violation level drops by one. 0 to never lower it.
+  decay-minutes: 5
+  # Minutes violation levels are stored after a player leaves. 0 to not store them.
+  rejoin-minutes: 30
+  # Disconnect players with more flags than this in 10 seconds. 0 for no limit.
+  max-flags: 300
+
+# Limits for bad or faked connections. These are not checks and do not add violations.
+connection:
+  # Cancel actions that are only possible because of a bad or faked connection.
+  mitigate: true
+  # Pause sending packets to a player who stops responding.
+  pause-outbound: true
+  # KEEP THIS ON. Turning it off allows severe bypasses. Lag cannot cause this disconnect.
+  disconnect-out-of-order: true
+  # Allow clients older than 1.21.4 to join. They are not checked.
+  allow-unsupported-clients: false
+  # The maximum ping in milliseconds that is fully compensated.
+  max-ping-millis: 500
+  # How many blocks out of reach the target of a hit may be on the server.
+  max-extra-reach: 1.0
+  # Ticks a player may send at once after sending nothing, to prevent blink. A frozen client sends up to 10. 0 for no limit.
+  max-blink-ticks: 10
+  # Disconnect players who keep playing for this long without responding to pings. 0 to never disconnect them.
+  pong-timeout-seconds: 10
+  # Disconnect players who do not respond at all for this long. 0 for 5 minutes.
+  timeout-seconds: 30
+
+# Click limits for every player. 0 for no limit.
+clicks:
+  enabled: true
+  left-cps: 40
+  right-cps: 40
+  left-per-tick: 6
+  right-per-tick: 6
+
+# Information that is hidden from players because only cheats can use it.
+hide:
+  # Send a random health value for other players.
+  player-health: true
+
+alerts:
+  # Alerts that are on when staff join: checks, verbose, mitigations, connection or test
+  on-join: [checks]
+  # Alerts that are shown in the console: checks, verbose, mitigations or connection
+  console: []
+  # Combine repeated alerts of a player within this time. 0 to show every alert.
+  combine-seconds: 1
+
+# Recordings contain player names, and chat if it is on. They stay on this server unless you change storage.yml or webhooks.yml.
+recordings:
+  # Record every player. Set to false to only record with /rook record.
+  everyone: true
+  # Include the chat a player sends and sees. Chat is removed when a recording is exported.
+  chat: true
+  # When to save a recording: punished, labelled, disconnected, flagged, mitigated, noted or always
+  save: [punished, labelled]
+  # The oldest recordings are deleted first, and punished players last. Those of /rook record are never deleted. 0 for no limit.
+  delete-after-days: 14
+  max-size-mb: 4096
+  # The maximum size of all running recordings together.
+  max-open-size-mb: 8192
+  # The maximum number of players who can watch a replay at the same time.
+  max-replays: 8
+
+# Check for updates and alert staff who have rook.alerts.update. RookLoader updates automatically.
+updates:
+  check: true
+  # release for stable builds, alpha for every new build
+  channel: release

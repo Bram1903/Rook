@@ -1,0 +1,46 @@
+name: Publish
+
+# every push is published as an alpha
+on:
+  push:
+    branches: [ main ]
+    paths-ignore: [ '**.md', '.github/assets/**', '.github/ISSUE_TEMPLATE/**' ]
+
+permissions:
+  contents: read
+
+# one after the other, with release.yml and withdraw.yml
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: publish
+    permissions:
+      contents: write # the releases on GitHub
+    steps:
+      # the version is counted from the whole history
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
+
+      - run: ./gradlew build --stacktrace
+
+      - run: ./gradlew publishBuild --stacktrace
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+
+      - run: ./gradlew publishLoader --stacktrace
+        env:
+          GH_TOKEN: ${{ github.token }}

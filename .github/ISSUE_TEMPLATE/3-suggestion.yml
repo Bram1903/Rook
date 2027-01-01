@@ -1,0 +1,12 @@
+name: Suggestion
+description: An idea for Rook
+title: "[Suggestion] "
+labels: ["suggestion"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should Rook do, and why?
+      description: Rook only flags what is impossible in vanilla, so checks for aim assist, triggerbots and auto clickers are not added.
+    validations:
+      required: true

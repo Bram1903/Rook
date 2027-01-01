@@ -1,0 +1,30 @@
+# Where Rook stores recordings
+# Use /rook reload to apply changes. Changes to type and work-folder need a restart.
+# Environment variables such as "${HOSTNAME}" work too, so all your servers can use the same file.
+
+# Do not change this.
+version: 1
+
+# local: the plugin folder of this server
+# folder: a folder shared by several servers, such as a mount
+# s3: AWS S3 or a compatible storage, such as Cloudflare R2, RustFS or SeaweedFS
+# plugin: a storage provided by another plugin
+type: local
+
+# Where recordings are saved until they are stored. Must be different for each server. Leave empty for the default folder.
+work-folder: ""
+
+folder:
+  # The folder has to exist. For a mount, use a folder inside it, so nothing is written when it is not mounted.
+  path: ""
+
+s3:
+  # For example https://s3.eu-central-1.amazonaws.com or http://localhost:9000
+  endpoint: ""
+  region: "auto"
+  bucket: ""
+  # The prefix for the names of all files.
+  prefix: "rook/"
+  # Keep both of these secret.
+  access-key: ""
+  secret-key: ""

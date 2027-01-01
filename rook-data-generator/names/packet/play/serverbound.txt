@@ -1,0 +1,3 @@
+1.21.10 debug_sample_subscription -
+26.2    spectate_entity           -
+26.3    swing                     -

@@ -1,0 +1,9 @@
+# RookLoader
+# Restart the server to apply changes. The config files of Rook are in plugins/Rook.
+
+# release: stable builds. alpha: every new build. local: the newest jar in plugins/RookLoader/local.
+channel: release
+# Where to download Rook from: modrinth, github or auto. auto uses GitHub if Modrinth fails.
+platform: auto
+# Always run this version, such as "1.0.412". Leave empty to use the newest version of the channel.
+version: ""

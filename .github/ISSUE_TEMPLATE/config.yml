@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Bypass or exploit
+    url: https://github.com/Bram1903/Rook/blob/HEAD/SECURITY.md
+    about: "Never in public. Open a ticket in #tickets on Discord."
+  - name: FAQ
+    url: https://github.com/Bram1903/Rook/wiki/FAQ
+    about: Look here first if you have a question.
+  - name: Question
+    url: https://discord.rook.ac
+    about: "Ask in #community-help on Discord."
