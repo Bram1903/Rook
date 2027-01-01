@@ -83,7 +83,7 @@ public final class StaffTools {
         CommandRegistry commands = CommandRegistry.of(
                 GuiCommands.of(guis, rookGuis),
                 AlertCommands.of(config, viewers, rook.users()),
-                InfoCommands.of(config, online),
+                InfoCommands.of(config, online, rook.users()),
                 ServerCommands.of(config, rook.reload(), webhooks),
                 RecordCommands.of(config, requests, recordings, exports, replays.names()::suggestions),
                 ReplayCommands.of(config, replays, viewers),

@@ -205,6 +205,23 @@ command:
       none: "<mark><bold>♜ <rk_callsign></bold><divider> » <label>No players online"
     players-only: "<mark><bold>♜ <rk_callsign></bold><divider> » <off>Specify a player"
 
+  info:
+    title: "<mark><bold>♜ <rk_callsign></bold><divider> » <label>Information about <name><rk_player>"
+    version: "<label>Version: <name><rk_version>"
+    client: "<label>Client: <name><rk_client>"
+    mods: "<label>Mods: <name><rk_mods>"
+    ping: "<label>Ping: <name><rk_ping>ms"
+    sensitivity: "<label>Sensitivity: <name><rk_sensitivity>%"
+    sensitivity-unknown: "<label>Sensitivity: <body>not measured yet"
+    flags: "<label>Flags since they joined: <name><rk_flags>"
+    mitigations: "<label>Active mitigations:"
+    mitigation: "<label>- <mark><rk_mitigation> <body>[<name><rk_source><body>] <label><rk_left>"
+    mitigation-scaled: "<label>- <mark><rk_mitigation> <rk_percent>% <body>[<name><rk_source><body>] <label><rk_left>"
+    left: "<rk_time> left"
+    no-end: "no end"
+    no-mitigations: "<label>No active mitigations"
+    not-checked: "<mark><bold>♜ <rk_callsign></bold><divider> » <off><rk_player> is not checked"
+
   mods:
     found: "<mark><bold>♜ <rk_callsign></bold><divider> » <label>Mods of <rk_player>: <rk_mods>"
     none: "<mark><bold>♜ <rk_callsign></bold><divider> » <label><rk_player> has no known mods"

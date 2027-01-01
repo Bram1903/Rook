@@ -6,6 +6,7 @@
  */
 package ac.rook.plugin.staff.command.info;
 
+import ac.rook.api.user.RookUsers;
 import ac.rook.core.config.ConfigHolder;
 import ac.rook.plugin.player.OnlinePlayers;
 import ac.rook.plugin.staff.command.RegisteredCommand;
@@ -16,7 +17,9 @@ public final class InfoCommands {
 
     private InfoCommands() {}
 
-    public static List<RegisteredCommand> of(ConfigHolder config, OnlinePlayers online) {
-        return List.of(new RegisteredCommand(ModsCommand.INFO, new ModsCommand(config, online)));
+    public static List<RegisteredCommand> of(ConfigHolder config, OnlinePlayers online, RookUsers users) {
+        return List.of(
+                new RegisteredCommand(InfoCommand.INFO, new InfoCommand(config, users)),
+                new RegisteredCommand(ModsCommand.INFO, new ModsCommand(config, online)));
     }
 }

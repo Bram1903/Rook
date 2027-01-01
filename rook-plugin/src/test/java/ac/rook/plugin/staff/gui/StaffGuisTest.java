@@ -153,7 +153,7 @@ class StaffGuisTest {
         assertThat(shown.lore(CHECKS)).containsExactly("Cheat 1");
         assertThat(shown.lore(MODS)).containsExactly("No known mods found");
         assertThat(shown.lore(EXEMPTIONS)).containsExactly("Arena <red> permanent");
-        assertThat(shown.lore(MITIGATIONS)).contains("glide 30s");
+        assertThat(shown.lore(MITIGATIONS)).contains("Gliding blocked 30s");
         assertThat(shown.name(RECORD)).isEqualTo("Record");
         assertThat(shown.lore(RECORD)).containsExactly("No permission");
 

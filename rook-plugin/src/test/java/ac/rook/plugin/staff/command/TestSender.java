@@ -35,19 +35,23 @@ public final class TestSender implements InvocationHandler {
     private final CommandSender sender;
     private volatile boolean left;
 
-    private TestSender(String name, Class<? extends CommandSender> type, String... permissions) {
+    private TestSender(String name, UUID uniqueId, Class<? extends CommandSender> type, String... permissions) {
         this.name = name;
-        this.uniqueId = UUID.nameUUIDFromBytes(name.getBytes(StandardCharsets.UTF_8));
+        this.uniqueId = uniqueId;
         this.permissions = new HashSet<>(Set.of(permissions));
         this.sender = (CommandSender) Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[] {type}, this);
     }
 
     public static TestSender console(String... permissions) {
-        return new TestSender("CONSOLE", ConsoleCommandSender.class, permissions);
+        return new TestSender("CONSOLE", idOf("CONSOLE"), ConsoleCommandSender.class, permissions);
     }
 
     public static TestSender player(String name, String... permissions) {
-        return new TestSender(name, Player.class, permissions);
+        return player(name, idOf(name), permissions);
+    }
+
+    public static TestSender player(String name, UUID uniqueId, String... permissions) {
+        return new TestSender(name, uniqueId, Player.class, permissions);
     }
 
     public CommandSender sender() {
@@ -126,6 +130,10 @@ public final class TestSender implements InvocationHandler {
                     }
                     return null;
                 });
+    }
+
+    private static UUID idOf(String name) {
+        return UUID.nameUUIDFromBytes(name.getBytes(StandardCharsets.UTF_8));
     }
 
     private static String plain(Component message) {

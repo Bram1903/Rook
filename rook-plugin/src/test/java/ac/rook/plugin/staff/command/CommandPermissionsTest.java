@@ -50,6 +50,7 @@ class CommandPermissionsTest {
                         Map.entry("mitigations show", "rook.command.mitigations"),
                         Map.entry("connection", "rook.command.connection"),
                         Map.entry("test", "rook.command.test"),
+                        Map.entry("info", "rook.command.info"),
                         Map.entry("mods", "rook.command.mods"),
                         Map.entry("reload", "rook.command.reload"),
                         Map.entry("webhook test", "rook.command.webhook"),

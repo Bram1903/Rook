@@ -95,6 +95,9 @@ public final class ApiSession {
 
     public static final CheckRegistry REGISTRY = new CheckRegistry(List.of(new RegisteredCheck(CHEAT, Cheat::new)));
 
+    private static final long TICK_NANOS = 50_000_000L;
+
+    private final Random random = new Random(1);
     private final TestPlugin rook = new TestPlugin("Rook");
     private final ConfigHolder config = new ConfigHolder(RookConfig.of(
             REGISTRY,
@@ -131,6 +134,7 @@ public final class ApiSession {
     private final @Nullable RecordingService recordings;
     private HeadlessClient client;
     private long nanos;
+    private float yaw;
 
     @Getter
     private int commandsSent;
@@ -324,6 +328,11 @@ public final class ApiSession {
         rookProtocol.execute(client.user(), () -> player.serverTicks().serverTickStart(nanos));
     }
 
+    public void serverTickEnd() {
+        RookPlayer player = player();
+        rookProtocol.execute(client.user(), () -> player.serverTicks().serverTickEnd(nanos));
+    }
+
     public void tickEnd() {
         client.send(Play.Serverbound.CLIENT_TICK_END, _ -> {});
     }
@@ -362,6 +371,18 @@ public final class ApiSession {
             move.rotation(new Rotation(yaw, 0.0F));
             move.onGround(true);
         });
+    }
+
+    // MouseHandler.turnPlayer and Entity.turn
+    public void moveMouse(double sensitivity) {
+        double scaled = sensitivity * 0.6F + 0.2F;
+        double size = scaled * scaled * scaled * 8.0;
+        for (int tick = 0; tick < 200; tick++) {
+            yaw += (float) ((random.nextInt(41) - 20) * size) * 0.15F;
+            nanos += TICK_NANOS;
+            rotate(yaw);
+            tickEnd();
+        }
     }
 
     public void quit() {

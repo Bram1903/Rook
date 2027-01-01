@@ -6,6 +6,12 @@
  */
 package ac.rook.plugin.staff.command.alerts;
 
+import ac.rook.api.mitigation.RookMitigationRequest;
+import ac.rook.api.mitigation.RookMitigationType;
+import ac.rook.plugin.api.ApiSession;
+import ac.rook.plugin.api.TestPlugin;
+import ac.rook.plugin.staff.command.CommandRegistry;
+import ac.rook.plugin.staff.command.CommandTester;
 import ac.rook.plugin.staff.command.StandardCommands;
 import ac.rook.plugin.staff.command.TestSender;
 import org.junit.jupiter.api.AfterEach;
@@ -14,6 +20,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Path;
+import java.time.Duration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -124,5 +131,26 @@ class AlertsCommandsTest {
 
         assertThat(commands.viewers().checks().on(viewer.uniqueId())).isTrue();
         assertThat(viewer.messages()).containsExactly("♜ Rook » Ghost is not online");
+    }
+
+    @Test
+    void activeMitigationsAreShownWithTheirSourceAndTimeLeft() {
+        ApiSession session = new ApiSession();
+        session.join();
+        CommandTester tester = new CommandTester(
+                CommandRegistry.of(AlertCommands.of(session.config(), session.viewers(), session.users())),
+                session.config());
+        tester.server().join(TestSender.player("Steve", ApiSession.PLAYER));
+        TestSender console = TestSender.console("rook.command.mitigations");
+        session.user()
+                .mitigations()
+                .start(
+                        new TestPlugin("Duels").plugin(),
+                        RookMitigationRequest.scaled(RookMitigationType.ATTACK_DAMAGE, 0.75)
+                                .lasting(Duration.ofSeconds(15)));
+
+        tester.run(console, "rook mitigations show Steve");
+
+        assertThat(console.messages()).containsExactly("♜ Rook » Damage lowered for 15s (Duels)");
     }
 }

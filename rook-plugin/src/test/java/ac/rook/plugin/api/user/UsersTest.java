@@ -24,7 +24,6 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -32,15 +31,11 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class UsersTest {
 
-    private static final long TICK = TimeUnit.MILLISECONDS.toNanos(50);
     private static final Offset<Double> PRECISION = Offset.offset(1.0E-3);
 
-    private final Random random = new Random(1L);
     private final ApiSession session = new ApiSession();
     private final List<RookUserEvent> heard = new ArrayList<>();
     private final RookCheck cheat = session.api().checks().byId("cheat").orElseThrow();
-    private float yaw;
-    private long nanos;
 
     @Test
     void aPlayerIsFoundFromTheJoinByUuidAndByName() {
@@ -97,10 +92,10 @@ class UsersTest {
         session.sendPongs();
         assertThat(session.user().sensitivity()).isEmpty();
 
-        moveMouse(0.5);
-        moveMouse(0.5);
+        session.moveMouse(0.5);
+        session.moveMouse(0.5);
         assertThat(session.user().sensitivity().orElseThrow()).isCloseTo(0.5, PRECISION);
-        moveMouse(0.8);
+        session.moveMouse(0.8);
 
         assertThat(session.user().sensitivity().orElseThrow()).isCloseTo(0.8, PRECISION);
         assertThat(heard).hasSize(2);
@@ -110,19 +105,6 @@ class UsersTest {
         RookSensitivityEvent second = (RookSensitivityEvent) heard.getLast();
         assertThat(second.previous().orElseThrow()).isCloseTo(0.5, PRECISION);
         assertThat(second.sensitivity()).isCloseTo(0.8, PRECISION);
-    }
-
-    // MouseHandler.turnPlayer and Entity.turn
-    private void moveMouse(double sensitivity) {
-        double scaled = sensitivity * 0.6F + 0.2F;
-        double size = scaled * scaled * scaled * 8.0;
-        for (int tick = 0; tick < 200; tick++) {
-            yaw += (float) ((random.nextInt(41) - 20) * size) * 0.15F;
-            nanos += TICK;
-            session.advanceTo(nanos);
-            session.rotate(yaw);
-            session.tickEnd();
-        }
     }
 
     @Test

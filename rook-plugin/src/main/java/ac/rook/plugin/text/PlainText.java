@@ -31,9 +31,13 @@ public final class PlainText {
 
     // a client can send any brand, and one that shows it reads a section sign as a colour
     public static String brand(String brand) {
+        return brand(brand, MAX_BRAND_LENGTH);
+    }
+
+    public static String brand(String brand, int maxLength) {
         return brand.codePoints()
                 .filter(character -> !Character.isISOControl(character) && character != '§')
-                .limit(MAX_BRAND_LENGTH)
+                .limit(maxLength)
                 .mapToObj(Character::toString)
                 .collect(Collectors.joining());
     }

@@ -6,18 +6,15 @@
  */
 package ac.rook.plugin.staff.command.alerts;
 
-import ac.rook.api.check.RookCheck;
 import ac.rook.api.mitigation.RookMitigation;
 import ac.rook.api.user.RookUsers;
 import ac.rook.core.config.ConfigHolder;
-import ac.rook.core.config.DurationText;
 import ac.rook.core.config.message.command.alerts.MitigationsText;
-import ac.rook.core.mitigation.MitigationType;
 import ac.rook.plugin.staff.command.CommandCall;
 import ac.rook.plugin.staff.command.CommandInfo;
 import ac.rook.plugin.staff.command.RookCommand;
 import ac.rook.plugin.staff.command.argument.Arguments;
-import org.bukkit.plugin.Plugin;
+import ac.rook.plugin.text.MitigationText;
 
 import java.util.List;
 
@@ -44,23 +41,10 @@ final class ActiveMitigationsCommand implements RookCommand {
             call.reply(text.none(), "player", call.playerName("player"));
         }
         for (RookMitigation mitigation : active) {
-            String name = MitigationType.valueOf(mitigation.type().name()).displayName();
-            call.reply(text.active(), "mitigation", name, "left", left(mitigation), "source", source(mitigation));
+            String name = MitigationText.name(mitigation);
+            String left = MitigationText.left(mitigation).orElse("now");
+            String source = MitigationText.source(mitigation);
+            call.reply(text.active(), "mitigation", name, "left", left, "source", source);
         }
-    }
-
-    private static String left(RookMitigation mitigation) {
-        return mitigation
-                .remaining()
-                .map(left -> DurationText.text(left.plusSeconds(1)))
-                .orElse("now");
-    }
-
-    private static String source(RookMitigation mitigation) {
-        return mitigation
-                .check()
-                .map(RookCheck::name)
-                .or(() -> mitigation.plugin().map(Plugin::getName))
-                .orElse("");
     }
 }
