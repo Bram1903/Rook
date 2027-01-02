@@ -17,6 +17,7 @@ import java.util.Set;
 @RequiredArgsConstructor
 public enum EntityContact {
     NONE(0.0, false, false),
+    STOPS_BOATS(0.0, false, false), // AbstractMinecart.isPushable, Parrot.isPushable, but neither pushes a player
     PUSHES(0.0, false, false),
     CROWDS(0.0, false, false), // LivingEntity.pushEntities, which leaves out no player it touches
     COLLIDES(0.0, true, false),
@@ -27,8 +28,8 @@ public enum EntityContact {
     public static final double SHELL_PEEK = 1.0; // Shulker.getProgressDeltaAabb, a shell open all the way
     public static final double SHELL_PUSH_PER_TICK = 0.0785; // Shulker.onPeekAmountChange, at its steepest
 
-    private static final Set<EntityType> PUSH_NO_PLAYER = Set.of( // Bat.pushEntities, ArmorStand, Parrot.doPush
-            EntityType.BAT, EntityType.ARMOR_STAND, EntityType.PARROT);
+    private static final Set<EntityType> PUSH_NO_PLAYER = Set.of( // Bat.pushEntities, ArmorStand
+            EntityType.BAT, EntityType.ARMOR_STAND);
 
     private static final Set<EntityType> PUSHES_OTHERWISE = Set.of( // EnderDragon.aiStep, Vex.tick, SulfurCube.doPush
             EntityType.ENDER_DRAGON, EntityType.VEX, EntityType.SULFUR_CUBE);
@@ -48,8 +49,11 @@ public enum EntityContact {
         if (types.boat(type)) {
             return BOAT;
         }
+        if (types.minecart(type) || EntityType.PARROT.equals(type)) {
+            return STOPS_BOATS; // AbstractMinecart.push, which the server alone runs, Parrot.doPush
+        }
         if (!types.living(type) || PUSH_NO_PLAYER.contains(type)) {
-            return NONE; // AbstractMinecart.push, which the server alone runs
+            return NONE;
         }
         return PUSHES_OTHERWISE.contains(type) ? PUSHES : CROWDS;
     }

@@ -115,7 +115,7 @@ public final class Entities implements PistonListener, LidPush {
         return contacts.colliders(feet).mayCarry(feet, vehicle);
     }
 
-    // AbstractBoat.canVehicleCollide, also with what only pushes a player
+    // AbstractBoat.canVehicleCollide, also with what is only pushable
     public boolean mayCollideBoat(AxisAlignedBox box, TrackedEntity boat) {
         return contacts.pushers(box).mayCollide(box, boat);
     }

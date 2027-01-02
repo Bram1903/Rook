@@ -121,6 +121,9 @@ public final class TrackedEntity {
 
     // EntitySelector.pushableBy
     public TriState pushesPlayer() {
+        if (contact == EntityContact.STOPS_BOATS) {
+            return TriState.FALSE;
+        }
         return pushesPlayer == null ? TriState.TRUE : pushesPlayer.is(true);
     }
 
