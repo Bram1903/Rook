@@ -55,6 +55,7 @@ final class DimensionsData {
                 data.getFloatOr(AreaEffectCloud.RADIUS, context.radius()),
                 data.getFloatOr(Interaction.WIDTH, context.interactionWidth()),
                 data.getFloatOr(Interaction.HEIGHT, context.interactionHeight()),
+                context.interactionSized() || data.has(Interaction.WIDTH) || data.has(Interaction.HEIGHT),
                 or(data.get(Pufferfish.PUFF_STATE), context.puffState()),
                 or(data.get(Salmon.TYPE), context.salmonVariant()),
                 or(data.get(Sniffer.STATE), context.snifferState()),
