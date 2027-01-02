@@ -11,6 +11,7 @@ import ac.rook.core.player.RookPlayer;
 import ac.rook.core.player.connection.update.PendingUpdates;
 import ac.rook.core.player.replica.movement.fishing.CastHook;
 import ac.rook.protocol.event.packet.context.AfterContext;
+import ac.rook.protocol.geometry.vector.Vector3d;
 import ac.rook.protocol.packet.play.clientbound.entity.event.EntityEvent;
 import ac.rook.protocol.packet.play.clientbound.entity.move.AddEntityMotion;
 import ac.rook.protocol.packet.play.clientbound.entity.move.SetEntityMotion;
@@ -37,14 +38,20 @@ public final class VelocityTracker {
 
     public void addEntityMotion(AddEntityMotion packet, AfterContext context) {
         if (player.isOwn(packet.entityId(), context)) {
-            velocities.add(Velocity.add(packet.impulseX(), packet.impulseY(), packet.impulseZ()));
+            push(packet.impulseX(), packet.impulseY(), packet.impulseZ());
         }
     }
 
     public void explode(Explode packet, AfterContext context) {
         if (!context.cancelled() && packet.hasPlayerKnockback()) {
-            velocities.add(
-                    Velocity.add(packet.playerKnockbackX(), packet.playerKnockbackY(), packet.playerKnockbackZ()));
+            push(packet.playerKnockbackX(), packet.playerKnockbackY(), packet.playerKnockbackZ());
+        }
+    }
+
+    // Entity.addDeltaMovement
+    private void push(double x, double y, double z) {
+        if (Vector3d.finite(x, y, z)) {
+            velocities.add(Velocity.add(x, y, z));
         }
     }
 

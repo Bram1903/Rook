@@ -58,6 +58,10 @@ public final class Suffocation {
     // the player fills certain at least, and box at most, which are as wide as it is
     public void findClosestSides(MutableBox box, MutableBox certain, boolean ownPlacements, Set<Direction> into) {
         into.clear();
+        if (BlockArea.tooLarge(box)) {
+            into.addAll(SIDES);
+            return;
+        }
         this.ownPlacements = ownPlacements;
         largest.set(box);
         smallest.set(certain);

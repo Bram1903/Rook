@@ -11,6 +11,7 @@ import ac.rook.core.player.replica.level.Weather;
 import ac.rook.core.player.replica.movement.position.SentPosition;
 import ac.rook.core.simulation.tick.position.Location;
 import ac.rook.core.world.PacketWorld;
+import ac.rook.protocol.geometry.position.BlockPosition;
 import ac.rook.protocol.world.block.BlockState;
 import ac.rook.protocol.world.dimension.DimensionTypeDefinition;
 
@@ -35,11 +36,15 @@ public final class Rain {
         if (dimension == null) {
             return true;
         }
-        int head = Math.max(dimension.minY(), floor(feet.y() + height));
-        int bottom = floor(feet.y() - SentPosition.THRESHOLD);
+        int head = Math.max(dimension.minY(), BlockPosition.floor(feet.y() + height));
+        int bottom = BlockPosition.floor(feet.y() - SentPosition.THRESHOLD);
         int top = dimension.minY() + dimension.height();
-        for (int x = floor(feet.x() - SentPosition.THRESHOLD); x <= floor(feet.x() + SentPosition.THRESHOLD); x++) {
-            for (int z = floor(feet.z() - SentPosition.THRESHOLD); z <= floor(feet.z() + SentPosition.THRESHOLD); z++) {
+        for (int x = BlockPosition.floor(feet.x() - SentPosition.THRESHOLD);
+                x <= BlockPosition.floor(feet.x() + SentPosition.THRESHOLD);
+                x++) {
+            for (int z = BlockPosition.floor(feet.z() - SentPosition.THRESHOLD);
+                    z <= BlockPosition.floor(feet.z() + SentPosition.THRESHOLD);
+                    z++) {
                 if (world.mayRain(x, z, bottom, head) && mayBeOpen(x, head, z, top)) {
                     return true;
                 }
@@ -60,9 +65,5 @@ public final class Rain {
     // Heightmap.Types.MOTION_BLOCKING
     private static boolean blocksMotion(BlockState state) {
         return state.blocksMotion() || !state.fluidState().isEmpty();
-    }
-
-    private static int floor(double coordinate) {
-        return (int) Math.floor(coordinate);
     }
 }

@@ -33,11 +33,7 @@ final class LoadedChunks {
         return world.hasChunksAt(
                 BlockPosition.floor(box.minX() + INSIDE) - MARGIN,
                 BlockPosition.floor(box.minZ() + INSIDE) - MARGIN,
-                ceil(box.maxX() - INSIDE) - 1 + MARGIN,
-                ceil(box.maxZ() - INSIDE) - 1 + MARGIN);
-    }
-
-    private static int ceil(double value) {
-        return (int) Math.ceil(value);
+                BlockPosition.ceil(box.maxX() - INSIDE) - 1 + MARGIN,
+                BlockPosition.ceil(box.maxZ() - INSIDE) - 1 + MARGIN);
     }
 }

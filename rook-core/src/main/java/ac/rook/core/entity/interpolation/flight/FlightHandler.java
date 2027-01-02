@@ -10,13 +10,13 @@ import ac.rook.core.entity.interpolation.handler.InterpolationHandler;
 import ac.rook.core.entity.interpolation.handler.NoOpInterpolationHandler;
 import ac.rook.core.entity.update.EntityUpdate;
 import ac.rook.core.entity.update.PossiblePosition;
+import ac.rook.core.math.Normal;
 
 import java.util.List;
 
 // AbstractHurtingProjectile.tick on a client. An update places it, and it flies on from there
 public final class FlightHandler implements InterpolationHandler {
 
-    private static final double MIN_LENGTH = 1.0E-5F; // Vec3.normalize
     private static final double FLUID_PUSH = 0.014; // EntityFluidInteraction, water
 
     private enum Course {
@@ -126,11 +126,9 @@ public final class FlightHandler implements InterpolationHandler {
 
     private void applyInertia() {
         double length = length(motionX, motionY, motionZ);
-        double added = length < MIN_LENGTH ? 0.0 : power;
-        double divisor = length < MIN_LENGTH ? 1.0 : length;
-        motionX = (motionX + motionX / divisor * added) * flight.inertia();
-        motionY = (motionY + motionY / divisor * added) * flight.inertia();
-        motionZ = (motionZ + motionZ / divisor * added) * flight.inertia();
+        motionX = (motionX + Normal.of(motionX, length) * power) * flight.inertia();
+        motionY = (motionY + Normal.of(motionY, length) * power) * flight.inertia();
+        motionZ = (motionZ + Normal.of(motionZ, length) * power) * flight.inertia();
         updateSpeed(length(motionX, motionY, motionZ));
     }
 

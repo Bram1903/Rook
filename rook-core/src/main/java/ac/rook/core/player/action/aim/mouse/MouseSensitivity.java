@@ -6,6 +6,7 @@
  */
 package ac.rook.core.player.action.aim.mouse;
 
+import ac.rook.core.math.Degrees;
 import ac.rook.core.math.Span;
 import ac.rook.core.state.TriState;
 import lombok.Getter;
@@ -131,7 +132,7 @@ public final class MouseSensitivity {
     }
 
     private static double rounding(float previous, float current) {
-        double store = Math.ulp(Math.max(Math.abs(previous), Math.abs(current)) + MAX_SWING) / 2.0;
+        double store = Degrees.rounding(Math.max(Math.abs(previous), Math.abs(current)) + MAX_SWING) / 2.0;
         return FRAMES * store + Math.abs((double) current - previous) * PRODUCT_ROUNDING;
     }
 }

@@ -42,7 +42,7 @@ public final class FluidRows {
     }
 
     private boolean isFree(double feet) {
-        int top = (int) Math.ceil(feet + height) - minY;
+        int top = BlockPosition.ceil(feet + height) - minY;
         for (int row = Math.max(0, BlockPosition.floor(feet) - minY); row < Math.min(top, COUNT); row++) {
             if ((rows & 1 << row) != 0) {
                 return false;

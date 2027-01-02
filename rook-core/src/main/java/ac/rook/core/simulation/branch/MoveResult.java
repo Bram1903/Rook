@@ -40,7 +40,7 @@ public final class MoveResult {
     private boolean spins;
 
     @Getter(AccessLevel.NONE)
-    private boolean simulated;
+    private boolean mayFallAsSent;
 
     public MoveResult of(Tick tick, Branch branch) {
         boolean vehicle = tick.mover().vehicle();
@@ -62,11 +62,11 @@ public final class MoveResult {
         mayLeaveFluid = jumps || branch.swimming() || tick.mover().ridden();
         mayHitCeiling = false;
         spins = spins(tick, branch);
-        simulated = true;
+        mayFallAsSent = false;
         return this;
     }
 
-    public MoveResult fromSent(Tick tick) {
+    public MoveResult fromSent(Tick tick, boolean possible) {
         boolean vehicle = tick.mover().vehicle();
         motion = sentMotion;
         movementY = sentMotion.y();
@@ -86,7 +86,7 @@ public final class MoveResult {
         mayHitCeiling = tick.current().onGround()
                 || tick.collision().collides(Direction.UP).canBeTrue();
         spins = tick.spin().spinning();
-        simulated = false;
+        mayFallAsSent = possible;
         return this;
     }
 
@@ -100,7 +100,7 @@ public final class MoveResult {
     }
 
     public boolean mayFallFully(Tick tick) {
-        return !simulated || movementY.distanceTo(tick.movedY()) <= Offsets.TOLERANCE;
+        return mayFallAsSent || movementY.distanceTo(tick.movedY()) <= Offsets.TOLERANCE;
     }
 
     public Area sentMotion() {

@@ -13,6 +13,7 @@ import ac.rook.core.simulation.tick.Tick;
 import ac.rook.core.simulation.travel.air.AirTravel;
 import ac.rook.core.simulation.travel.air.EffectiveGravity;
 import ac.rook.core.state.TriState;
+import ac.rook.core.world.collision.BlockCollision;
 import ac.rook.protocol.release.Protocol;
 import ac.rook.protocol.release.Release;
 
@@ -89,8 +90,9 @@ public final class Bounce {
 
     private static double restituted(Tick tick, double velocity, boolean max) {
         Span putBack = tick.collision().putBack().y();
-        double first = restituted(tick, tick.movedY() - putBack.min(), velocity, max);
-        double second = restituted(tick, tick.movedY() - putBack.max(), velocity, max);
+        double maxStep = maxStep(tick);
+        double first = restituted(tick, Math.min(tick.movedY() - putBack.min(), maxStep), velocity, max);
+        double second = restituted(tick, Math.min(tick.movedY() - putBack.max(), maxStep), velocity, max);
         return max ? Math.max(first, second) : Math.min(first, second);
     }
 
@@ -100,6 +102,12 @@ public final class Bounce {
         double gravity = upper ? EffectiveGravity.max(tick, TriState.TRUE) : EffectiveGravity.min(tick, TriState.TRUE);
         double drag = 1.0 + portion * (AirTravel.airDrag(tick, upper) - 1.0);
         return (portion * gravity - velocity) * drag;
+    }
+
+    // Entity.collide: a fall goes up by no more than a step
+    private static double maxStep(Tick tick) {
+        BlockCollision collision = tick.collision();
+        return tick.attributes().stepHeight().max() + collision.secondStep() + collision.riseAfterStep();
     }
 
     private boolean certainlyBounces(Tick tick, Span velocity) {

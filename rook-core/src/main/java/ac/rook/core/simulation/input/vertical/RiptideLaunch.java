@@ -55,6 +55,9 @@ public final class RiptideLaunch {
     }
 
     private static void push(Span velocity, float direction, float length, Span strength) {
+        if (length == 0.0F) {
+            return; // Entity.push leaves out what is not finite
+        }
         float first = direction * ((float) strength.min() / length);
         float second = direction * ((float) strength.max() / length);
         velocity.add(Math.min(first, second), Math.max(first, second));

@@ -6,6 +6,7 @@
  */
 package ac.rook.core.world.collision.fluid.flow;
 
+import ac.rook.core.math.Normal;
 import ac.rook.core.math.Span;
 import ac.rook.core.state.TriState;
 import ac.rook.core.world.PacketWorld;
@@ -25,7 +26,6 @@ import java.util.Set;
 public final class FluidFlow {
 
     private static final float FULL_HEIGHT = 0.8888889F; // FlowingFluid.getFlow
-    private static final double MIN_LENGTH = 1.0E-5F; // Vec3.normalize
     private static final double MIN_FALLING_SHARE = 1.0 / Math.sqrt(1.0 + 6.0 * 6.0); // FlowingFluid.getFlow, 6 down
     // full to a collision, but BlockState.isFaceSturdy goes by a smaller shape
     private static final Set<BlockType> NOT_STURDY =
@@ -155,7 +155,6 @@ public final class FluidFlow {
     }
 
     static double share(double along, double other) {
-        double length = Math.sqrt(along * along + other * other);
-        return length < MIN_LENGTH ? 0.0 : along / length;
+        return Normal.of(along, Math.sqrt(along * along + other * other));
     }
 }

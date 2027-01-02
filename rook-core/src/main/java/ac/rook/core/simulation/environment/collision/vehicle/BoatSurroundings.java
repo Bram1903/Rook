@@ -16,6 +16,7 @@ import ac.rook.core.state.TriState;
 import ac.rook.core.world.PacketWorld;
 import ac.rook.core.world.collision.BlockCollisionQuery;
 import ac.rook.core.world.collision.fluid.BoatWater;
+import ac.rook.core.world.query.BlockArea;
 import ac.rook.protocol.release.Protocol;
 import ac.rook.protocol.release.Release;
 
@@ -75,6 +76,9 @@ final class BoatSurroundings {
                 boat.maxX() + Math.max(movedX, 0.0),
                 boat.maxY(),
                 boat.maxZ() + Math.max(movedZ, 0.0));
+        if (BlockArea.tooLarge(way)) {
+            return; // no interpolation goes that far
+        }
         water.findLevelAbove(way, lastMovedY, level);
         into.include(level);
     }

@@ -68,7 +68,7 @@ public final class NextVelocities {
         } else {
             move.sentMotion().set(0.0, 0.0, 0.0);
         }
-        travelSent(tick, next);
+        travelSent(tick, possible, next);
     }
 
     private void collect(Tick tick, Branch branch, PossibleVelocities next) {
@@ -134,13 +134,13 @@ public final class NextVelocities {
         if (mayBeLifted) {
             motion.y().include(0.0); // AbstractBoat.floatBoat
         }
-        travelSent(tick, next);
+        travelSent(tick, true, next);
     }
 
-    private void travelSent(Tick tick, PossibleVelocities next) {
-        travelSent(tick, move.fromSent(tick), next);
+    private void travelSent(Tick tick, boolean possible, PossibleVelocities next) {
+        travelSent(tick, move.fromSent(tick, possible), next);
         if (tick.vehicle().mayStartInAir()) {
-            travelSent(tick, move.fromSent(tick).inAir(), next);
+            travelSent(tick, move.fromSent(tick, possible).inAir(), next);
         }
     }
 

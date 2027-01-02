@@ -7,6 +7,7 @@
 package ac.rook.core.ray.block;
 
 import ac.rook.core.entity.update.PossiblePosition;
+import ac.rook.core.math.Normal;
 import ac.rook.core.math.ViewVector;
 import ac.rook.core.ray.Ray;
 import ac.rook.protocol.geometry.position.BlockPosition;
@@ -41,7 +42,7 @@ public final class BlockTraversal {
     public void start(Ray ray, int eye, double distance) {
         PossiblePosition from = ray.eyes().at(eye);
         ViewVector look = ray.look();
-        double scale = distance / look.length();
+        double scale = Normal.of(distance, look.length());
         start(
                 from.minX(),
                 from.minY(),

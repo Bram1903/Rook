@@ -15,6 +15,7 @@ public final class OffsetLevel {
     // a tick, so a level at the limit of SimulationPreset.BALANCED is gone in a second
     private static final double DECAY = 0.005;
     private static final double MAX_LIMITS = 2.0;
+    private static final double MAX_OFFSET = 1_000.0; // weighs past every limit
 
     @Getter
     private double level;
@@ -37,7 +38,7 @@ public final class OffsetLevel {
     }
 
     static double weight(double offset) {
-        double clamped = Math.max(offset, MIN_OFFSET);
+        double clamped = offset <= MAX_OFFSET ? Math.max(offset, MIN_OFFSET) : MAX_OFFSET;
         return 100.0 * clamped * clamped / (1.0 + 4.0 * clamped);
     }
 }

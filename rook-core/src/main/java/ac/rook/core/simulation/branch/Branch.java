@@ -58,7 +58,6 @@ public final class Branch {
     @Setter
     private TriState stoppedSideways = TriState.FALSE;
 
-    @Setter
     private double offset;
 
     @Setter
@@ -77,6 +76,10 @@ public final class Branch {
         offset = Double.POSITIVE_INFINITY;
         fits = false;
         return this;
+    }
+
+    public void offset(double offset) {
+        this.offset = Double.isNaN(offset) ? Double.POSITIVE_INFINITY : offset;
     }
 
     public boolean has(Condition condition) {

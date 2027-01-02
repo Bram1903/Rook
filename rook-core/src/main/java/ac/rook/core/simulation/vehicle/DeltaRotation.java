@@ -39,7 +39,7 @@ public final class DeltaRotation {
         }
         float previousYaw = tick.previous().yaw();
         float yaw = tick.current().yaw();
-        double rounding = ROUNDING + 2.0 * Math.ulp(Math.max(Math.abs(previousYaw), Math.abs(yaw)));
+        double rounding = ROUNDING + 2.0 * Degrees.rounding(Math.max(Math.abs(previousYaw), Math.abs(yaw)));
         if (tick.mover() == Mover.BOAT) {
             rotated = (double) yaw - previousYaw;
             boat.collect(tick, possible);

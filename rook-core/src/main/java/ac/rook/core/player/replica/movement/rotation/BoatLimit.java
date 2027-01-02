@@ -8,6 +8,7 @@ package ac.rook.core.player.replica.movement.rotation;
 
 import ac.rook.core.entity.TrackedEntity;
 import ac.rook.core.entity.position.YawRange;
+import ac.rook.core.math.Degrees;
 import ac.rook.core.player.replica.vehicle.Vehicle;
 import ac.rook.protocol.registry.Registries;
 import ac.rook.protocol.user.ProtocolUser;
@@ -54,6 +55,6 @@ final class BoatLimit {
 
     private double rounding(float yaw) {
         double largest = Math.max(Math.abs(yaw), Math.max(Math.abs(yaws.from()), Math.abs(yaws.to())));
-        return ROUNDINGS * Math.ulp((float) largest + MAX_WRAP);
+        return ROUNDINGS * Degrees.rounding((float) largest + MAX_WRAP);
     }
 }

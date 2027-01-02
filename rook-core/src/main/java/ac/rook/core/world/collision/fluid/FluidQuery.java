@@ -182,8 +182,8 @@ public final class FluidQuery {
     }
 
     private boolean certainlyFluid(int y) {
-        for (int x = BlockPosition.floor(certainBox.minX()); x < ceil(certainBox.maxX()); x++) {
-            for (int z = BlockPosition.floor(certainBox.minZ()); z < ceil(certainBox.maxZ()); z++) {
+        for (int x = BlockPosition.floor(certainBox.minX()); x < BlockPosition.ceil(certainBox.maxX()); x++) {
+            for (int z = BlockPosition.floor(certainBox.minZ()); z < BlockPosition.ceil(certainBox.maxZ()); z++) {
                 if (world.block(x, y, z).matches(FluidQuery::hasFluid).isTrue()) {
                     return true;
                 }
@@ -227,7 +227,7 @@ public final class FluidQuery {
         maxBottom = smallest.minY() + INSIDE;
         maxFeet = measuresFromFeet ? smallest.minY() : maxBottom;
         if (BlockArea.tooLarge(box)) {
-            double highest = ceil(box.maxY()) - feet + SentPosition.THRESHOLD;
+            double highest = BlockPosition.ceil(box.maxY()) - feet + SentPosition.THRESHOLD;
             touchUnknown(into.water(), highest);
             touchUnknown(into.lava(), highest);
             return;
@@ -236,9 +236,9 @@ public final class FluidQuery {
                 box.minX(),
                 box.minY(),
                 box.minZ(),
-                ceil(box.maxX()) - 1.0,
-                ceil(box.maxY()) - 1.0,
-                ceil(box.maxZ()) - 1.0);
+                BlockPosition.ceil(box.maxX()) - 1.0,
+                BlockPosition.ceil(box.maxY()) - 1.0,
+                BlockPosition.ceil(box.maxZ()) - 1.0);
         while (blocks.next()) {
             int x = blocks.x();
             int y = blocks.y();
@@ -265,11 +265,11 @@ public final class FluidQuery {
         MutableBox box = certainBox;
         return certain
                 && x >= BlockPosition.floor(box.minX())
-                && x < ceil(box.maxX())
+                && x < BlockPosition.ceil(box.maxX())
                 && y >= BlockPosition.floor(box.minY())
-                && y < ceil(box.maxY())
+                && y < BlockPosition.ceil(box.maxY())
                 && z >= BlockPosition.floor(box.minZ())
-                && z < ceil(box.maxZ());
+                && z < BlockPosition.ceil(box.maxZ());
     }
 
     private void touch(int x, int y, int z, boolean certainlyTouched, Fluids into) {
@@ -335,9 +335,5 @@ public final class FluidQuery {
 
     private static boolean hasFluid(Fluid fluid, BlockState state) {
         return fluid.equals(state.fluidState().type());
-    }
-
-    private static int ceil(double value) {
-        return (int) Math.ceil(value);
     }
 }

@@ -10,6 +10,9 @@ import ac.rook.protocol.geometry.direction.Direction;
 import ac.rook.protocol.geometry.vector.Vector3d;
 
 public record BlockPosition(int x, int y, int z) {
+
+    private static final int MAX = 1 << 30; // past every world, with room to count on from
+
     public BlockPosition offset(int x, int y, int z) {
         return new BlockPosition(this.x + x, this.y + y, this.z + z);
     }
@@ -29,7 +32,11 @@ public record BlockPosition(int x, int y, int z) {
 
     // the coordinate of the block a point is in
     public static int floor(double coordinate) {
-        return (int) Math.floor(coordinate);
+        return Math.clamp((long) Math.floor(coordinate), -MAX, MAX);
+    }
+
+    public static int ceil(double coordinate) {
+        return Math.clamp((long) Math.ceil(coordinate), -MAX, MAX);
     }
 
     public BlockPosition above() {

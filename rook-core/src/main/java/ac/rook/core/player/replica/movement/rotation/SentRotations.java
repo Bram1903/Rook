@@ -6,6 +6,7 @@
  */
 package ac.rook.core.player.replica.movement.rotation;
 
+import ac.rook.core.math.Degrees;
 import ac.rook.core.player.replica.movement.position.Positions;
 import ac.rook.core.player.replica.movement.position.SentPosition;
 import ac.rook.core.player.replica.vehicle.Vehicle;
@@ -89,7 +90,7 @@ public final class SentRotations {
         float yaw = current.yaw() - vehicleRotation;
         // AbstractBoat.clampRotation adds and subtracts in every tick, one in which the boat does not turn too
         boolean rounds = vehicleRotation != 0.0F || vehicle.mayRotateRider();
-        float rounding = rounds ? ROUNDINGS * Math.ulp(Math.abs(yaw) + MAX_WRAP) : 0.0F;
+        float rounding = rounds ? ROUNDINGS * Degrees.rounding(Math.abs(yaw) + MAX_WRAP) : 0.0F;
         return uses.different(yaw, current.pitch(), yawKnown ? rounding : Float.MAX_VALUE);
     }
 

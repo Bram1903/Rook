@@ -7,6 +7,7 @@
 package ac.rook.core.simulation.vehicle.ridden;
 
 import ac.rook.core.math.Area;
+import ac.rook.core.math.Normal;
 import ac.rook.core.math.Span;
 import ac.rook.core.math.ViewVector;
 import ac.rook.core.simulation.branch.Branch;
@@ -49,8 +50,8 @@ public final class RiddenCamel {
         double min = DASH_HORIZONTAL_MOMENTUM * scale * speed.min() * speedFactor.minBeforeMove(tick);
         double max = DASH_HORIZONTAL_MOMENTUM * scale * speed.max() * speedFactor.maxBeforeMove(tick);
         Area movement = branch.movement();
-        Dash.along(movement.x(), look.x() / horizontal, min, max);
-        Dash.along(movement.z(), look.z() / horizontal, min, max);
+        Dash.along(movement.x(), Normal.of(look.x(), horizontal), min, max);
+        Dash.along(movement.z(), Normal.of(look.z(), horizontal), min, max);
         double minUp = DASH_VERTICAL_MOMENTUM * scale * (double) Jump.minPower(tick, 1.0F);
         double maxUp = DASH_VERTICAL_MOMENTUM * scale * (double) Jump.maxPower(tick, 1.0F);
         movement.y().add(minUp, maxUp);
