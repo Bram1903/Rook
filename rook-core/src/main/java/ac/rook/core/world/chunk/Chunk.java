@@ -28,6 +28,8 @@ public final class Chunk {
     private int @Nullable [] pending;
     private boolean[] rain;
     private @Nullable Int2ObjectMap<PossibleBlock.Unknown> unknown;
+
+    @Getter
     private boolean confirmed;
 
     @Getter

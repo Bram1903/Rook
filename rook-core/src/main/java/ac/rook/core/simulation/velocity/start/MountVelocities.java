@@ -47,12 +47,18 @@ public final class MountVelocities {
 
     public void widen(Tick tick, Branch branch) {
         int ticks = tick.vehicle().mount().ticks();
+        int unsentTicks = tick.vehicle().mount().unsentTicks();
+        int ticksMoved = ticks + unsentTicks;
+        int ticksSteered = steersItself(tick.mover()) ? ticksMoved : ticks;
         maxSpeed.maxTick(tick, perTick);
         interpolated.set(tick.vehicle().interpolation().movement());
         int sentTicks = tick.vehicle().interpolation().sentTicks();
         VehicleCurrent.widenMounted(tick, interpolated);
-        widenBy(Math.min(ticks, maxSpeed.maxTicks(tick) * sentTicks), ticks);
-        findGained(tick, ticks);
+        widenBy(Math.min(ticksSteered, maxSpeed.maxTicks(tick) * sentTicks), ticksMoved);
+        if (ticks == 1 && unsentTicks > 0) {
+            widenByUnsent(tick, unsentTicks);
+        }
+        findGained(tick, ticksMoved);
         maxSpeed.maxJump(tick, perTick.set(0.0, 0.0, 0.0));
         includeJump(tick.vehicle().mount().gained());
         widenBy(sentTicks, sentTicks);
@@ -70,6 +76,18 @@ public final class MountVelocities {
         branch.movement().include(still).add(interpolated); // the interpolation follows a tick late
         maxSpeed.lift(tick, branch);
         findMotion(tick);
+    }
+
+    // the first move it sends has those of all these ticks, each faster than the one before
+    private void widenByUnsent(Tick tick, int ticks) {
+        double speeds = ticks * (ticks + 1.0) / 2.0;
+        double sideways = steersItself(tick.mover()) ? Math.min(speeds, maxSpeed.maxTicks(tick) * ticks) : 0.0;
+        widenBy(sideways, speeds);
+    }
+
+    // Pig.getRiddenInput, Strider.getRiddenInput: always forward, without a key
+    private static boolean steersItself(Mover mover) {
+        return mover == Mover.PIG || mover == Mover.STRIDER;
     }
 
     private void findMotion(Tick tick) {
@@ -147,15 +165,20 @@ public final class MountVelocities {
     }
 
     // an interpolation follows the vehicle's own motion a tick late, so its last tick moves by two
-    public void interpolate(Tick tick, Area movement) {
+    public void interpolate(Tick tick, Branch branch) {
+        Area movement = branch.movement();
         if (tick.vehicle().teleporting()) {
             interpolated.set(movement).include(still);
             movement.add(interpolated).include(still);
         }
-        movement.add(tick.vehicle().interpolation().movement());
+        if (tick.vehicle().mount().unsentTicks() > 0) {
+            widen(tick, branch);
+        } else {
+            movement.add(tick.vehicle().interpolation().movement());
+        }
     }
 
-    private void widenBy(double sideways, int upward) {
+    private void widenBy(double sideways, double upward) {
         widenBy(perTick.x(), sideways, interpolated.x());
         widenBy(perTick.y(), upward, interpolated.y());
         widenBy(perTick.z(), sideways, interpolated.z());

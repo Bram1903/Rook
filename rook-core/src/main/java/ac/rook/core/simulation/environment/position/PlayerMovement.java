@@ -44,7 +44,7 @@ public final class PlayerMovement {
     // ClientPacketListener.handleRespawn leaves a new player its motion along with its entity data
     public void newPlayer(AfterContext context, boolean keepsMotion) {
         if (!context.cancelled()) {
-            newPlayer.set(true);
+            newPlayer.replace(true); // the last move of the player before may come between the pings around it
             teleportsBefore = player.teleports().sent();
             knockbacksBefore = player.velocities().sent();
             this.keepsMotion = keepsMotion ? motionBefore() : TriState.FALSE;

@@ -214,7 +214,8 @@ public final class RiddenTravel implements Travel, MaxSpeed {
     public void maxTick(Tick tick, Area into) {
         boolean firstTick = tick.vehicle().mount().ticks() <= 1;
         wet = touchesFluid(tick.collision()) || tick.vehicle().mayPassFluid() || wet && !firstTick;
-        mayPushOff = tick.previous().onGround() || wet || mayPushOff && !firstTick;
+        boolean mayHaveLanded = tick.vehicle().mount().unsentTicks() > 0;
+        mayPushOff = tick.previous().onGround() || mayHaveLanded || wet || mayPushOff && !firstTick;
         double inWater = tick.mover() == Mover.NAUTILUS ? nautilus.maxSpeed(tick) : 0.0;
         double speed = Math.max(tick.attributes().movementSpeed().max(), inWater);
         maxSpeed = firstTick ? speed : Math.max(maxSpeed, speed);

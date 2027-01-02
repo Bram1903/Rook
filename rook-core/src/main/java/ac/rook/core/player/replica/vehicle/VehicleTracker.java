@@ -52,7 +52,8 @@ public final class VehicleTracker implements LevelListener {
     }
 
     // a dead player's client removes it in its 20th tick dead, and Entity.setRemoved stops it riding with no packet.
-    // The tick is counted from the ping after the health, the last the client may have taken it before
+    // The tick is counted from the ping after the health, the last the client may have taken it before. It may be off
+    // within that tick, counted from the ping ahead of the health, and sends its own position then
     public void setHealth(SetHealth packet, AfterContext context) {
         if (context.cancelled()) {
             return;
@@ -61,6 +62,8 @@ public final class VehicleTracker implements LevelListener {
         if (packet.health() > 0.0F) {
             transactions.queueToPrePing(() -> revivedAt = Math.max(revivedAt, update));
         } else {
+            transactions.queueToPrePing(
+                    () -> ticks.queueToTickEnd(DEATH_TICKS - 1, () -> mayBeRemovedByClient(update)));
             transactions.queueToPostPing(() -> ticks.queueToTickEnd(DEATH_TICKS, () -> removedByClient(update)));
         }
     }
@@ -92,8 +95,15 @@ public final class VehicleTracker implements LevelListener {
         }
     }
 
+    // also where the server has it off already and the client does not know yet
+    private void mayBeRemovedByClient(int diedAt) {
+        if (diedAt > revivedAt && vehicle.riding().canBeTrue()) {
+            vehicle.mayBeSetByClient(null);
+        }
+    }
+
     private void removedByClient(int diedAt) {
-        if (diedAt > revivedAt && vehicle.newest() != null) {
+        if (diedAt > revivedAt && vehicle.riding().canBeTrue()) {
             vehicle.setByClient(null);
         }
     }

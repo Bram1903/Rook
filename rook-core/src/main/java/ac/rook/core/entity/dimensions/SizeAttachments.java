@@ -61,6 +61,11 @@ public final class SizeAttachments implements PassengerPoints {
     }
 
     private void include(DimensionsContext context, Seat seat, DimensionsContext animated, SeatOffset into) {
+        // Interaction.onSyncedDataUpdated, Entity.dimensions stay those of its type until the server sends a size
+        if (type.equals(EntityType.INTERACTION) && !context.interactionSized()) {
+            into.includePoint(0.0, 0.0, 0.0);
+            return;
+        }
         Vector3d point = data.passengerAttachment(type, context.pose(), animated, seat);
         if (point == null || !type.equals(EntityType.STRIDER)) {
             into.includePoint(point);

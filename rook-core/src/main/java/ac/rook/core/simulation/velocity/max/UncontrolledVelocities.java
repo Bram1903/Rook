@@ -59,6 +59,9 @@ final class UncontrolledVelocities {
         deadZone.apply(nextMotion);
         floatStrider.apply(mount.floats(), nextMotion);
         into.add(nextMotion, applied, false);
+        if (mount.mayBeStopped()) {
+            into.add(nextMotion.set(0.0, 0.0, 0.0), applied, false);
+        }
     }
 
     private static void slow(Span motion, TriState undragged) {

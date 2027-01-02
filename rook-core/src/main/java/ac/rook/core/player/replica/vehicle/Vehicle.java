@@ -239,6 +239,10 @@ public final class Vehicle implements PossibleValues<@Nullable TrackedEntity> {
         vehicle.confirmByClient(sent);
     }
 
+    void mayBeSetByClient(@Nullable TrackedEntity ridden) {
+        vehicle.mayBeSetByClient(ridden);
+    }
+
     void setByClient(@Nullable TrackedEntity ridden) {
         vehicle.setByClient(ridden);
         newest = vehicle.newest();

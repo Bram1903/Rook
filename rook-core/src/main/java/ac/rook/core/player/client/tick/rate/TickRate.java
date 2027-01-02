@@ -35,6 +35,7 @@ public final class TickRate implements LevelListener {
     private long stepTicksLeft;
     private long stepsSent;
     private long lastIrregularTick = Long.MIN_VALUE;
+    private long frozenUntil;
 
     public TickRate(Transactions transactions) {
         this.transactions = transactions;
@@ -76,7 +77,12 @@ public final class TickRate implements LevelListener {
 
     // every client tick since stepped each entity once: TickRateManager.isEntityFrozen, getRelativeTickSpeed
     public boolean regularSince(long tick) {
-        return lastIrregularTick < tick;
+        return lastIrregularTick < tick && !mayBeFrozen();
+    }
+
+    // the first client tick since which none can have left an entity out: TickRateManager.isEntityFrozen
+    public long frozenUntil() {
+        return mayBeFrozen() ? Long.MAX_VALUE : frozenUntil;
     }
 
     public boolean serverFrozen() {
@@ -92,6 +98,9 @@ public final class TickRate implements LevelListener {
     }
 
     public void tickEnd(long tick) {
+        if (mayBeFrozen()) {
+            frozenUntil = tick + 1;
+        }
         if (stepping || mayBeFrozen() || state.max(BY_TICK_RATE).tickRate() > TICKS_PER_SECOND) {
             lastIrregularTick = tick;
         }

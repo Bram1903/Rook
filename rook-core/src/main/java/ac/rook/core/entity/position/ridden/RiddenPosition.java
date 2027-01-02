@@ -50,6 +50,7 @@ public final class RiddenPosition {
 
     private @Nullable Vector3d validMove;
     private long movesBefore;
+    private long mountedAt = NEVER;
     private TriState interpolated = TriState.FALSE;
     private long interpolatedAt;
     private long uncontrolledAt = NEVER;
@@ -92,12 +93,17 @@ public final class RiddenPosition {
         }
         transactions.queueToPrePing(() -> {
             mounted();
+            mountedAt = currentTick();
             movesBefore = riding.movesSent();
         });
         transactions.queueToPostPing(() -> {
             driven.mount().received(at(currentTick()), currentTick());
             driven.mount().yaws().include(yaw.range());
         });
+    }
+
+    public int ticksSinceMount(long tick) {
+        return mountedAt == NEVER ? 0 : (int) (tick - mountedAt);
     }
 
     private void mounted() {

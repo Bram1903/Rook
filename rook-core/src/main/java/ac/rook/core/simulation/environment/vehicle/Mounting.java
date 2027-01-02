@@ -46,11 +46,12 @@ final class Mounting {
     private boolean mounting;
     private boolean mounted;
     private int ticksDriven;
+    private int unsentTicks;
 
     @Getter(AccessLevel.PACKAGE)
     private RemountInterpolation remountInterpolation = RemountInterpolation.NONE;
 
-    void update(RiddenPosition position, boolean first, long tick) {
+    void update(RiddenPosition position, boolean first, boolean loaded, long tick) {
         DrivenInterpolation driven = position.driven();
         MountInterpolation mount = driven.mount();
         bounds = mount.within();
@@ -65,6 +66,7 @@ final class Mounting {
         teleportActive = driven.teleportActive(tick);
         if (first) {
             ticksDriven = 0;
+            unsentTicks = loaded ? position.ticksSinceMount(tick) : 0;
             mounted = false;
         }
         remountInterpolation = mounted ? remountInterpolation(mount) : RemountInterpolation.NONE;
@@ -91,6 +93,10 @@ final class Mounting {
             return 0;
         }
         return wasActive ? 2 * ticksDriven - 1 : ticksDriven;
+    }
+
+    int unsentTicks() {
+        return mounting ? unsentTicks : 0;
     }
 
     int sentTicks() {

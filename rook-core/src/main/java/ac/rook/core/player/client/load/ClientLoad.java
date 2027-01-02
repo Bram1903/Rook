@@ -74,6 +74,11 @@ public final class ClientLoad {
         return loadedTick == ticks.count();
     }
 
+    // as loadedThisTick, once the tick has ended
+    public boolean loadedLastTick() {
+        return loadedTick == ticks.count() - 1;
+    }
+
     public boolean loading() {
         return newPlayerTicks() < TIMEOUT_TICKS && !playerLoadedSent.is(true).isTrue();
     }

@@ -203,7 +203,9 @@ public final class ClientChunks {
         Chunk chunk = chunks[index(x, z)];
         TriState inRange = inPossibleRange(x, z);
         if (chunk == null || !chunk.isAt(x, z)) {
-            return levelPending || inRange.isUnknown() ? TriState.UNKNOWN : TriState.FALSE;
+            // until the client has the chunk in its place, it may have the one that was there before
+            boolean mayBeThere = levelPending || inRange.isUnknown() || chunk != null && !chunk.confirmed();
+            return mayBeThere ? TriState.UNKNOWN : TriState.FALSE;
         }
         return levelPending ? TriState.UNKNOWN : chunk.loaded().and(inRange);
     }

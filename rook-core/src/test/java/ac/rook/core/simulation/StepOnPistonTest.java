@@ -17,6 +17,9 @@ import ac.rook.protocol.world.block.BlockType;
 import ac.rook.protocol.world.block.property.BlockProperty;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static org.assertj.core.api.Assertions.assertThat;
 
 class StepOnPistonTest {
@@ -29,6 +32,7 @@ class StepOnPistonTest {
     private static final double Z = 5.0;
     private static final double PULLED_X = X - 0.51; // PistonMovingBlockEntity.moveCollidedEntities
     private static final int RETRACT = 1; // PistonBaseBlock.triggerEvent, b0
+    private static final int LANDING_TICKS = 3; // PistonMovingBlockEntity.tick
 
     private final WorldSession world = new WorldSession(Release.V1_21_11);
 
@@ -37,6 +41,21 @@ class StepOnPistonTest {
     void aRetractingPistonPullsThePlayerOntoItself() {
         standBesidePiston();
         retract();
+
+        assertThat(stepOntoPiston().hasOffset()).isFalse();
+    }
+
+    // PistonMovingBlockEntity.tick, which pulls in the ticks of the client, however late the packets come
+    @Test
+    void oneThatLandedOnTheServerStillPullsOnTheClient() {
+        standBesidePiston();
+        List<int[]> late = new ArrayList<>();
+        late.add(world.serverTick(this::sendRetract));
+        for (int tick = 0; tick < LANDING_TICKS; tick++) {
+            late.add(world.serverTick(() -> {}));
+        }
+        late.forEach(world::receive);
+        world.standAt(X, ON_SLAB, Z);
 
         assertThat(stepOntoPiston().hasOffset()).isFalse();
     }
@@ -63,13 +82,17 @@ class StepOnPistonTest {
     }
 
     private void retract() {
-        world.confirmed(() -> world.session().sendToClient(Play.Clientbound.BLOCK_EVENT, event -> {
+        world.confirmed(this::sendRetract);
+        world.standAt(X, ON_SLAB, Z);
+    }
+
+    private void sendRetract() {
+        world.session().sendToClient(Play.Clientbound.BLOCK_EVENT, event -> {
             event.position(PISTON);
             event.eventType(RETRACT);
             event.eventData(Direction.EAST.ordinal());
             event.blockType(BlockType.STICKY_PISTON);
-        }));
-        world.standAt(X, ON_SLAB, Z);
+        });
     }
 
     private SimulationResult stepOntoPiston() {

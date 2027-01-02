@@ -102,7 +102,7 @@ public final class PacketWorld {
         this.pending = new PendingBlocks(transactions, kinds);
         this.predictions = new Predictions(transactions, ticks, positions, this::serverBlock, kinds);
         this.predictionSequence = new PredictionSequence(transactions);
-        this.pistons = new MovingPistons(transactions, ticks.rate());
+        this.pistons = new MovingPistons(transactions, ticks);
         this.shulkerLids = new ShulkerLids(transactions, ticks);
         this.moving = new MovingBlocks(pistons, shulkerLids);
         this.shapeUpdates = new ShapeUpdates(transactions, chunks, kinds);

@@ -126,7 +126,7 @@ public final class EntityInterpolation {
         if (!rate.regularSince(tick)) {
             bounded().clockUnknown();
         }
-        BoundedInterpolation.Resumed resumed = bounded().resume(target);
+        BoundedInterpolation.Resumed resumed = bounded().resume(tick, target, rate.frozenUntil());
         if (resumed == null) {
             tick = Math.max(tick, target);
             return;
@@ -239,6 +239,10 @@ public final class EntityInterpolation {
         }
         if (isBounded()) {
             resumeFromBounds(packetTick - 1);
+            return;
+        }
+        if (rate.frozenUntil() > tick) {
+            advanceTo(packetTick - 1);
             return;
         }
         boolean movesOn = packetTick - updates.lastTick() <= 1;

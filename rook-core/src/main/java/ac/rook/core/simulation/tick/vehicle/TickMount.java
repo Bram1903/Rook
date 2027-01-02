@@ -23,6 +23,7 @@ public final class TickMount {
     private final Span vertical = new Span(0.0);
     private final BubbleColumns bubbleColumns = new BubbleColumns();
     private int ticks;
+    private int unsentTicks; // ClientLevel.tickEntities, while LocalPlayer.tick waits for the level to load
     private int geysers;
     private double bounce;
     private double current;

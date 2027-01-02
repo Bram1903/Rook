@@ -118,6 +118,7 @@ final class InterpolationSurroundings {
         FluidContact lava = uncontrolled.fluids().lava();
         uncontrolled.pushedByFluids(!NautilusState.TYPES.contains(mount.type()));
         uncontrolled.undragged(mount.position().ridden().undragged(ticks.count()));
+        uncontrolled.mayBeStopped(mount.riding().mayBeUncontrolled());
         uncontrolled.mayEnterWater(pushedOnEntry
                 && !uncontrolledBefore
                 && tick.collision().water().touches().canBeFalse());

@@ -56,11 +56,13 @@ public final class PlayerPose {
     public void applyTo(Tick tick) {
         boolean certain = pose.certain();
         boolean updated = !certain || !wasCertain || pose.changes() != previousChanges;
+        // one the client may have had for a tick is no update any more
+        TriState sent = TriState.of(updated).and(wasCertain ? TriState.TRUE : TriState.UNKNOWN);
         previousChanges = pose.changes();
         wasCertain = certain;
         lyingSent = updated && pose.matches(DEAD_OR_SLEEPING).canBeTrue();
-        tick.pose().swimming(updated ? pose.matches(SWIMMING) : TriState.FALSE);
-        tick.pose().fallFlying(updated ? pose.matches(FALL_FLYING) : TriState.FALSE);
+        tick.pose().swimming(sent.and(pose.matches(SWIMMING)));
+        tick.pose().fallFlying(sent.and(pose.matches(FALL_FLYING)));
         tick.pose().slowed(TriState.UNKNOWN);
         // ClientPacketListener.handleRespawn gives a new player the pose of the one before it, or none
         boolean mayHaveStood = updated || mayHaveMounted() || tick.spawn().firstMove();
