@@ -7,6 +7,7 @@
 package ac.rook.core.world.change.moving;
 
 import ac.rook.core.math.BlockRange;
+import ac.rook.core.player.client.tick.ClientTicks;
 import ac.rook.core.player.client.tick.rate.TickRate;
 import ac.rook.core.player.connection.transaction.Transactions;
 import ac.rook.core.world.block.BlockKind;
@@ -26,14 +27,16 @@ public final class MovingPistons {
     private static final int PUSHED_WITHOUT_SLIME = PUSHED_KINDS & ~BlockKind.STICKY.bit();
 
     private final Transactions transactions;
+    private final ClientTicks ticks;
     private final TickRate rate;
     private final ObjectArrayList<MovingPiston> moving = new ObjectArrayList<>();
     private final List<PistonListener> listeners = new ArrayList<>();
     private long tickEnds;
 
-    public MovingPistons(Transactions transactions, TickRate rate) {
+    public MovingPistons(Transactions transactions, ClientTicks ticks) {
         this.transactions = transactions;
-        this.rate = rate;
+        this.ticks = ticks;
+        this.rate = ticks.rate();
     }
 
     public void listen(PistonListener listener) {
@@ -43,10 +46,14 @@ public final class MovingPistons {
     public void move(PistonMove move) {
         MovingPiston piston = moving(move);
         piston.landingTick = tickEnds + 1 + LANDING_TICKS;
+        piston.landed = false;
+        piston.ticked = false;
+        int event = ++piston.events;
         if (piston.ping <= transactions.lastTransactionReceived()) {
             piston.ping = transactions.lastTransactionSent() + 1;
         }
         transactions.queueToPrePing(() -> piston.mayBeHandled = true);
+        transactions.queueToPostPing(() -> ticks.queueToTickEnd(LANDING_TICKS, () -> ticked(piston, event)));
         for (int index = 0; index < listeners.size(); index++) {
             listeners.get(index).pistonMoved(move.blocks());
         }
@@ -78,6 +85,21 @@ public final class MovingPistons {
 
     private void landed(MovingPiston piston, long landingTick) {
         if (piston.landingTick == landingTick) {
+            piston.landed = true;
+            removeLanded(piston);
+        }
+    }
+
+    // PistonMovingBlockEntity.tick, whose last push on the client may come after the one on the server has landed
+    private void ticked(MovingPiston piston, int event) {
+        if (piston.events == event) {
+            piston.ticked = true;
+            removeLanded(piston);
+        }
+    }
+
+    private void removeLanded(MovingPiston piston) {
+        if (piston.landed && piston.ticked) {
             moving.remove(piston);
         }
     }
@@ -172,6 +194,9 @@ public final class MovingPistons {
         private long landingTick;
         private long ping;
         private boolean mayBeHandled;
+        private boolean landed;
+        private boolean ticked;
+        private int events;
 
         private MovingPiston(PistonMove move) {
             this.move = move;
