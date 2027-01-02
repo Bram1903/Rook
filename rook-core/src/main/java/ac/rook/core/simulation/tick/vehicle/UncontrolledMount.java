@@ -19,6 +19,7 @@ public final class UncontrolledMount {
     private boolean pushedByFluids; // Entity.isPushedByFluid
     private boolean mayEnterWater; // with its last steered move
     private TriState undragged = TriState.UNKNOWN; // to where the server has it
+    private boolean mayBeStopped; // LivingEntity.travelRidden, of one that another player drives
     private TriState floats = TriState.FALSE; // Strider.floatStrider
 
     public void clear() {
@@ -26,6 +27,7 @@ public final class UncontrolledMount {
         pushedByFluids = false;
         mayEnterWater = false;
         undragged = TriState.UNKNOWN;
+        mayBeStopped = false;
         floats = TriState.FALSE;
     }
 }
