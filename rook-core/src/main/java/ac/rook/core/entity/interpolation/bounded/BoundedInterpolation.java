@@ -94,9 +94,14 @@ public final class BoundedInterpolation {
         prototype.setNoAi(noAi);
     }
 
+    // the ticks before frozenUntil may have ticked no entity, so they bring no end nearer
     @Nullable
-    public Resumed resume(long tick) {
+    public Resumed resume(long from, long tick, long frozenUntil) {
         PossiblePosition bounds = updates.bounds();
+        long frozenTo = Math.min(frozenUntil, tick);
+        if (endsBy != NEVER) {
+            endsBy += Math.max(0, frozenTo - from);
+        }
         for (int applied = 0; applied < updates.size(); applied++) {
             EntityUpdate update = updates.get(applied);
             long latest = ticks.latest(update);
@@ -107,13 +112,13 @@ public final class BoundedInterpolation {
             }
             boolean afterMove = applied >= updatesBeforeMove;
             boolean updateEndKnown = afterMove && prototype.endAfter(update, false, updateEnd, bounds);
-            Resumed restarted = updateEndKnown ? restart(update, latest, bounds) : null;
+            Resumed restarted = updateEndKnown && frozenUntil <= latest ? restart(update, latest, bounds) : null;
             if (restarted != null) {
                 removeApplied(applied + 1);
                 return restarted;
             }
             apply(applied, latest, updateEndKnown);
-            updateEndsBy(update, latest);
+            updateEndsBy(update, Math.max(latest, frozenTo));
             endKnown = afterMove && prototype.endAfter(update, endKnown, end, bounds);
             targets.include(updateEndKnown ? updateEnd : bounds);
         }
