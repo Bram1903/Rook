@@ -25,6 +25,8 @@ import ac.rook.protocol.release.Release;
 
 final class DismountVelocities {
 
+    private static final double FLIGHT_KEYS = 3.0; // LocalPlayer.aiStep, which a passenger who flies runs too
+
     private final BubbleColumn bubbleColumn = new BubbleColumn();
     private final Area motion = new Area();
 
@@ -41,8 +43,9 @@ final class DismountVelocities {
         Span gravity = tick.attributes().gravity();
         double lift = Math.max(Gravity.maxLevitation(tick), -gravity.min());
         motion.x().set(-sideways, sideways);
-        double fall = gravity.max() * AirTravel.airDrag(tick, true);
-        motion.y().set(-fall, Math.max(lift, flying));
+        double keys = tick.flight().allowed() ? tick.flight().flyingSpeed().max() * FLIGHT_KEYS : 0.0;
+        double fall = (gravity.max() + keys) * AirTravel.airDrag(tick, true);
+        motion.y().set(-fall, Math.max(lift, Math.max(flying, keys)));
         motion.z().set(-sideways, sideways);
         if (tick.vehicle().seat().inFluid()) {
             double flow = PlayerCurrent.WATER_FLOW_SCALE;
