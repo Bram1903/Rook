@@ -8,9 +8,10 @@ package ac.rook.core.player.replica.movement.position;
 
 import ac.rook.core.player.connection.transaction.Transactions;
 import ac.rook.core.player.replica.movement.rotation.ServerRotation;
+import ac.rook.core.player.replica.movement.teleport.Teleport;
 import ac.rook.protocol.geometry.direction.Rotation;
 import ac.rook.protocol.geometry.vector.Vector3d;
-import ac.rook.protocol.packet.play.clientbound.entity.move.TeleportEntity;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +22,7 @@ final class MoveResponses {
 
     private final Transactions transactions;
     private final List<ServerRotation> rotations = new ArrayList<>();
-    private final List<VehicleTeleport> vehicleTeleports = new ArrayList<>();
+    private final List<Teleport> vehicleTeleports = new ArrayList<>();
 
     MoveResponses(Transactions transactions) {
         this.transactions = transactions;
@@ -32,10 +33,8 @@ final class MoveResponses {
         transactions.queueToPostPing(rotations::removeFirst);
     }
 
-    void vehicleTeleported(TeleportEntity packet) {
-        VehicleTeleport teleport =
-                new VehicleTeleport(packet.position(), !packet.relatives().isEmpty());
-        vehicleTeleports.add(teleport);
+    void vehicleTeleported(Teleport teleport) {
+        transactions.queueToPrePing(() -> vehicleTeleports.add(teleport));
         transactions.queueToPostPing(() -> vehicleTeleports.removeIf(pending -> pending == teleport));
     }
 
@@ -49,16 +48,15 @@ final class MoveResponses {
     }
 
     // the client responds to each once, from where it put the player
-    boolean takeVehicleTeleport(Vector3d position) {
+    @Nullable
+    Teleport takeVehicleTeleport(Vector3d position, Rotation rotation, Vector3d from) {
         for (int index = 0; index < vehicleTeleports.size(); index++) {
-            VehicleTeleport pending = vehicleTeleports.get(index);
-            if (pending.relative() || pending.position().equals(position)) {
-                vehicleTeleports.remove(index);
-                return true;
+            Teleport pending = vehicleTeleports.get(index);
+            if (pending.applyTo(from).equals(position)
+                    && pending.serverRotation().matches(rotation)) {
+                return vehicleTeleports.remove(index);
             }
         }
-        return false;
+        return null;
     }
-
-    private record VehicleTeleport(Vector3d position, boolean relative) {}
 }

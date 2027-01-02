@@ -11,6 +11,9 @@ import ac.rook.core.entity.update.PossiblePosition;
 import ac.rook.core.math.Area;
 import ac.rook.core.math.Span;
 import ac.rook.core.player.client.tick.ClientTicks;
+import ac.rook.core.player.replica.movement.position.Positions;
+import ac.rook.core.player.replica.movement.position.SentPosition;
+import ac.rook.core.player.replica.movement.teleport.Teleport;
 import ac.rook.core.player.replica.vehicle.Vehicle;
 import ac.rook.core.player.replica.vehicle.update.VehicleUpdate;
 import ac.rook.core.player.replica.vehicle.update.VehicleUpdates;
@@ -23,6 +26,7 @@ import org.jspecify.annotations.Nullable;
 final class DismountSeat {
 
     private final Vehicle vehicle;
+    private final Positions positions;
     private final ClientTicks ticks;
     private final PossiblePosition seat = new PossiblePosition();
     private final PossiblePosition ticked = new PossiblePosition();
@@ -34,8 +38,9 @@ final class DismountSeat {
     private boolean stays;
     private double seatReach;
 
-    public DismountSeat(Vehicle vehicle, ClientTicks ticks, SeatBlocks blocks) {
+    public DismountSeat(Vehicle vehicle, Positions positions, ClientTicks ticks, SeatBlocks blocks) {
         this.vehicle = vehicle;
+        this.positions = positions;
         this.ticks = ticks;
         this.blocks = blocks;
     }
@@ -97,6 +102,9 @@ final class DismountSeat {
         tick.vehicle().seat().climbable(leaves && blocks.climbable());
         tick.vehicle().seat().inFluid(leaves && swims(tick));
         tick.vehicle().seat().besideBlock(leaves && blocks.besideBlock());
+        if (leaves && acceptedOnSeat()) {
+            tick.teleports().teleported(false);
+        }
         if (tick.teleports().teleported() || tick.spawn().firstTick()) {
             stays = false;
         } else if (leaves) {
@@ -110,6 +118,14 @@ final class DismountSeat {
             stay(tick);
         }
         seated = false;
+    }
+
+    // ClientPacketListener.handleMovePlayer leaves a passenger where it is, and only then the vehicle went or was
+    // removed
+    private boolean acceptedOnSeat() {
+        SentPosition current = positions.current();
+        Teleport accepted = current.teleport();
+        return current.teleported() && accepted != null && accepted.riding();
     }
 
     // LocalPlayer.tick, a player whose level loads does not move from there

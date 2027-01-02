@@ -37,6 +37,8 @@ import java.util.Set;
 
 public final class PositionTracker {
 
+    private static final int NO_ID = -1; // the client accepts a vehicle's teleport with none
+
     private final Positions positions;
     private final SentRotations rotations;
     private final Teleports teleports;
@@ -78,22 +80,20 @@ public final class PositionTracker {
     public void movePlayerPositionRotation(MovePlayerPositionRotation packet) {
         Teleport accepted = accepting;
         accepting = null;
-        MutablePosition writing = moved(accepted != null ? TriState.FALSE : fromTick(packet));
         if (accepted != null) {
-            accept(writing, accepted, packet.position(), packet.rotation());
+            accept(moved(TriState.FALSE), accepted, packet.position(), packet.rotation());
             return;
         }
+        Teleport ofVehicle = vehicleTeleport(packet);
+        if (ofVehicle != null) {
+            place(moved(TriState.FALSE), ofVehicle, packet.position(), packet.rotation());
+            return;
+        }
+        MutablePosition writing = moved(TriState.TRUE);
         writing.position(packet.x(), packet.y(), packet.z());
         rotation(writing, packet.rotation());
-        if (positions.moveFromTick().isFalse()) {
-            return;
-        }
         writing.flags(packet.onGround(), packet.horizontalCollision());
-        if (positions.moveFromTick().isTrue()) {
-            positions.lastStatus().moved(packet.onGround(), packet.horizontalCollision());
-        } else {
-            positions.lastStatus().mayHaveMoved(packet.onGround(), packet.horizontalCollision());
-        }
+        positions.lastStatus().moved(packet.onGround(), packet.horizontalCollision());
     }
 
     // a passenger sends its rotation alone every tick, LocalPlayer.tick and from 26.3 sendChanges
@@ -180,7 +180,17 @@ public final class PositionTracker {
 
     public void teleportEntity(TeleportEntity packet, AfterContext context) {
         if (!context.cancelled() && entities.entity(packet.entityId()) == null) {
-            responses.vehicleTeleported(packet);
+            Vector3d motion = packet.motion();
+            responses.vehicleTeleported(new Teleport(
+                    NO_ID,
+                    packet.position(),
+                    motion == null ? Vector3d.of(0.0, 0.0, 0.0) : motion,
+                    packet.rotation(),
+                    packet.relatives(),
+                    velocities.sent(),
+                    transactions.lastTransactionSent(),
+                    0L,
+                    false));
         }
     }
 
@@ -223,12 +233,10 @@ public final class PositionTracker {
         return positions.writing();
     }
 
-    private TriState fromTick(MovePlayerPositionRotation packet) {
-        boolean mayRespond = sendsVehicleTeleport
-                && !packet.onGround()
-                && !packet.horizontalCollision()
-                && responses.takeVehicleTeleport(packet.position());
-        return fromTick(packet, mayRespond, rotations.unchanged(packet.rotation()));
+    private @Nullable Teleport vehicleTeleport(MovePlayerPositionRotation packet) {
+        return sendsVehicleTeleport && !packet.onGround() && !packet.horizontalCollision()
+                ? responses.takeVehicleTeleport(packet.position(), packet.rotation(), startOf(positions.writing()))
+                : null;
     }
 
     private TriState fromTick(MovePlayerRotation packet, TriState passenger) {
@@ -250,6 +258,10 @@ public final class PositionTracker {
 
     private void accept(MutablePosition writing, Teleport teleport, Vector3d position, Rotation rotation) {
         teleports.acknowledging(teleport, startOf(writing));
+        place(writing, teleport, position, rotation);
+    }
+
+    private static void place(MutablePosition writing, Teleport teleport, Vector3d position, Rotation rotation) {
         writing.accept(teleport, position.x(), position.y(), position.z(), rotation.yaw(), rotation.pitch());
     }
 

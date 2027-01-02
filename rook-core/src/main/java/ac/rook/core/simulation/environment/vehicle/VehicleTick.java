@@ -60,8 +60,8 @@ public final class VehicleTick {
         this.mountTick = new MountTick(player);
         this.drivenVehicle = new DrivenVehicle(player, mountTick, mounting);
         this.drivenPosition = new DrivenPosition(player.ticks());
-        this.dismountSeat =
-                new DismountSeat(player.vehicle(), player.ticks(), new SeatBlocks(collisionQuery, playerSize));
+        this.dismountSeat = new DismountSeat(
+                player.vehicle(), player.positions(), player.ticks(), new SeatBlocks(collisionQuery, playerSize));
         this.striderFloat = new StriderFloat(collisionQuery);
         this.vehicleKnockbacks = new VehicleKnockbacks(player.vehicle().updates());
         this.teleports = new VehicleTeleports(vehicleKnockbacks, mounting);
