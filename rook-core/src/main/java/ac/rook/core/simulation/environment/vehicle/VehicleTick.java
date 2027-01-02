@@ -95,7 +95,11 @@ public final class VehicleTick {
             vehicle.position().ridden().tickUncontrolled(player.ticks().count());
             player.vehicle().updates().uncontrolled();
         }
-        mounting.update(vehicle.position().ridden(), first, player.ticks().count());
+        mounting.update(
+                vehicle.position().ridden(),
+                first,
+                player.clientLoad().loadedLastTick(),
+                player.ticks().count());
         applyStart(tick, vehicle, first, uncontrolled);
         applyServerMoves(tick, vehicle);
         applyVehicleTick(tick, vehicle, mover);
@@ -206,7 +210,7 @@ public final class VehicleTick {
                 .teleporting(teleporting)
                 .dying(vehicle.dying())
                 .height(box.height());
-        tick.vehicle().mount().ticks(mounting.mountingTicks());
+        tick.vehicle().mount().ticks(mounting.mountingTicks()).unsentTicks(mounting.unsentTicks());
         tick.vehicle()
                 .interpolation()
                 .sentTicks(mounting.sentTicks())

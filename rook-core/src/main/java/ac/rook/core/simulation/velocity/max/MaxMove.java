@@ -66,7 +66,7 @@ public final class MaxMove {
         if (tick.mover().vehicle()) {
             maxVehicleVelocity.collect(tick, start, next);
             branches.simulateMax(tick, start, maxVehicleVelocity.motion());
-            mountVelocities.interpolate(tick, branches.get(0).movement());
+            mountVelocities.interpolate(tick, branches.get(0));
         } else {
             maxPlayerVelocity.collect(tick, start, next);
             branches.simulateMax(tick, start, maxPlayerVelocity.motion());
