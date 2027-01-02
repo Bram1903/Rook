@@ -82,6 +82,18 @@ class UnloadedChunksTest {
     }
 
     @Test
+    void oneInThePlaceOfAnotherMayNotHaveComeYet() {
+        session.confirmed(() -> session.radius(2));
+        int far = 11; // ClientChunkCache.Storage.getIndex, twice the range of 5 and one more
+        int[] center = session.serverTick(() -> session.center(far, 0));
+        int[] chunk = session.serverTick(() -> session.groundChunk(far, 0));
+        assertThat(session.world().loaded(0, 0)).isNotEqualTo(TriState.FALSE);
+        session.receive(center);
+        session.receive(chunk);
+        assertThat(session.world().loaded(0, 0)).isEqualTo(TriState.FALSE);
+    }
+
+    @Test
     void aChunkNeverSentHasNoBlocks() {
         assertThat(session.world().block(1 << 4, Y, Z)).isEqualTo(certain(BlockType.VOID_AIR));
     }
